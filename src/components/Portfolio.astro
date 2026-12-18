@@ -203,7 +203,10 @@ const experiences = [
     </section>
     </>}
   </main>
-  <footer class="wrap footer"><a href="./index.html">Maeva Gaudin</a></footer>
+  <footer class="wrap footer">
+    <p><strong>© 2027 Maeva Gaudin. Tous droits réservés.</strong></p>
+    <p>Les noms de produits, logos et marques appartiennent à leurs propriétaires respectifs. Leur utilisation n'implique aucune affiliation ou approbation.</p>
+  </footer>
   </div>
   </div>
 </body>
@@ -268,7 +271,15 @@ article { border-top: 1px solid var(--line); padding-top: 1rem; }
 article h3 { font-size: clamp(1.55rem, 2.7vw, 2.5rem); line-height: 1.15; margin-block: .25rem .5rem; }
 article p { max-width: 58ch; }
 .meta { font-size: .87rem; color: #3b514b; }
-.footer { padding-block: 1.3rem; font-family: var(--display); }
+.footer {
+  padding-block: 1.1rem;
+  color: #3b514b;
+  text-align: center;
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.footer p { max-width: 70ch; margin-inline: auto; }
+.footer p + p { margin-top: .25rem; }
 @media (max-width: 800px) {
   .wrap { width: 92%; }
   h1 { font-size: clamp(2.5rem, 10.9vw, 6rem); }
@@ -281,7 +292,8 @@ article p { max-width: 58ch; }
 }
 
 /* Colonne de profil et espace de lecture */
-.reading { min-width: 0; }
+.reading { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
+.reading > main { flex: 1; }
 .identity { display: none; }
 .top { position: sticky; top: 0; z-index: 2; background: #fff; }
 .skip { z-index: 3; }
@@ -375,7 +387,6 @@ article p { max-width: 58ch; }
 .retail-feature h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); margin-bottom: .7rem; }
 .retail-feature .action { margin-top: .5rem; }
 .career-group[id] { scroll-margin-top: 7rem; }
-.footer a { text-decoration: none; }
 .hero img, .retail-feature img, .skip { border-radius: var(--block-radius); }
 @media (max-width: 700px) {
   .retail-feature { grid-template-columns: 1fr; }
