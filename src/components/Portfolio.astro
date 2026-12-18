@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/bodoni-moda';
+import displayFontUrl from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2?url';
 import PortfolioCard from './PortfolioCard.astro';
 import ContactActions from './ContactActions.astro';
 import { common, copy } from '../data';
@@ -47,6 +48,7 @@ const card = (item: { title: string; label?: string; description: string; mark?:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{seo.title}</title>
+  <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin="anonymous" media="(min-width: 1024px)" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
   <meta name="description" content={seo.description} />
   {!common.indexable && <meta name="robots" content="noindex" />}
@@ -338,8 +340,10 @@ article p { max-width: 58ch; }
 @media (prefers-reduced-motion: no-preference) {
   .identity { view-transition-name: profile; }
   ::view-transition-group(profile),
+  ::view-transition-image-pair(profile),
   ::view-transition-new(profile) { animation: none; }
-  ::view-transition-old(profile) { animation: none; opacity: 0; }
+  ::view-transition-old(profile) { display: none; }
+  ::view-transition-new(profile) { mix-blend-mode: normal; }
 }
 .mobile-contact { margin-bottom: .9rem; }
 .mobile-contact .contact-actions { justify-content: center; }
@@ -453,7 +457,7 @@ article p { max-width: 58ch; }
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const groups = [
-    'main h1', '.subtitle', '.introduction > *', '.content-photo',
+    'h1', '.subtitle', '.introduction > *', '.content-photo',
     '.career-group > h2',
     '.timeline li', '.opening-case',
     '.page-lead', '.profile-actions a',
@@ -521,7 +525,7 @@ article p { max-width: 58ch; }
   }
 
   if (!motion.matches) {
-    const targets = document.querySelectorAll<HTMLElement>(groups.join(','));
+    const targets = document.querySelector('main')?.querySelectorAll<HTMLElement>(groups.join(',')) ?? [];
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         let index = 0;
