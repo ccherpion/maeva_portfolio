@@ -1,0 +1,49 @@
+{
+  "openingsTitle": "Three store openings",
+  "openings": [
+    {
+      "title": "MOA · Les Océanides",
+      "label": "La Teste-de-Buch · 2015–2023",
+      "description": "Set up and launched an MOA store at Les Océanides.",
+      "logos": [
+        "/marques/moa.png"
+      ],
+      "mark": "MOA"
+    },
+    {
+      "title": "MOA · Auchan Biganos",
+      "label": "Biganos · 2015–2023",
+      "description": "Set up and opened a second MOA store at Auchan Biganos.",
+      "logos": [
+        "/marques/moa.png"
+      ],
+      "mark": "MOA"
+    },
+    {
+      "title": "Karl Marc John",
+      "label": "La Teste-de-Buch, then Arcachon · 2014–2018",
+      "description": "Opened a premium ready-to-wear store and developed the business until it was sold back to the parent company. Ran daily store operations with one employee and averaged €80,000 in monthly sales.",
+      "logos": [
+        "/marques/kmj.png"
+      ],
+      "mark": "KMJ"
+    }
+  ],
+  "caseStudy": {
+    "title": "MOA, from opening to management",
+    "details": [
+      {
+        "label": "Locations",
+        "text": "Two stores to open in the Arcachon Bay area, at Les Océanides and Auchan Biganos."
+      },
+      {
+        "label": "My role",
+        "text": "Set up and open the stores, then oversee daily operations, monitor sales and inventory, and lead the teams."
+      },
+      {
+        "label": "Results",
+        "text": "Managed two stores from 2015 to 2023, overseeing up to six staff and generating up to €60,000 in monthly sales."
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "experienceTitle": "Expériences professionnelles",
+  "experience": [
+    {
+      "title": "Allianz",
+      "label": "Depuis 2026 · En poste",
+      "description": "Accueil et accompagnement des clients en agence d’assurances.",
+      "mark": "A",
+      "logos": [
+        "/marques/allianz.svg"
+      ]
+    },
+    {
+      "title": "Crédit Agricole — Espace Pro",
+      "label": "La Teste-de-Buch · 2025–2026",
+      "description": "Assister les conseillers de l’Espace Pro pendant un remplacement. Accueillir les clients, les orienter et suivre leurs demandes.",
+      "mark": "C",
+      "logos": [
+        "/marques/ca.svg"
+      ]
+    },
+    {
+      "title": "Enjoy",
+      "label": "Arcachon · 2025",
+      "description": "Vente et conseil auprès de la clientèle en boutique.",
+      "mark": "E",
+      "logos": [
+
+      ]
+    },
+    {
+      "title": "BMW",
+      "label": "La Teste-de-Buch · 2025",
+      "description": "Accueillir les clients de l’atelier, suivre les réparations avec le service après-vente et organiser la restitution des véhicules.",
+      "mark": "B",
+      "logos": [
+        "/marques/bmw.svg"
+      ]
+    },
+    {
+      "title": "Superdry & Kiwi",
+      "label": "Arcachon et Cap Ferret · 2014",
+      "description": "Assurer la vente et le conseil dans plusieurs boutiques entre Arcachon et le Cap Ferret.",
+      "mark": "S",
+      "logos": [
+        "/marques/superdry.svg",
+        "/marques/kiwi.jpg"
+      ]
+    },
+    {
+      "title": "Bérénice",
+      "label": "Bordeaux, rue Porte-Dijeaux · 2012–2013",
+      "description": "Conseiller la clientèle sur les collections haut de gamme et atteindre les objectifs de vente ouvrant droit aux primes à chaque période.",
+      "mark": "B",
+      "logos": [
+        "/marques/berenice.svg"
+      ]
+    },
+    {
+      "title": "Des Petits Hauts",
+      "label": "Paris, rue de Passy · 2012",
+      "description": "Responsable de la boutique de Passy, chargée de relancer les ventes. Jusqu’à 9 000 € de chiffre d’affaires journalier.",
+      "mark": "D",
+      "logos": [
+        "/marques/dph.svg"
+      ]
+    },
+    {
+      "title": "Sephora & Camaïeu",
+      "label": "Bordeaux · 2012",
+      "description": "Missions de vente et de conseil en intérim dans le prêt-à-porter et la beauté. Formation au maquillage et au conseil en esthétique.",
+      "mark": "S",
+      "logos": [
+        "/marques/sephora.svg",
+        "/marques/camaieu.svg"
+      ]
+    },
+    {
+      "title": "Des Petits Hauts",
+      "label": "Arcachon · 2011",
+      "description": "Vendeuse en prêt-à-porter haut de gamme.",
+      "mark": "D",
+      "logos": [
+        "/marques/dph.svg"
+      ]
+    },
+    {
+      "title": "Jane de Boy",
+      "label": "Arcachon · 2011",
+      "description": "Responsable de la boutique de bijoux. Réorganisation de l’espace de vente et préparation de la présentation des collections pour la saison.",
+      "mark": "J",
+      "logos": [
+        "/marques/jdb.svg"
+      ]
+    },
+    {
+      "title": "Pinasse",
+      "label": "Arcachon · 2011",
+      "description": "Accueil et vente auprès de la clientèle en boutique.",
+      "mark": "P",
+      "logos": [
+
+      ]
+    }
+  ],
+  "openingsLink": "Voir les trois créations de boutiques"
+}

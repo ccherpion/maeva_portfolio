@@ -1,0 +1,50 @@
+{
+  "education": [
+    {
+      "title": "Education and qualifications",
+      "items": [
+        {
+          "title": "Business studies",
+          "label": "ISEG · Two years",
+          "description": "Management, law and economics applied to business operations.",
+          "mark": "É",
+          "logos": [
+            "/formations/iseg.svg"
+          ]
+        },
+        {
+          "title": "Beauty therapy",
+          "label": "École Esthétique Française de Bordeaux",
+          "description": "French vocational certificate (CAP) in beauty therapy, earned in 2009, followed by two years of training towards the BP qualification.",
+          "mark": "É",
+          "logos": [
+
+          ]
+        },
+        {
+          "title": "STG Baccalaureate",
+          "label": "Lycée de Grand Air · 2008",
+          "description": "French secondary-school diploma in management, with coursework in computing, marketing and business management.",
+          "mark": "É",
+          "logos": [
+            "/formations/grand-air.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Professional training",
+      "items": [
+        {
+          "title": "Office software",
+          "label": "COBAS · 2024",
+          "description": "Training in office software for document preparation and data organisation.",
+          "mark": "É",
+          "logos": [
+            "/formations/cobas.png"
+          ]
+        }
+      ]
+    }
+  ]
+}

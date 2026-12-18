@@ -1,0 +1,50 @@
+{
+  "education": [
+    {
+      "title": "Études et diplômes",
+      "items": [
+        {
+          "title": "Études de commerce",
+          "label": "ISEG · Deux ans",
+          "description": "Gestion, droit et économie appliqués au fonctionnement d’une entreprise.",
+          "mark": "É",
+          "logos": [
+            "/formations/iseg.svg"
+          ]
+        },
+        {
+          "title": "Cursus en esthétique",
+          "label": "École Esthétique Française de Bordeaux",
+          "description": "CAP esthétique obtenu en 2009, complété par deux années de formation au BP esthétique. Techniques de soin, relation client et conseil.",
+          "mark": "É",
+          "logos": [
+
+          ]
+        },
+        {
+          "title": "Baccalauréat STG",
+          "label": "Lycée de Grand Air · 2008",
+          "description": "Baccalauréat Sciences et technologies de la gestion, avec des enseignements en informatique, marketing et gestion.",
+          "mark": "É",
+          "logos": [
+            "/formations/grand-air.jpg"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Formation continue",
+      "items": [
+        {
+          "title": "Bureautique",
+          "label": "COBAS · 2024",
+          "description": "Formation aux outils bureautiques appliqués à la préparation de documents et à l’organisation de données.",
+          "mark": "É",
+          "logos": [
+            "/formations/cobas.png"
+          ]
+        }
+      ]
+    }
+  ]
+}

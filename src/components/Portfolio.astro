@@ -2,9 +2,7 @@
 import '@fontsource-variable/bodoni-moda';
 import PortfolioCard from './PortfolioCard.astro';
 import ContactActions from './ContactActions.astro';
-import common from '../content/common.json';
-import fr from '../content/fr.json';
-import en from '../content/en.json';
+import { common, copy } from '../data';
 
 type Page = 'accueil' | 'parcours' | 'savoir-faire';
 type Locale = 'fr' | 'en';
@@ -13,8 +11,7 @@ interface Props {
   locale?: Locale;
 }
 const { page = 'accueil', locale = 'fr' } = Astro.props;
-const copy = locale === 'en' ? en : fr;
-const { nav, identity, profile, career, skills, seo, footer } = copy;
+const { nav, identity, profile, career, skills, seo, footer } = copy[locale];
 const pages = {
   fr: { accueil: 'index.html', parcours: 'parcours.html', 'savoir-faire': 'savoir-faire.html' },
   en: { accueil: 'en.html', parcours: 'en/experience.html', 'savoir-faire': 'en/expertise.html' },

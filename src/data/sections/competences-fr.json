@@ -1,0 +1,79 @@
+{
+  "groups": [
+    {
+      "title": "Compétences professionnelles",
+      "items": [
+        {
+          "title": "Management d’équipe",
+          "mark": "ME",
+          "description": "Recruter, former et accompagner les vendeuses, organiser les plannings et suivre les objectifs de l’équipe."
+        },
+        {
+          "title": "Pilotage commercial",
+          "mark": "PC",
+          "description": "Suivre les ventes et les stocks, conduire les inventaires et ajuster les commandes à la demande."
+        },
+        {
+          "title": "Merchandising visuel",
+          "mark": "MV",
+          "description": "Composer les vitrines, organiser les réassorts et adapter la présentation des collections aux saisons."
+        },
+        {
+          "title": "Relation client",
+          "mark": "RC",
+          "description": "Conseiller et fidéliser la clientèle, puis assurer le suivi des échanges et des retouches."
+        },
+        {
+          "title": "Suivi administratif",
+          "mark": "SA",
+          "description": "Suivre les recettes, préparer les fonds de caisse et les remises en banque, gérer les contrats et vérifier la paie."
+        },
+        {
+          "title": "Banque et assurance",
+          "mark": "BA",
+          "description": "Accueillir et orienter les clients, traiter leurs demandes et accompagner les conseillers dans le suivi des dossiers."
+        }
+      ]
+    },
+    {
+      "title": "Savoir-être",
+      "items": [
+        {
+          "title": "Organisation",
+          "mark": "O",
+          "description": "Structurer les priorités et les plannings dans un environnement de vente."
+        },
+        {
+          "title": "Aisance relationnelle",
+          "mark": "AR",
+          "description": "Établir le contact et adapter son approche aux clientes comme à l’équipe."
+        },
+        {
+          "title": "Sens de l’esthétisme",
+          "mark": "SE",
+          "description": "Soigner la présentation des collections et le détail de l’espace de vente."
+        }
+      ]
+    },
+    {
+      "title": "Outils et communication numérique",
+      "items": [
+        {
+          "title": "Microsoft Excel",
+          "description": "Suivre le chiffre d’affaires, les écarts de caisse et les objectifs en tableau de bord.",
+          "mark": "X"
+        },
+        {
+          "title": "Microsoft Word",
+          "description": "Préparer et mettre en forme des documents dans le cadre du suivi administratif.",
+          "mark": "W"
+        },
+        {
+          "title": "Communication numérique",
+          "description": "Préparer les séances photo, publier sur Instagram et Facebook, répondre aux clientes et suivre leurs commandes.",
+          "mark": "CN"
+        }
+      ]
+    }
+  ]
+}

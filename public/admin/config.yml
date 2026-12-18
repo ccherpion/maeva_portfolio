@@ -5,15 +5,473 @@ backend:
   base_url: https://sveltia-cms-auth.ccherpion.workers.dev
 locale: fr
 media_folder: public/uploads
-public_folder: /uploads
+public_folder: "/uploads"
 collections:
-- name: global
-  label: Identité, médias et fichiers
-  delete: false
+- name: profil
+  label: Profil
   files:
-  - name: common
-    label: Réglages communs aux deux langues
-    file: src/content/common.json
+  - name: bio-fr
+    label: Présentation · Français
+    file: src/data/sections/bio-fr.json
+    fields:
+    - name: heading
+      label: Accroche
+      widget: text
+    - name: description
+      label: Introduction
+      widget: text
+    - name: careerLink
+      label: Lien vers le parcours
+      widget: string
+    - name: skillsLink
+      label: Lien vers les savoir-faire
+      widget: string
+    - name: imageAlt
+      label: Texte alternatif de la photo
+      widget: string
+  - name: bio-en
+    label: Présentation · Anglais
+    file: src/data/sections/bio-en.json
+    fields:
+    - name: heading
+      label: Accroche
+      widget: text
+    - name: description
+      label: Introduction
+      widget: text
+    - name: careerLink
+      label: Lien vers le parcours
+      widget: string
+    - name: skillsLink
+      label: Lien vers les savoir-faire
+      widget: string
+    - name: imageAlt
+      label: Texte alternatif de la photo
+      widget: string
+  - name: profil-media
+    label: Photo de présentation
+    file: src/data/sections/profil-media.json
+    fields:
+    - name: heroImage
+      label: Photo de la page Profil
+      widget: image
+      required: false
+- name: parcours
+  label: Parcours
+  files:
+  - name: experiences-fr
+    label: Expériences professionnelles · Français
+    file: src/data/sections/experiences-fr.json
+    fields:
+    - name: experienceTitle
+      label: Titre des expériences professionnelles
+      widget: string
+    - name: experience
+      label: Expériences professionnelles (du plus récent au plus ancien)
+      widget: list
+      fields:
+      - name: title
+        label: Titre ou enseigne
+        widget: string
+      - name: label
+        label: Lieu, période ou établissement
+        widget: string
+        required: false
+      - name: description
+        label: Description
+        widget: text
+      - name: mark
+        label: Monogramme de remplacement
+        widget: string
+        required: false
+      - name: logos
+        label: Logos
+        widget: list
+        field:
+          name: logo
+          label: Logo
+          widget: image
+        required: false
+      summary: "{{title}}"
+      required: false
+    - name: openingsLink
+      label: Lien vers la création de boutiques
+      widget: string
+  - name: experiences-en
+    label: Expériences professionnelles · Anglais
+    file: src/data/sections/experiences-en.json
+    fields:
+    - name: experienceTitle
+      label: Titre des expériences professionnelles
+      widget: string
+    - name: experience
+      label: Expériences professionnelles (du plus récent au plus ancien)
+      widget: list
+      fields:
+      - name: title
+        label: Titre ou enseigne
+        widget: string
+      - name: label
+        label: Lieu, période ou établissement
+        widget: string
+        required: false
+      - name: description
+        label: Description
+        widget: text
+      - name: mark
+        label: Monogramme de remplacement
+        widget: string
+        required: false
+      - name: logos
+        label: Logos
+        widget: list
+        field:
+          name: logo
+          label: Logo
+          widget: image
+        required: false
+      summary: "{{title}}"
+      required: false
+    - name: openingsLink
+      label: Lien vers la création de boutiques
+      widget: string
+  - name: ouvertures-fr
+    label: Créations de boutiques et cas MOA · Français
+    file: src/data/sections/ouvertures-fr.json
+    fields:
+    - name: openingsTitle
+      label: Titre des ouvertures
+      widget: string
+    - name: openings
+      label: Créations de boutiques
+      widget: list
+      fields:
+      - name: title
+        label: Titre ou enseigne
+        widget: string
+      - name: label
+        label: Lieu, période ou établissement
+        widget: string
+        required: false
+      - name: description
+        label: Description
+        widget: text
+      - name: mark
+        label: Monogramme de remplacement
+        widget: string
+        required: false
+      - name: logos
+        label: Logos
+        widget: list
+        field:
+          name: logo
+          label: Logo
+          widget: image
+        required: false
+      summary: "{{title}}"
+      required: false
+    - name: caseStudy
+      label: Cas MOA
+      widget: object
+      fields:
+      - name: title
+        label: Titre du cas
+        widget: string
+      - name: details
+        label: Implantation, rôle et résultats
+        widget: list
+        fields:
+        - name: label
+          label: Libellé
+          widget: string
+        - name: text
+          label: Texte
+          widget: text
+        summary: "{{label}}"
+        required: false
+  - name: ouvertures-en
+    label: Créations de boutiques et cas MOA · Anglais
+    file: src/data/sections/ouvertures-en.json
+    fields:
+    - name: openingsTitle
+      label: Titre des ouvertures
+      widget: string
+    - name: openings
+      label: Créations de boutiques
+      widget: list
+      fields:
+      - name: title
+        label: Titre ou enseigne
+        widget: string
+      - name: label
+        label: Lieu, période ou établissement
+        widget: string
+        required: false
+      - name: description
+        label: Description
+        widget: text
+      - name: mark
+        label: Monogramme de remplacement
+        widget: string
+        required: false
+      - name: logos
+        label: Logos
+        widget: list
+        field:
+          name: logo
+          label: Logo
+          widget: image
+        required: false
+      summary: "{{title}}"
+      required: false
+    - name: caseStudy
+      label: Cas MOA
+      widget: object
+      fields:
+      - name: title
+        label: Titre du cas
+        widget: string
+      - name: details
+        label: Implantation, rôle et résultats
+        widget: list
+        fields:
+        - name: label
+          label: Libellé
+          widget: string
+        - name: text
+          label: Texte
+          widget: text
+        summary: "{{label}}"
+        required: false
+  - name: formations-fr
+    label: Études et formations · Français
+    file: src/data/sections/formations-fr.json
+    fields:
+    - name: education
+      label: Groupes de formations
+      widget: list
+      fields:
+      - name: title
+        label: Titre du groupe
+        widget: string
+      - name: items
+        label: Cartes de formation
+        widget: list
+        fields:
+        - name: title
+          label: Titre ou enseigne
+          widget: string
+        - name: label
+          label: Lieu, période ou établissement
+          widget: string
+          required: false
+        - name: description
+          label: Description
+          widget: text
+        - name: mark
+          label: Monogramme de remplacement
+          widget: string
+          required: false
+        - name: logos
+          label: Logos
+          widget: list
+          field:
+            name: logo
+            label: Logo
+            widget: image
+          required: false
+        summary: "{{title}}"
+        required: false
+      summary: "{{title}}"
+      required: false
+  - name: formations-en
+    label: Études et formations · Anglais
+    file: src/data/sections/formations-en.json
+    fields:
+    - name: education
+      label: Groupes de formations
+      widget: list
+      fields:
+      - name: title
+        label: Titre du groupe
+        widget: string
+      - name: items
+        label: Cartes de formation
+        widget: list
+        fields:
+        - name: title
+          label: Titre ou enseigne
+          widget: string
+        - name: label
+          label: Lieu, période ou établissement
+          widget: string
+          required: false
+        - name: description
+          label: Description
+          widget: text
+        - name: mark
+          label: Monogramme de remplacement
+          widget: string
+          required: false
+        - name: logos
+          label: Logos
+          widget: list
+          field:
+            name: logo
+            label: Logo
+            widget: image
+          required: false
+        summary: "{{title}}"
+        required: false
+      summary: "{{title}}"
+      required: false
+- name: savoir-faire
+  label: Savoir-faire
+  files:
+  - name: competences-fr
+    label: Compétences, savoir-être et outils · Français
+    file: src/data/sections/competences-fr.json
+    fields:
+    - name: groups
+      label: Compétences, savoir-être et outils
+      widget: list
+      fields:
+      - name: title
+        label: Titre du groupe
+        widget: string
+      - name: items
+        label: Cartes
+        widget: list
+        fields:
+        - name: title
+          label: Titre ou enseigne
+          widget: string
+        - name: label
+          label: Lieu, période ou établissement
+          widget: string
+          required: false
+        - name: description
+          label: Description
+          widget: text
+        - name: mark
+          label: Monogramme de remplacement
+          widget: string
+          required: false
+        - name: logos
+          label: Logos
+          widget: list
+          field:
+            name: logo
+            label: Logo
+            widget: image
+          required: false
+        summary: "{{title}}"
+        required: false
+      summary: "{{title}}"
+      required: false
+  - name: competences-en
+    label: Compétences, savoir-être et outils · Anglais
+    file: src/data/sections/competences-en.json
+    fields:
+    - name: groups
+      label: Compétences, savoir-être et outils
+      widget: list
+      fields:
+      - name: title
+        label: Titre du groupe
+        widget: string
+      - name: items
+        label: Cartes
+        widget: list
+        fields:
+        - name: title
+          label: Titre ou enseigne
+          widget: string
+        - name: label
+          label: Lieu, période ou établissement
+          widget: string
+          required: false
+        - name: description
+          label: Description
+          widget: text
+        - name: mark
+          label: Monogramme de remplacement
+          widget: string
+          required: false
+        - name: logos
+          label: Logos
+          widget: list
+          field:
+            name: logo
+            label: Logo
+            widget: image
+          required: false
+        summary: "{{title}}"
+        required: false
+      summary: "{{title}}"
+      required: false
+  - name: merchandising-fr
+    label: Exemple de merchandising · Français
+    file: src/data/sections/merchandising-fr.json
+    fields:
+    - name: feature
+      label: Exemple de merchandising
+      widget: object
+      fields:
+      - name: title
+        label: Titre
+        widget: string
+      - name: text
+        label: Description
+        widget: text
+      - name: imageAlt
+        label: Texte alternatif de la photo
+        widget: string
+      - name: caption
+        label: Légende
+        widget: string
+        required: false
+      - name: careerLink
+        label: Libellé du lien vers le parcours
+        widget: string
+  - name: merchandising-en
+    label: Exemple de merchandising · Anglais
+    file: src/data/sections/merchandising-en.json
+    fields:
+    - name: feature
+      label: Exemple de merchandising
+      widget: object
+      fields:
+      - name: title
+        label: Titre
+        widget: string
+      - name: text
+        label: Description
+        widget: text
+      - name: imageAlt
+        label: Texte alternatif de la photo
+        widget: string
+      - name: caption
+        label: Légende
+        widget: string
+        required: false
+      - name: careerLink
+        label: Libellé du lien vers le parcours
+        widget: string
+  - name: merchandising-media
+    label: Photo de merchandising
+    file: src/data/sections/merchandising-media.json
+    fields:
+    - name: merchandisingImage
+      label: Photo de la page Savoir-faire
+      widget: image
+      required: false
+- name: identite-contact
+  label: Identité, contact et CV
+  files:
+  - name: coordonnees
+    label: Coordonnées, portrait et fichiers CV
+    file: src/data/sections/coordonnees.json
     fields:
     - name: name
       label: Nom affiché
@@ -26,14 +484,6 @@ collections:
       label: Portrait
       widget: image
       required: false
-    - name: heroImage
-      label: Photo de la page Profil
-      widget: image
-      required: false
-    - name: merchandisingImage
-      label: Photo de la page Savoir-faire
-      widget: image
-      required: false
     - name: cv
       label: CV français
       widget: file
@@ -44,581 +494,172 @@ collections:
       widget: file
       required: false
       accept: application/pdf
+  - name: identite-fr
+    label: Métier, localisation et libellés des boutons · Français
+    file: src/data/sections/identite-fr.json
+    fields:
+    - name: role
+      label: Intitulé du métier
+      widget: string
+    - name: location
+      label: Ville
+      widget: string
+    - name: region
+      label: Région
+      widget: string
+    - name: portraitAlt
+      label: Texte alternatif du portrait
+      widget: string
+    - name: write
+      label: Bouton e-mail
+      widget: string
+    - name: download
+      label: Bouton de téléchargement
+      widget: string
+    - name: downloadFallback
+      label: Bouton du CV français en l’absence de traduction
+      widget: string
+  - name: identite-en
+    label: Métier, localisation et libellés des boutons · Anglais
+    file: src/data/sections/identite-en.json
+    fields:
+    - name: role
+      label: Intitulé du métier
+      widget: string
+    - name: location
+      label: Ville
+      widget: string
+    - name: region
+      label: Région
+      widget: string
+    - name: portraitAlt
+      label: Texte alternatif du portrait
+      widget: string
+    - name: write
+      label: Bouton e-mail
+      widget: string
+    - name: download
+      label: Bouton de téléchargement
+      widget: string
+    - name: downloadFallback
+      label: Bouton du CV français en l’absence de traduction
+      widget: string
+- name: navigation
+  label: Navigation et accessibilité
+  files:
+  - name: menu-fr
+    label: Menu et libellés des commandes · Français
+    file: src/data/sections/menu-fr.json
+    fields:
+    - name: profile
+      label: Onglet Profil
+      widget: string
+    - name: career
+      label: Onglet Parcours
+      widget: string
+    - name: skills
+      label: Onglet Savoir-faire
+      widget: string
+    - name: navigation
+      label: Nom du menu
+      widget: string
+    - name: preferences
+      label: Nom du groupe de réglages
+      widget: string
+    - name: skip
+      label: Lien d’accès au contenu
+      widget: string
+    - name: language
+      label: Libellé du sélecteur de langue
+      widget: string
+    - name: theme
+      label: Libellé du bouton de thème
+      widget: string
+    - name: contact
+      label: Libellé du bloc contact
+      widget: string
+  - name: menu-en
+    label: Menu et libellés des commandes · Anglais
+    file: src/data/sections/menu-en.json
+    fields:
+    - name: profile
+      label: Onglet Profil
+      widget: string
+    - name: career
+      label: Onglet Parcours
+      widget: string
+    - name: skills
+      label: Onglet Savoir-faire
+      widget: string
+    - name: navigation
+      label: Nom du menu
+      widget: string
+    - name: preferences
+      label: Nom du groupe de réglages
+      widget: string
+    - name: skip
+      label: Lien d’accès au contenu
+      widget: string
+    - name: language
+      label: Libellé du sélecteur de langue
+      widget: string
+    - name: theme
+      label: Libellé du bouton de thème
+      widget: string
+    - name: contact
+      label: Libellé du bloc contact
+      widget: string
+- name: referencement
+  label: Référencement
+  files:
+  - name: seo-fr
+    label: Titre de l’onglet et description · Français
+    file: src/data/sections/seo-fr.json
+    fields:
+    - name: title
+      label: Titre de l’onglet
+      widget: string
+    - name: description
+      label: Description
+      widget: text
+  - name: seo-en
+    label: Titre de l’onglet et description · Anglais
+    file: src/data/sections/seo-en.json
+    fields:
+    - name: title
+      label: Titre de l’onglet
+      widget: string
+    - name: description
+      label: Description
+      widget: text
+  - name: indexation
+    label: Visibilité dans les moteurs de recherche
+    file: src/data/sections/indexation.json
+    fields:
     - name: indexable
       label: Autoriser l’indexation par les moteurs de recherche
       widget: boolean
       default: false
-- name: contenus
-  label: Pages et traductions
-  delete: false
+- name: pied-de-page
+  label: Pied de page
   files:
-  - name: fr
-    label: Français
-    file: src/content/fr.json
+  - name: mentions-fr
+    label: Copyright et mentions des marques · Français
+    file: src/data/sections/mentions-fr.json
     fields:
-    - name: seo
-      label: Référencement
-      widget: object
-      fields:
-      - name: title
-        label: Titre de l’onglet
-        widget: string
-      - name: description
-        label: Description
-        widget: text
-    - name: nav
-      label: Navigation et accessibilité
-      widget: object
-      fields:
-      - name: profile
-        label: Onglet Profil
-        widget: string
-      - name: career
-        label: Onglet Parcours
-        widget: string
-      - name: skills
-        label: Onglet Savoir-faire
-        widget: string
-      - name: navigation
-        label: Nom du menu
-        widget: string
-      - name: preferences
-        label: Nom du groupe de réglages
-        widget: string
-      - name: skip
-        label: Lien d’accès au contenu
-        widget: string
-      - name: language
-        label: Libellé du sélecteur de langue
-        widget: string
-      - name: theme
-        label: Libellé du bouton de thème
-        widget: string
-      - name: contact
-        label: Libellé du bloc contact
-        widget: string
-    - name: identity
-      label: Identité, lieu et boutons
-      widget: object
-      fields:
-      - name: role
-        label: Intitulé du métier
-        widget: string
-      - name: location
-        label: Ville
-        widget: string
-      - name: region
-        label: Région
-        widget: string
-      - name: portraitAlt
-        label: Texte alternatif du portrait
-        widget: string
-      - name: write
-        label: Bouton e-mail
-        widget: string
-      - name: download
-        label: Bouton de téléchargement
-        widget: string
-      - name: downloadFallback
-        label: Bouton du CV français en l’absence de traduction
-        widget: string
-    - name: profile
-      label: Page Profil
-      widget: object
-      fields:
-      - name: heading
-        label: Accroche
-        widget: text
-      - name: description
-        label: Introduction
-        widget: text
-      - name: careerLink
-        label: Lien vers le parcours
-        widget: string
-      - name: skillsLink
-        label: Lien vers les savoir-faire
-        widget: string
-      - name: imageAlt
-        label: Texte alternatif de la photo
-        widget: string
-    - name: career
-      label: Page Parcours
-      widget: object
-      fields:
-      - name: openingsTitle
-        label: Titre des ouvertures
-        widget: string
-      - name: openings
-        label: Créations de boutiques
-        widget: list
-        fields:
-        - name: title
-          label: Titre ou enseigne
-          widget: string
-        - name: label
-          label: Lieu, période ou établissement
-          widget: string
-          required: false
-        - name: description
-          label: Description
-          widget: text
-        - name: mark
-          label: Monogramme de remplacement
-          widget: string
-          required: false
-        - name: logos
-          label: Logos
-          widget: list
-          field:
-            name: logo
-            label: Logo
-            widget: image
-          required: false
-        summary: '{{title}}'
-        required: false
-      - name: caseStudy
-        label: Cas MOA
-        widget: object
-        fields:
-        - name: title
-          label: Titre du cas
-          widget: string
-        - name: details
-          label: Implantation, rôle et résultats
-          widget: list
-          fields:
-          - name: label
-            label: Libellé
-            widget: string
-          - name: text
-            label: Texte
-            widget: text
-          summary: '{{label}}'
-          required: false
-      - name: experienceTitle
-        label: Titre des expériences professionnelles
-        widget: string
-      - name: openingsLink
-        label: Lien vers la création de boutiques
-        widget: string
-      - name: experience
-        label: Expériences professionnelles (du plus récent au plus ancien)
-        widget: list
-        fields:
-        - name: title
-          label: Titre ou enseigne
-          widget: string
-        - name: label
-          label: Lieu, période ou établissement
-          widget: string
-          required: false
-        - name: description
-          label: Description
-          widget: text
-        - name: mark
-          label: Monogramme de remplacement
-          widget: string
-          required: false
-        - name: logos
-          label: Logos
-          widget: list
-          field:
-            name: logo
-            label: Logo
-            widget: image
-          required: false
-        summary: '{{title}}'
-        required: false
-      - name: education
-        label: Groupes de formations
-        widget: list
-        fields:
-        - name: title
-          label: Titre du groupe
-          widget: string
-        - name: items
-          label: Cartes de formation
-          widget: list
-          fields:
-          - name: title
-            label: Titre ou enseigne
-            widget: string
-          - name: label
-            label: Lieu, période ou établissement
-            widget: string
-            required: false
-          - name: description
-            label: Description
-            widget: text
-          - name: mark
-            label: Monogramme de remplacement
-            widget: string
-            required: false
-          - name: logos
-            label: Logos
-            widget: list
-            field:
-              name: logo
-              label: Logo
-              widget: image
-            required: false
-          summary: '{{title}}'
-          required: false
-        summary: '{{title}}'
-        required: false
-    - name: skills
-      label: Page Savoir-faire
-      widget: object
-      fields:
-      - name: feature
-        label: Exemple de merchandising
-        widget: object
-        fields:
-        - name: title
-          label: Titre
-          widget: string
-        - name: text
-          label: Description
-          widget: text
-        - name: imageAlt
-          label: Texte alternatif de la photo
-          widget: string
-        - name: caption
-          label: Légende
-          widget: string
-          required: false
-        - name: careerLink
-          label: Libellé du lien vers le parcours
-          widget: string
-      - name: groups
-        label: Compétences, savoir-être et outils
-        widget: list
-        fields:
-        - name: title
-          label: Titre du groupe
-          widget: string
-        - name: items
-          label: Cartes
-          widget: list
-          fields:
-          - name: title
-            label: Titre ou enseigne
-            widget: string
-          - name: label
-            label: Lieu, période ou établissement
-            widget: string
-            required: false
-          - name: description
-            label: Description
-            widget: text
-          - name: mark
-            label: Monogramme de remplacement
-            widget: string
-            required: false
-          - name: logos
-            label: Logos
-            widget: list
-            field:
-              name: logo
-              label: Logo
-              widget: image
-            required: false
-          summary: '{{title}}'
-          required: false
-        summary: '{{title}}'
-        required: false
-    - name: footer
-      label: Pied de page
-      widget: object
-      fields:
-      - name: copyright
-        label: Copyright
-        widget: string
-      - name: trademarks
-        label: Mention des marques
-        widget: text
-  - name: en
-    label: English
-    file: src/content/en.json
+    - name: copyright
+      label: Copyright
+      widget: string
+    - name: trademarks
+      label: Mention des marques
+      widget: text
+  - name: mentions-en
+    label: Copyright et mentions des marques · Anglais
+    file: src/data/sections/mentions-en.json
     fields:
-    - name: seo
-      label: Référencement
-      widget: object
-      fields:
-      - name: title
-        label: Titre de l’onglet
-        widget: string
-      - name: description
-        label: Description
-        widget: text
-    - name: nav
-      label: Navigation et accessibilité
-      widget: object
-      fields:
-      - name: profile
-        label: Onglet Profil
-        widget: string
-      - name: career
-        label: Onglet Parcours
-        widget: string
-      - name: skills
-        label: Onglet Savoir-faire
-        widget: string
-      - name: navigation
-        label: Nom du menu
-        widget: string
-      - name: preferences
-        label: Nom du groupe de réglages
-        widget: string
-      - name: skip
-        label: Lien d’accès au contenu
-        widget: string
-      - name: language
-        label: Libellé du sélecteur de langue
-        widget: string
-      - name: theme
-        label: Libellé du bouton de thème
-        widget: string
-      - name: contact
-        label: Libellé du bloc contact
-        widget: string
-    - name: identity
-      label: Identité, lieu et boutons
-      widget: object
-      fields:
-      - name: role
-        label: Intitulé du métier
-        widget: string
-      - name: location
-        label: Ville
-        widget: string
-      - name: region
-        label: Région
-        widget: string
-      - name: portraitAlt
-        label: Texte alternatif du portrait
-        widget: string
-      - name: write
-        label: Bouton e-mail
-        widget: string
-      - name: download
-        label: Bouton de téléchargement
-        widget: string
-      - name: downloadFallback
-        label: Bouton du CV français en l’absence de traduction
-        widget: string
-    - name: profile
-      label: Page Profil
-      widget: object
-      fields:
-      - name: heading
-        label: Accroche
-        widget: text
-      - name: description
-        label: Introduction
-        widget: text
-      - name: careerLink
-        label: Lien vers le parcours
-        widget: string
-      - name: skillsLink
-        label: Lien vers les savoir-faire
-        widget: string
-      - name: imageAlt
-        label: Texte alternatif de la photo
-        widget: string
-    - name: career
-      label: Page Parcours
-      widget: object
-      fields:
-      - name: openingsTitle
-        label: Titre des ouvertures
-        widget: string
-      - name: openings
-        label: Créations de boutiques
-        widget: list
-        fields:
-        - name: title
-          label: Titre ou enseigne
-          widget: string
-        - name: label
-          label: Lieu, période ou établissement
-          widget: string
-          required: false
-        - name: description
-          label: Description
-          widget: text
-        - name: mark
-          label: Monogramme de remplacement
-          widget: string
-          required: false
-        - name: logos
-          label: Logos
-          widget: list
-          field:
-            name: logo
-            label: Logo
-            widget: image
-          required: false
-        summary: '{{title}}'
-        required: false
-      - name: caseStudy
-        label: Cas MOA
-        widget: object
-        fields:
-        - name: title
-          label: Titre du cas
-          widget: string
-        - name: details
-          label: Implantation, rôle et résultats
-          widget: list
-          fields:
-          - name: label
-            label: Libellé
-            widget: string
-          - name: text
-            label: Texte
-            widget: text
-          summary: '{{label}}'
-          required: false
-      - name: experienceTitle
-        label: Titre des expériences professionnelles
-        widget: string
-      - name: openingsLink
-        label: Lien vers la création de boutiques
-        widget: string
-      - name: experience
-        label: Expériences professionnelles (du plus récent au plus ancien)
-        widget: list
-        fields:
-        - name: title
-          label: Titre ou enseigne
-          widget: string
-        - name: label
-          label: Lieu, période ou établissement
-          widget: string
-          required: false
-        - name: description
-          label: Description
-          widget: text
-        - name: mark
-          label: Monogramme de remplacement
-          widget: string
-          required: false
-        - name: logos
-          label: Logos
-          widget: list
-          field:
-            name: logo
-            label: Logo
-            widget: image
-          required: false
-        summary: '{{title}}'
-        required: false
-      - name: education
-        label: Groupes de formations
-        widget: list
-        fields:
-        - name: title
-          label: Titre du groupe
-          widget: string
-        - name: items
-          label: Cartes de formation
-          widget: list
-          fields:
-          - name: title
-            label: Titre ou enseigne
-            widget: string
-          - name: label
-            label: Lieu, période ou établissement
-            widget: string
-            required: false
-          - name: description
-            label: Description
-            widget: text
-          - name: mark
-            label: Monogramme de remplacement
-            widget: string
-            required: false
-          - name: logos
-            label: Logos
-            widget: list
-            field:
-              name: logo
-              label: Logo
-              widget: image
-            required: false
-          summary: '{{title}}'
-          required: false
-        summary: '{{title}}'
-        required: false
-    - name: skills
-      label: Page Savoir-faire
-      widget: object
-      fields:
-      - name: feature
-        label: Exemple de merchandising
-        widget: object
-        fields:
-        - name: title
-          label: Titre
-          widget: string
-        - name: text
-          label: Description
-          widget: text
-        - name: imageAlt
-          label: Texte alternatif de la photo
-          widget: string
-        - name: caption
-          label: Légende
-          widget: string
-          required: false
-        - name: careerLink
-          label: Libellé du lien vers le parcours
-          widget: string
-      - name: groups
-        label: Compétences, savoir-être et outils
-        widget: list
-        fields:
-        - name: title
-          label: Titre du groupe
-          widget: string
-        - name: items
-          label: Cartes
-          widget: list
-          fields:
-          - name: title
-            label: Titre ou enseigne
-            widget: string
-          - name: label
-            label: Lieu, période ou établissement
-            widget: string
-            required: false
-          - name: description
-            label: Description
-            widget: text
-          - name: mark
-            label: Monogramme de remplacement
-            widget: string
-            required: false
-          - name: logos
-            label: Logos
-            widget: list
-            field:
-              name: logo
-              label: Logo
-              widget: image
-            required: false
-          summary: '{{title}}'
-          required: false
-        summary: '{{title}}'
-        required: false
-    - name: footer
-      label: Pied de page
-      widget: object
-      fields:
-      - name: copyright
-        label: Copyright
-        widget: string
-      - name: trademarks
-        label: Mention des marques
-        widget: text
+    - name: copyright
+      label: Copyright
+      widget: string
+    - name: trademarks
+      label: Mention des marques
+      widget: text

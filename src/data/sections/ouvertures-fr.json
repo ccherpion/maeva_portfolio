@@ -1,0 +1,49 @@
+{
+  "openingsTitle": "Création de trois boutiques",
+  "openings": [
+    {
+      "title": "MOA · Les Océanides",
+      "label": "La Teste-de-Buch · 2015–2023",
+      "description": "Création et lancement d’un point de vente MOA aux Océanides.",
+      "logos": [
+        "/marques/moa.png"
+      ],
+      "mark": "MOA"
+    },
+    {
+      "title": "MOA · Auchan Biganos",
+      "label": "Biganos · 2015–2023",
+      "description": "Création et ouverture d’un autre point de vente MOA à Auchan Biganos.",
+      "logos": [
+        "/marques/moa.png"
+      ],
+      "mark": "MOA"
+    },
+    {
+      "title": "Karl Marc John",
+      "label": "La Teste-de-Buch, puis Arcachon · 2014–2018",
+      "description": "Création d’une boutique de prêt-à-porter haut de gamme et développement du projet jusqu’à la revente à la maison mère. Direction quotidienne du magasin, avec une salariée et 80 000 € de chiffre d’affaires mensuel moyen.",
+      "logos": [
+        "/marques/kmj.png"
+      ],
+      "mark": "KMJ"
+    }
+  ],
+  "caseStudy": {
+    "title": "MOA, de l’ouverture au pilotage",
+    "details": [
+      {
+        "label": "Implantation",
+        "text": "Deux points de vente à créer dans le bassin d’Arcachon, aux Océanides et à Auchan Biganos."
+      },
+      {
+        "label": "Mon rôle",
+        "text": "Monter et ouvrir les boutiques, puis organiser leur activité, suivre les ventes et les stocks et animer les équipes."
+      },
+      {
+        "label": "Résultats",
+        "text": "Deux boutiques pilotées de 2015 à 2023, jusqu’à six salariés encadrés et jusqu’à 60 000 € de chiffre d’affaires mensuel."
+      }
+    ]
+  }
+}

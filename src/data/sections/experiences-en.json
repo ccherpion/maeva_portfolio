@@ -1,0 +1,107 @@
+{
+  "experienceTitle": "Professional experience",
+  "experience": [
+    {
+      "title": "Allianz",
+      "label": "Since 2026 · Current",
+      "description": "Welcome and assist customers in an insurance agency.",
+      "mark": "A",
+      "logos": [
+        "/marques/allianz.svg"
+      ]
+    },
+    {
+      "title": "Crédit Agricole — Business Centre",
+      "label": "La Teste-de-Buch · 2025–2026",
+      "description": "Provided temporary support to business advisers, greeted clients and followed up on enquiries.",
+      "mark": "C",
+      "logos": [
+        "/marques/ca.svg"
+      ]
+    },
+    {
+      "title": "Enjoy",
+      "label": "Arcachon · 2025",
+      "description": "Advised customers and assisted with in-store sales.",
+      "mark": "E",
+      "logos": [
+
+      ]
+    },
+    {
+      "title": "BMW",
+      "label": "La Teste-de-Buch · 2025",
+      "description": "Welcomed workshop customers, monitored repairs with the after-sales team and coordinated vehicle handovers.",
+      "mark": "B",
+      "logos": [
+        "/marques/bmw.svg"
+      ]
+    },
+    {
+      "title": "Superdry & Kiwi",
+      "label": "Arcachon and Cap Ferret · 2014",
+      "description": "Handled sales and customer advice across several stores.",
+      "mark": "S",
+      "logos": [
+        "/marques/superdry.svg",
+        "/marques/kiwi.jpg"
+      ]
+    },
+    {
+      "title": "Bérénice",
+      "label": "Rue Porte-Dijeaux, Bordeaux · 2012–2013",
+      "description": "Advised customers on premium collections and consistently met sales targets for performance bonuses.",
+      "mark": "B",
+      "logos": [
+        "/marques/berenice.svg"
+      ]
+    },
+    {
+      "title": "Des Petits Hauts",
+      "label": "Rue de Passy, Paris · 2012",
+      "description": "Managed the Passy store with a brief to improve sales. Daily sales reached €9,000.",
+      "mark": "D",
+      "logos": [
+        "/marques/dph.svg"
+      ]
+    },
+    {
+      "title": "Sephora & Camaïeu",
+      "label": "Bordeaux · 2012",
+      "description": "Temporary sales and advisory roles in fashion and beauty, with training in makeup and beauty advice.",
+      "mark": "S",
+      "logos": [
+        "/marques/sephora.svg",
+        "/marques/camaieu.svg"
+      ]
+    },
+    {
+      "title": "Des Petits Hauts",
+      "label": "Arcachon · 2011",
+      "description": "Sales associate in premium ready-to-wear.",
+      "mark": "D",
+      "logos": [
+        "/marques/dph.svg"
+      ]
+    },
+    {
+      "title": "Jane de Boy",
+      "label": "Arcachon · 2011",
+      "description": "Managed a jewellery store, reorganised the sales floor and prepared collection displays for the season.",
+      "mark": "J",
+      "logos": [
+        "/marques/jdb.svg"
+      ]
+    },
+    {
+      "title": "Pinasse",
+      "label": "Arcachon · 2011",
+      "description": "Welcomed customers and handled in-store sales.",
+      "mark": "P",
+      "logos": [
+
+      ]
+    }
+  ],
+  "openingsLink": "Explore the three store openings"
+}

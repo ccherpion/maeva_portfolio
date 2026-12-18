@@ -1,0 +1,79 @@
+{
+  "groups": [
+    {
+      "title": "Professional skills",
+      "items": [
+        {
+          "title": "Team management",
+          "mark": "ME",
+          "description": "Recruit, train and support sales staff, organise schedules and monitor team targets."
+        },
+        {
+          "title": "Retail operations",
+          "mark": "PC",
+          "description": "Monitor sales and stock, run stocktakes and adjust orders to demand."
+        },
+        {
+          "title": "Visual merchandising",
+          "mark": "MV",
+          "description": "Design window displays, manage replenishment and adapt collection presentation to the seasons."
+        },
+        {
+          "title": "Customer relations",
+          "mark": "RC",
+          "description": "Advise customers, build loyalty and follow up on exchanges and alterations."
+        },
+        {
+          "title": "Administration",
+          "mark": "SA",
+          "description": "Track takings, prepare cash floats and bank deposits, handle contracts and check payroll."
+        },
+        {
+          "title": "Banking and insurance",
+          "mark": "BA",
+          "description": "Welcome and direct clients, handle their enquiries and support advisers with case follow-up."
+        }
+      ]
+    },
+    {
+      "title": "Personal strengths",
+      "items": [
+        {
+          "title": "Organisation",
+          "mark": "O",
+          "description": "Set priorities and manage schedules in a retail environment."
+        },
+        {
+          "title": "People skills",
+          "mark": "AR",
+          "description": "Build rapport and adapt my approach to customers and colleagues."
+        },
+        {
+          "title": "Eye for detail",
+          "mark": "SE",
+          "description": "Pay close attention to how collections and retail spaces are presented."
+        }
+      ]
+    },
+    {
+      "title": "Tools and digital communication",
+      "items": [
+        {
+          "title": "Microsoft Excel",
+          "description": "Track sales, cash discrepancies and targets using dashboards.",
+          "mark": "X"
+        },
+        {
+          "title": "Microsoft Word",
+          "description": "Prepare and format documents for administrative follow-up.",
+          "mark": "W"
+        },
+        {
+          "title": "Digital communication",
+          "description": "Plan photo shoots, publish on Instagram and Facebook, answer customer enquiries and track orders.",
+          "mark": "CN"
+        }
+      ]
+    }
+  ]
+}
