@@ -1,0 +1,508 @@
+---
+import '@fontsource-variable/bodoni-moda';
+const { page = 'accueil' } = Astro.props;
+const navigation = [
+  ['accueil', 'Profil', './index.html'],
+  ['parcours', 'Parcours', './parcours.html'],
+  ['savoir-faire', 'Savoir-faire', './savoir-faire.html'],
+  ['contact', 'Contact', './contact.html'],
+];
+const pageLabel = navigation.find(([id]) => id === page)?.[1];
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'maeva@icloud.com';
+const phone = import.meta.env.PUBLIC_CONTACT_PHONE ?? '06 70 37 02 43';
+const phoneLink = phone.replace(/[^+0-9]/g, '').replace(/^0/, '+33');
+const brands: Record<string, string> = {
+  'MOA': 'moa.png', 'Karl Marc John': 'kmj.png', 'Des Petits Hauts': 'dph.svg',
+  'Jane de Boy': 'jdb.svg', 'Bérénice': 'berenice.svg', 'Kiwi': 'kiwi.jpg',
+  'Superdry': 'superdry.svg', 'Sephora': 'sephora.svg', 'Camaïeu': 'camaieu.svg',
+  'BMW': 'bmw.svg', 'Crédit Agricole': 'ca.svg', 'Allianz': 'allianz.svg',
+};
+const otherExperiences = [
+  ['Allianz', 'En poste', 'Expérience en agence d’assurances.'],
+  ['Crédit Agricole — Espace Pro', 'La Teste-de-Buch · 2025–2026', 'Assistante clientèle en remplacement. Accueil, orientation, suivi des demandes et appui administratif aux conseillers.'],
+  ['Enjoy', 'Arcachon · 2025', 'Vendeuse.'],
+  ['BMW', 'La Teste-de-Buch · 2025', 'Réceptionniste et assistante SAV. Suivi des réparations et restitution des véhicules.'],
+  ['Superdry & Kiwi', 'Arcachon et Cap Ferret · 2014', 'Vendeuse multiboutique.'],
+  ['Bérénice', 'Bordeaux, rue Porte-Dijeaux · 2012–2013', 'Vendeuse en prêt-à-porter haut de gamme. Primes sur objectifs obtenues à chaque période.'],
+  ['Sephora & Camaïeu', 'Bordeaux · 2012', 'Missions de vente en intérim. Formation au maquillage et conseil en esthétique.'],
+  ['Des Petits Hauts', 'Arcachon · 2011', 'Vendeuse en prêt-à-porter haut de gamme.'],
+  ['Pinasse', 'Arcachon · 2011', 'Vendeuse.'],
+];
+const education = [
+  {
+    title: 'Études et diplômes',
+    items: [
+      { title: 'Études de commerce', label: 'ISEG · Deux ans', description: 'Gestion, droit et économie.', logo: 'iseg.svg' },
+      { title: 'Cursus en esthétique', label: 'École Esthétique Française de Bordeaux', description: 'Formation au BP esthétique sur deux ans et CAP esthétique en 2009.', logo: null },
+      { title: 'Baccalauréat STG', label: 'Lycée de Grand Air · 2008', description: 'Informatique, marketing et gestion.', logo: 'grand-air.jpg' },
+    ],
+  },
+  {
+    title: 'Formation continue',
+    items: [
+      { title: 'Bureautique', label: 'COBAS · 2024', description: 'Formation à Microsoft Word et Excel.', logo: 'cobas.png' },
+    ],
+  },
+];
+const knowledge = [
+  { title: 'Microsoft Excel', description: 'Suivre le chiffre d’affaires, les écarts de caisse et les objectifs en tableau de bord.' },
+  { title: 'Microsoft Word', description: 'Préparer et mettre en forme des documents dans le cadre du suivi administratif.' },
+  { title: 'Communication numérique', description: 'Préparer les publications et stories, répondre aux clientes et suivre les commandes sur Instagram et Facebook.' },
+];
+const experiences = [
+  ['MOA', 'Les Océanides, La Teste-de-Buch et Auchan, Biganos · 2015–2023', 'Responsable gérante salariée. J’ai monté et développé les deux boutiques MOA, aux Océanides et à Auchan Biganos. Jusqu’à 6 salariés et 60 000 € de chiffre d’affaires mensuel.'],
+  ['Karl Marc John', 'Les Océanides, La Teste-de-Buch, puis Arcachon · 2014–2018', 'Responsable gérante salariée. J’ai monté et développé la boutique de prêt-à-porter haut de gamme, implantée aux Océanides puis à Arcachon, avant sa revente à la maison mère. Une salariée encadrée et 80 000 € de chiffre d’affaires mensuel moyen.'],
+  ['Des Petits Hauts', 'Paris, rue de Passy · 2012', 'Responsable de boutique, avec pour mission de relancer les ventes. Le chiffre d’affaires journalier a atteint jusqu’à 9 000 €.'],
+  ['Jane de Boy', 'Arcachon · 2011', 'Responsable de la boutique de bijoux. Refonte de l’espace de vente et préparation de la saison.'],
+];
+---
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{page === "accueil" ? "Maeva Gaudin — Direction de boutique & merchandising" : `${pageLabel} — Maeva Gaudin`}</title>
+  <meta name="description" content="Le parcours de Maeva Gaudin en direction de boutique, management d’équipes et merchandising." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:title" content="Maeva Gaudin — Direction de boutique & merchandising" />
+  <meta property="og:description" content="Pilotage de boutiques, management d’équipes et mise en valeur des collections." />
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="layout">
+  <aside class="identity" aria-label="Profil de Maeva Gaudin">
+    <a class="identity-name" href="./index.html">Maeva<br />Gaudin</a>
+    <p>Direction de boutique<br />&amp; merchandising</p>
+    <p class="identity-location">La Teste-de-Buch<br />Bassin d’Arcachon</p>
+    <ul class="identity-skills">
+      <li>Gestion multiboutique</li>
+      <li>Management d’équipes</li>
+      <li>Merchandising visuel</li>
+    </ul>
+    {email && <a class="action" href={`mailto:${email}`}>Écrire à Maeva <span aria-hidden="true">→</span></a>}
+  </aside>
+  <div class="reading">
+  <header class="wrap top">
+    <a class="home" href="./index.html" aria-label="Accueil — Maeva Gaudin">La Teste-de-Buch</a>
+    <nav aria-label="Navigation principale">
+      {navigation.map(([id, label, href]) => <a href={href} aria-current={id === page ? "page" : undefined}>{label}</a>)}
+    </nav>
+  </header>
+  <main id="contenu" tabindex="-1">
+    {page === "accueil" && <>
+    <div class="wrap">
+      <h1>Maeva Gaudin</h1>
+      <p class="subtitle">Direction de boutique &amp; merchandising</p>
+      <section class="hero" aria-labelledby="intro">
+        <div class="introduction">
+          <h2 id="intro">Le sens du détail,<br />le goût du terrain.</h2>
+          <p>Management d’équipes, pilotage de boutiques et mise en valeur des collections.</p>
+          <a class="action" href="./parcours.html">Découvrir mon parcours <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="./editorial.jpg" width="855" height="474" alt="Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial." fetchpriority="high" />
+      </section>
+      <div class="profile-actions">
+        <a class="action" href="./savoir-faire.html">Voir mes savoir-faire <span aria-hidden="true">→</span></a>
+        <a class="action" href="./contact.html">Me contacter <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    </>}
+    {page === "parcours" && <>
+    <section class="wrap chapter" id="parcours">
+      <h1>Parcours</h1>
+      <p class="page-lead">J’ai monté <strong>trois boutiques</strong> : deux pour MOA et une pour Karl Marc John. Cette expérience entrepreneuriale m’a appris à lancer un point de vente, à faire grandir une équipe et à développer l’activité commerciale.</p>
+      {[
+        ['Direction de boutique', experiences],
+        ['Vente et relation clientèle', otherExperiences],
+      ].map(([heading, entries]) => (
+        <section class="career-group" id={heading === "Direction de boutique" ? "direction" : undefined}>
+          <h2>{heading}</h2>
+          <ol class="timeline">
+            {entries.map(([name, dates, description]) => {
+              const logos = name.split(' — ')[0].split(' & ').map(brand => brands[brand]).filter(Boolean);
+              return (
+                <li class="timeline-entry">
+                  <article class="experience-card">
+                    <div class="experience-heading">
+                      {logos.length > 0 && (
+                        <div class="experience-logos" aria-hidden="true">
+                          {logos.map(logo => <img src={`./marques/${logo}`} alt="" loading="lazy" decoding="async" />)}
+                        </div>
+                      )}
+                      <div>
+                        <h3>{name}</h3>
+                        <p class="meta">{dates}</p>
+                      </div>
+                    </div>
+                    <p class="experience-description">{description}</p>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+      {education.map(({ title, items }) => (
+        <section class="career-group">
+          <h2>{title}</h2>
+          <ul class="timeline" role="list">
+            {items.map(item => (
+              <li class="timeline-entry">
+                <article class="experience-card">
+                  <div class="experience-heading">
+                    {item.logo && (
+                      <div class="experience-logos" aria-hidden="true">
+                        <img src={`./formations/${item.logo}`} alt="" loading="lazy" decoding="async" />
+                      </div>
+                    )}
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p class="meta">{item.label}</p>
+                    </div>
+                  </div>
+                  <p class="experience-description">{item.description}</p>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <section class="career-group">
+        <h2>Outils et domaines de connaissance</h2>
+        <ul class="timeline" role="list">
+          {knowledge.map(({ title, description }) => (
+            <li class="timeline-entry">
+              <article class="experience-card">
+                <h3>{title}</h3>
+                <p class="experience-description">{description}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </section>
+    </>}
+    {page === "savoir-faire" && <>
+    <section class="wrap chapter" id="savoir-faire">
+      <h1>Savoir-faire</h1>
+      <section class="retail-feature" aria-labelledby="mise-en-valeur">
+        <figure>
+          <img src="./merchandising.jpg" width="1320" height="880" alt="Collection de vêtements disposée par couleur, avec un présentoir en pierre dans une boutique." decoding="async" />
+          <figcaption>Illustration éditoriale</figcaption>
+        </figure>
+        <div>
+          <h2 id="mise-en-valeur">Mettre la collection en scène</h2>
+          <p>Chez Jane de Boy à Arcachon, j’ai repensé l’espace de vente et préparé la boutique pour la saison. Cette expérience résume une part de mon métier : organiser l’offre pour que les pièces se repèrent facilement et que le conseil trouve sa place.</p>
+          <a class="action" href="./parcours.html#direction">Voir mon parcours <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+      <div class="entries skills">
+        <article><h3>Management</h3><p>Recruter, former et animer les équipes. Mener les entretiens, organiser les plannings, suivre les objectifs et gérer les contrats et la vérification de la paie.</p></article>
+        <article><h3>Pilotage</h3><p>Suivre les ventes et les stocks, gérer les inventaires et ajuster les commandes aux habitudes de la clientèle.</p></article>
+        <article><h3>Merchandising</h3><p>Composer les vitrines, organiser les réassorts, adapter la présentation aux saisons et gérer les promotions, les prix et les soldes.</p></article>
+        <article><h3>Relation client</h3><p>Conseiller, fidéliser et gérer les échanges, les retouches et les demandes SAV.</p></article>
+        <article><h3>Communication de marque</h3><p>Réaliser des séances photo, préparer les publications et stories, répondre aux clientes et suivre les commandes sur Instagram et Facebook.</p></article>
+        <article><h3>Suivi commercial</h3><p>Tenir les tableaux de bord Excel, suivre les recettes et les écarts et préparer les fonds de caisse et les remises en banque, puis suivre les comptes et le bilan.</p></article>
+        <article><h3>Banque et assurance</h3><p>Accueillir et orienter les clients, traiter les demandes courantes et accompagner les conseillers dans le suivi des dossiers et des opérations bancaires de base.</p></article>
+      </div>
+    </section>
+    </>}
+    {page === "contact" && <>
+    <section class="wrap chapter contact" id="contact">
+      <h1>Contact</h1>
+      <p>La Teste-de-Buch · Bassin d’Arcachon</p>
+      <p class="page-lead">Échangeons sur un projet de boutique, de merchandising ou de management d’équipe.</p>
+      <address class="contact-details">
+        {email && <a href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>}
+        {phone && <a href={`tel:${phoneLink}`}>{phone} <span aria-hidden="true">↗</span></a>}
+      </address>
+    </section>
+    </>}
+  </main>
+  <footer class="wrap footer"><a href="./index.html">Maeva Gaudin</a></footer>
+  </div>
+  </div>
+</body>
+</html>
+<style is:global>
+:root {
+  color: #101c2e;
+  background: #fff;
+  --green: #09241d;
+  --line: #b9c0bd;
+  --display: "Bodoni Moda Variable", Didot, Georgia, serif;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+.wrap { width: min(94%, 1600px); margin-inline: auto; }
+.skip { position: absolute; top: 0; left: 1rem; padding: .5rem; background: white; transform: translateY(-120%); z-index: 1; }
+.skip:focus { transform: none; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .15rem 1.5rem; border-bottom: 1px solid currentColor; font-size: .88rem; padding: .35rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem, 3vw, 2.5rem); }
+nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+h1, h2, h3, .subtitle { font-family: var(--display); font-weight: 400; }
+h1 { text-align: center; text-transform: uppercase; letter-spacing: -.055em; font-size: clamp(2.65rem, 12.1vw, 12rem); line-height: .98; padding: .19em 0 .08em; }
+.subtitle { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 2rem); text-align: center; font-size: clamp(1rem, 2vw, 1.75rem); line-height: 1.3; }
+.subtitle::before, .subtitle::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); margin-block: clamp(1.75rem, 3vw, 3rem) clamp(2rem, 6vw, 6rem); }
+.hero img { display: block; width: 100%; height: auto; grid-row: 1; grid-column: 1; }
+.introduction { grid-column: 2; }
+h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing: -.035em; }
+.introduction p { max-width: 40ch; margin-block: 1.25rem; font-size: clamp(1rem, 1.4vw, 1.3rem); }
+.action { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--green); }
+.chapter { padding-block: clamp(2rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+.chapter > h1 {
+  margin-bottom: 1.75rem;
+  padding: 0;
+  text-align: left;
+  text-transform: none;
+  font-size: clamp(3.2rem, 8vw, 8rem);
+}
+.home { text-decoration: none; }
+.home:hover, nav a[aria-current="page"] { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .top { view-transition-name: navigation; }
+  main { view-transition-name: content; }
+  ::view-transition-group(navigation),
+  ::view-transition-old(navigation),
+  ::view-transition-new(navigation) { animation: none; }
+  ::view-transition-old(content) { animation: 160ms ease-in both page-out; }
+  ::view-transition-new(content) { animation: 370ms cubic-bezier(.22, 1, .36, 1) both page-in; }
+  @keyframes page-out { to { opacity: 0; transform: translateY(-5px); } }
+  @keyframes page-in { from { opacity: 0; transform: translateY(9px); } }
+}
+.entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 4rem; }
+.skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+article { border-top: 1px solid var(--line); padding-top: 1rem; }
+article h3 { font-size: clamp(1.55rem, 2.7vw, 2.5rem); line-height: 1.15; margin-block: .25rem .5rem; }
+article p { max-width: 58ch; }
+.meta { font-size: .87rem; color: #3b514b; }
+.footer { padding-block: 1.3rem; font-family: var(--display); }
+@media (max-width: 800px) {
+  .wrap { width: 92%; }
+  h1 { font-size: clamp(2.5rem, 10.9vw, 6rem); }
+  .hero { grid-template-columns: 1fr; }
+  .introduction, .hero img { grid-column: auto; grid-row: auto; }
+  .hero img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
+}
+@media (max-width: 560px) {
+  .entries, .skills { grid-template-columns: 1fr; }
+  .top { padding-top: .55rem; }
+}
+
+/* Colonne de profil et espace de lecture */
+.reading { min-width: 0; }
+.identity { display: none; }
+.top { position: sticky; top: 0; z-index: 2; background: #fff; }
+.skip { z-index: 3; }
+.career-group > h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
+.career-group + .career-group { margin-top: clamp(2rem, 5vw, 4rem); }
+.career-group > h2 { margin-bottom: 1.25rem; }
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(290px, calc((100% - 1.3rem) / 3))), 1fr));
+  gap: .65rem;
+  padding: 0;
+  list-style: none;
+}
+.timeline-entry { min-width: 0; }
+.timeline h3 { font-size: clamp(1.25rem, 1.65vw, 1.7rem); line-height: 1.12; margin-block: .15rem .3rem; }
+#parcours { padding-block: clamp(1.5rem, 3.5vw, 3rem); }
+#parcours > h1 { margin-bottom: .85rem; }
+#parcours .page-lead { margin-bottom: 1.25rem; }
+#parcours .career-group + .career-group { margin-top: clamp(1.35rem, 3vw, 2.4rem); }
+#parcours .career-group > h2 { margin-bottom: .7rem; }
+#parcours .entries { gap: .65rem 1rem; }
+#parcours .entries article { padding-top: .5rem; }
+#parcours .entries article h3 { font-size: 1.3rem; margin-block: .1rem .25rem; }
+@media (min-width: 1024px) {
+  .layout { display: grid; grid-template-columns: clamp(200px, 20vw, 290px) minmax(0, 1fr); min-height: 100vh; }
+  .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; }
+  .identity-name { display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 4vw, 4rem)/.97 var(--display); text-decoration: none; letter-spacing: -.035em; }
+  .identity-location, .identity-skills { margin-top: 1.5rem; padding: 1rem 0 0; border-top: 1px solid #79928b; font-size: .86rem; }
+  .identity-skills { list-style: none; }
+  .identity-skills li + li { margin-top: .45rem; }
+  .identity .action { color: inherit; margin-top: 1rem; }
+  .top .home { display: none; }
+  .top { justify-content: flex-end; }
+  .reading { container-type: inline-size; }
+  main h1 { font-size: clamp(2.75rem, 12cqw, 10rem); }
+  .chapter > h1 { font-size: clamp(3.2rem, 8cqw, 8rem); }
+  .hero h2 { font-size: clamp(2.1rem, 4.8cqw, 4.65rem); }
+  .hero { gap: clamp(1.5rem, 3.6cqw, 4rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity { view-transition-name: profile; }
+  ::view-transition-group(profile),
+  ::view-transition-old(profile),
+  ::view-transition-new(profile) { animation: none; }
+}
+.contact-details { display: grid; justify-items: start; gap: .45rem; font-style: normal; margin-top: 1.2rem; }
+.contact-details a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--green); overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .action span, .contact-details span { display: inline-block; transition: transform 220ms ease; }
+  .action:hover span, .action:focus-visible span,
+  .contact-details a:hover span, .contact-details a:focus-visible span { transform: translateX(4px); }
+  .hero { overflow: clip; }
+  @media (hover: hover) and (pointer: fine) {
+    .entries article, .experience-card {
+      transition: translate 480ms cubic-bezier(.16, 1, .3, 1), scale 480ms cubic-bezier(.16, 1, .3, 1), box-shadow 480ms ease, border-color 480ms ease;
+    }
+    .entries article:hover, .experience-card:hover {
+      position: relative; z-index: 1; translate: 0 -5px; scale: 1.02;
+      border-color: var(--green); box-shadow: 0 15px 32px -17px rgb(9 36 29 / .36);
+    }
+  }
+}
+.scramble-word { position: relative; display: inline-block; }
+.scramble-word > [aria-hidden] { position: absolute; inset: 0; white-space: nowrap; text-transform: none; }
+.scramble-word.is-scrambling > :first-child { opacity: 0; }
+
+.page-lead { max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.2rem); margin-block: 0 2rem; }
+.contact > p + .page-lead { margin-top: .75rem; }
+.profile-actions { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
+.experience-card {
+  height: 100%;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.experience-heading { display: flex; align-items: flex-start; gap: .65rem; }
+.experience-heading > div:last-child { min-width: 0; }
+.experience-heading .meta { font-size: .75rem; line-height: 1.35; }
+.experience-description { margin-top: .55rem; font-size: .9rem; line-height: 1.45; }
+.experience-logos { display: grid; flex: 0 0 clamp(80px, 8vw, 104px); gap: .3rem; padding: .25rem; }
+.experience-logos img { display: block; width: 100%; height: 42px; object-fit: contain; }
+.experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 52px; }
+.experience-logos:has(img + img) img { height: 29px; }
+.experience-logos img[src*="/formations/"] { height: 48px; }
+.retail-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); margin-bottom: 3rem; }
+.retail-feature figure { margin: 0; }
+.retail-feature img { width: 100%; height: auto; display: block; }
+.retail-feature figcaption { margin-top: .35rem; font-size: .75rem; color: #3b514b; }
+.retail-feature h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); margin-bottom: .7rem; }
+.retail-feature .action { margin-top: .5rem; }
+.career-group[id] { scroll-margin-top: 7rem; }
+.footer a { text-decoration: none; }
+@media (max-width: 700px) {
+  .retail-feature { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-revealing { animation: reveal-content var(--reveal-duration, 550ms) cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms) backwards; }
+  .is-revealing:focus-within { animation: none; }
+  @keyframes reveal-content {
+    from { opacity: .15; transform: translateY(17px); }
+  }
+  .timeline-entry.is-revealing, .entries article.is-revealing {
+    animation-name: reveal-card;
+    animation-duration: 1s;
+  }
+  @keyframes reveal-card {
+    from { opacity: 0; transform: translateX(-24px); filter: blur(4px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  .hero img.is-revealing, .retail-feature img.is-revealing { animation-name: reveal-image; }
+  @keyframes reveal-image {
+    from { opacity: .25; transform: translateY(12px) scale(.98); }
+  }
+  .page-lead.is-revealing, .introduction p.is-revealing { animation-name: reveal-copy; }
+  @keyframes reveal-copy {
+    from { opacity: .2; transform: translateY(15px); filter: blur(4px); }
+  }
+}
+</style>
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const groups = [
+    '.identity > *', '.identity-skills li', '.top > .home', '.top nav a',
+    'main h1', '.subtitle', '.introduction > *', '.hero img',
+    '.career-group > h2', '.entries article',
+    '.timeline li', '.contact > p', '.contact-details a', '.footer',
+    '.page-lead', '.profile-actions a',
+    '.retail-feature img', '.retail-feature figcaption', '.retail-feature div > *',
+  ];
+  const glyphs = 'abcdefghijklmnopqrstuvwxyz';
+  const headingDuration = 1150;
+  const glyphInterval = 90;
+
+  function revealHeading(heading: Element, delay: number) {
+    // Réserver la largeur du texte réel et conserver son libellé pour la lecture d’écran.
+    const label = heading.textContent ?? '';
+    const words = label.split(/(\s+)/).map(part => {
+      if (!part.trim()) return document.createTextNode(part);
+      const word = document.createElement('span');
+      word.className = 'scramble-word';
+      const original = document.createElement('span');
+      original.textContent = part;
+      const overlay = document.createElement('span');
+      overlay.setAttribute('aria-hidden', 'true');
+      word.append(original, overlay);
+      return word;
+    });
+    heading.replaceChildren(...words);
+
+    const cells = words.filter(word => word instanceof HTMLElement).flatMap(word =>
+      Array.from(word.firstElementChild?.textContent ?? '').map(letter => ({ word, letter }))
+    );
+    let started: number | undefined;
+    function frame(timestamp: number) {
+      started ??= timestamp;
+      const elapsed = timestamp - started - delay;
+      if (motion.matches || elapsed >= headingDuration) {
+        heading.textContent = label;
+        return;
+      }
+      if (elapsed >= 0) {
+        const settled = Math.floor(cells.length * elapsed / headingDuration);
+        const textByWord = new Map<HTMLElement, string>();
+        cells.forEach(({ word, letter }, index) => {
+          const glyph = index < settled || !/\p{L}/u.test(letter)
+            ? letter.toLocaleLowerCase('fr')
+            : glyphs[(index * 7 + Math.floor(elapsed / glyphInterval) * 11) % glyphs.length];
+          textByWord.set(word, (textByWord.get(word) ?? '') + glyph);
+        });
+        textByWord.forEach((value, word) => {
+          word.classList.add('is-scrambling');
+          if (word.lastElementChild) word.lastElementChild.textContent = value;
+        });
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function reveal(element: HTMLElement, delay: number) {
+    if (motion.matches || element.contains(document.activeElement)) return;
+    if (element.matches('main h1, .career-group > h2, .retail-feature h2') && !element.children.length) {
+      revealHeading(element, delay);
+    }
+    element.style.setProperty('--reveal-delay', `${delay}ms`);
+    if (element instanceof HTMLImageElement) element.style.setProperty('--reveal-duration', '760ms');
+    element.classList.add('is-revealing');
+  }
+
+  if (!motion.matches) {
+    const targets = document.querySelectorAll<HTMLElement>(groups.join(','));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        let index = 0;
+        let cardIndex = 0;
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting || !(target instanceof HTMLElement)) continue;
+          observer.unobserve(target);
+          const isCard = target.matches('.timeline-entry, .entries article');
+          const delay = isCard ? Math.min(cardIndex++, 5) * 120 : Math.min(index++, 5) * 70;
+          reveal(target, delay);
+        }
+      }, { rootMargin: '0px 0px 24px', threshold: 0 });
+      targets.forEach(target => observer.observe(target));
+    } else {
+      targets.forEach((target, index) => reveal(target, Math.min(index, 5) * 70));
+    }
+  }
+</script>
