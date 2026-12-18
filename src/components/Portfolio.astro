@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/bodoni-moda';
 import PortfolioCard from './PortfolioCard.astro';
+import ContactActions from './ContactActions.astro';
 const { page = 'accueil' } = Astro.props;
 const navigation = [
   ['accueil', 'Profil', './index.html'],
@@ -87,7 +88,7 @@ const experiences = [
     <p>Direction de boutique<br />&amp; merchandising</p>
     <address class="identity-contact" aria-label="Coordonnées">
       <p>La Teste-de-Buch<br />Bassin d’Arcachon</p>
-      {email && <a href={`mailto:${email}`}><span>Écrire</span><span>{email}</span></a>}
+      <ContactActions {email} />
     </address>
   </aside>
   <div class="reading">
@@ -105,14 +106,14 @@ const experiences = [
       <section class="hero" aria-labelledby="intro">
         <div class="introduction">
           <h2 id="intro">Le sens du détail,<br />le goût du terrain.</h2>
-          <p>Management d’équipes, pilotage de boutiques et mise en valeur des collections.</p>
+          <p>J’ai ouvert trois boutiques, deux pour MOA et une pour Karl Marc John, puis piloté leur activité et leurs équipes.</p>
           <a class="action" href="./parcours.html">Découvrir mon parcours <span aria-hidden="true">→</span></a>
         </div>
         <img src="./editorial.jpg" width="855" height="474" alt="Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial." fetchpriority="high" />
       </section>
       <div class="profile-actions">
         <a class="action" href="./savoir-faire.html">Voir mes savoir-faire <span aria-hidden="true">→</span></a>
-        <a class="action" href="./contact.html">Me contacter <span aria-hidden="true">→</span></a>
+        <ContactActions {email} />
       </div>
     </div>
     </>}
@@ -124,6 +125,14 @@ const experiences = [
         <ul class="timeline" role="list">
           {openings.map(item => <PortfolioCard {...item} />)}
         </ul>
+        <article class="experience-card opening-case">
+          <h3>MOA, de l’ouverture au pilotage</h3>
+          <dl>
+            <div><dt>Implantation</dt><dd>Deux points de vente à créer dans le bassin d’Arcachon, aux Océanides et à Auchan Biganos.</dd></div>
+            <div><dt>Mon rôle</dt><dd>Monter et ouvrir les boutiques, puis organiser leur activité, suivre les ventes et les stocks et animer les équipes.</dd></div>
+            <div><dt>Résultats</dt><dd>Deux boutiques pilotées de 2015 à 2023, jusqu’à six salariés encadrés et jusqu’à 60 000 € de chiffre d’affaires mensuel.</dd></div>
+          </dl>
+        </article>
       </section>
       {[
         ['Direction de boutique', experiences],
@@ -197,9 +206,7 @@ const experiences = [
       <h1>Contact</h1>
       <p>La Teste-de-Buch · Bassin d’Arcachon</p>
       <p class="page-lead">Échangeons sur un projet de boutique, de merchandising ou de management d’équipe.</p>
-      <address class="contact-details">
-        {email && <a href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>}
-      </address>
+      <div class="contact-details"><ContactActions {email} /></div>
     </section>
     </>}
   </main>
@@ -321,10 +328,10 @@ article p { max-width: 58ch; }
   .identity-portrait { display: block; width: clamp(5rem, 9vw, 8rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; margin: 0 auto 1.1rem; }
   .identity-contact { display: grid; gap: .45rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #79928b; font-size: .82rem; font-style: normal; }
   .identity-contact p { margin-bottom: .3rem; }
-  .identity-contact a { display: grid; align-content: center; min-height: 48px; padding: .3rem .6rem; border: 1px solid #79928b; text-decoration: none; overflow-wrap: anywhere; }
-  .identity-contact a { border-radius: var(--block-radius); }
-  .identity-contact a:hover { background: rgb(255 255 255 / .12); }
-  .identity-contact a span:first-child { font-weight: 600; }
+  .identity-contact .contact-actions { display: grid; }
+  .identity-contact .contact-button { border-color: #79928b; }
+  .identity-contact .contact-button:hover { background: rgb(255 255 255 / .12); }
+  .profile-actions .contact-actions { display: none; }
   .top .home { display: none; }
   .top { justify-content: flex-end; }
   .reading { container-type: inline-size; }
@@ -339,12 +346,26 @@ article p { max-width: 58ch; }
   ::view-transition-new(profile) { animation: none; }
   ::view-transition-old(profile) { animation: none; opacity: 0; }
 }
-.contact-details { display: grid; justify-items: start; gap: .45rem; font-style: normal; margin-top: 1.2rem; }
-.contact-details a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--green); overflow-wrap: anywhere; }
+.contact-details { margin-top: 1.2rem; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--block-radius);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.contact-button:hover { background: rgb(9 36 29 / .06); }
+.contact-button svg { flex: 0 0 18px; }
 @media (prefers-reduced-motion: no-preference) {
-  .action span, .contact-details span { display: inline-block; transition: transform 220ms ease; }
-  .action:hover span, .action:focus-visible span,
-  .contact-details a:hover span, .contact-details a:focus-visible span { transform: translateX(4px); }
+  .action span { display: inline-block; transition: transform 220ms ease; }
+  .action:hover span, .action:focus-visible span { transform: translateX(4px); }
   .hero { overflow: clip; }
   @media (hover: hover) and (pointer: fine) {
     .experience-card {
@@ -370,6 +391,11 @@ article p { max-width: 58ch; }
   border-radius: var(--block-radius);
   background: #fff;
 }
+.opening-case { margin-top: .65rem; }
+.opening-case h3 { font-size: clamp(1.35rem, 2vw, 2rem); }
+.opening-case dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .7rem 1rem; margin: .6rem 0 0; }
+.opening-case dt { font-weight: 600; color: var(--green); }
+.opening-case dd { margin: .2rem 0 0; font-size: .9rem; line-height: 1.45; }
 .experience-heading { display: flex; align-items: flex-start; gap: .65rem; }
 .experience-heading > div:last-child { min-width: 0; }
 .experience-heading .meta { font-size: .75rem; line-height: 1.35; }
@@ -397,7 +423,7 @@ article p { max-width: 58ch; }
   @keyframes reveal-content {
     from { opacity: .15; transform: translateY(17px); }
   }
-  .timeline-entry.is-revealing {
+  .timeline-entry.is-revealing, .opening-case.is-revealing {
     animation-name: reveal-card;
     animation-duration: 1s;
   }
@@ -420,7 +446,7 @@ article p { max-width: 58ch; }
   const groups = [
     'main h1', '.subtitle', '.introduction > *', '.hero img',
     '.career-group > h2',
-    '.timeline li', '.contact > p', '.contact-details a',
+    '.timeline li', '.opening-case', '.contact > p', '.contact-details a',
     '.page-lead', '.profile-actions a',
     '.retail-feature img', '.retail-feature figcaption', '.retail-feature div > *',
   ];
@@ -495,7 +521,7 @@ article p { max-width: 58ch; }
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting || !(target instanceof HTMLElement)) continue;
           observer.unobserve(target);
-          const isCard = target.matches('.timeline-entry');
+          const isCard = target.matches('.timeline-entry, .opening-case');
           const delay = isCard ? Math.min(cardIndex++, 5) * 120 : Math.min(index++, 5) * 70;
           reveal(target, delay);
         }
