@@ -1,7 +1,7 @@
 ---
 import Portfolio from '../components/Portfolio.astro';
 export function getStaticPaths() {
-  return ['parcours', 'savoir-faire', 'contact'].map(page => ({ params: { page } }));
+  return ['parcours', 'savoir-faire'].map(page => ({ params: { page } }));
 }
 ---
 <Portfolio page={Astro.params.page} />

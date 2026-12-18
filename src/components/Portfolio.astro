@@ -7,7 +7,6 @@ const navigation = [
   ['accueil', 'Profil', './index.html'],
   ['parcours', 'Parcours', './parcours.html'],
   ['savoir-faire', 'Savoir-faire', './savoir-faire.html'],
-  ['contact', 'Contact', './contact.html'],
 ];
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'maeva@icloud.com';
 const brands: Record<string, string> = {
@@ -109,11 +108,10 @@ const experiences = [
           <p>J’ai ouvert trois boutiques, deux pour MOA et une pour Karl Marc John, puis piloté leur activité et leurs équipes.</p>
           <a class="action" href="./parcours.html">Découvrir mon parcours <span aria-hidden="true">→</span></a>
         </div>
-        <img src="./editorial.jpg" width="855" height="474" alt="Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial." fetchpriority="high" />
+        <img class="content-photo" src="./editorial.jpg" width="855" height="474" alt="Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial." fetchpriority="high" />
       </section>
       <div class="profile-actions">
         <a class="action" href="./savoir-faire.html">Voir mes savoir-faire <span aria-hidden="true">→</span></a>
-        <ContactActions {email} />
       </div>
     </div>
     </>}
@@ -170,7 +168,7 @@ const experiences = [
       <h1>Savoir-faire</h1>
       <section class="retail-feature" aria-labelledby="mise-en-valeur">
         <figure>
-          <img src="./merchandising.jpg" width="1320" height="880" alt="Collection de vêtements disposée par couleur, avec un présentoir en pierre dans une boutique." decoding="async" />
+          <img class="content-photo" src="./merchandising.jpg" width="1320" height="880" alt="Collection de vêtements disposée par couleur, avec un présentoir en pierre dans une boutique." decoding="async" />
           <figcaption>Illustration éditoriale</figcaption>
         </figure>
         <div>
@@ -201,16 +199,9 @@ const experiences = [
       </section>
     </section>
     </>}
-    {page === "contact" && <>
-    <section class="wrap chapter contact" id="contact">
-      <h1>Contact</h1>
-      <p>La Teste-de-Buch · Bassin d’Arcachon</p>
-      <p class="page-lead">Échangeons sur un projet de boutique, de merchandising ou de management d’équipe.</p>
-      <div class="contact-details"><ContactActions {email} /></div>
-    </section>
-    </>}
   </main>
   <footer class="wrap footer">
+    <div class="mobile-contact"><ContactActions {email} /></div>
     <p><strong>© 2027 Maeva Gaudin. Tous droits réservés.</strong></p>
     <p>Les noms de produits, logos et marques appartiennent à leurs propriétaires respectifs. Leur utilisation n'implique aucune affiliation ou approbation.</p>
   </footer>
@@ -331,7 +322,7 @@ article p { max-width: 58ch; }
   .identity-contact .contact-actions { display: grid; }
   .identity-contact .contact-button { border-color: #79928b; }
   .identity-contact .contact-button:hover { background: rgb(255 255 255 / .12); }
-  .profile-actions .contact-actions { display: none; }
+  .mobile-contact { display: none; }
   .top .home { display: none; }
   .top { justify-content: flex-end; }
   .reading { container-type: inline-size; }
@@ -346,7 +337,8 @@ article p { max-width: 58ch; }
   ::view-transition-new(profile) { animation: none; }
   ::view-transition-old(profile) { animation: none; opacity: 0; }
 }
-.contact-details { margin-top: 1.2rem; }
+.mobile-contact { margin-bottom: .9rem; }
+.mobile-contact .contact-actions { justify-content: center; }
 .contact-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
 .contact-button {
   display: inline-flex;
@@ -366,7 +358,6 @@ article p { max-width: 58ch; }
 @media (prefers-reduced-motion: no-preference) {
   .action span { display: inline-block; transition: transform 220ms ease; }
   .action:hover span, .action:focus-visible span { transform: translateX(4px); }
-  .hero { overflow: clip; }
   @media (hover: hover) and (pointer: fine) {
     .experience-card {
       transition: translate 480ms cubic-bezier(.16, 1, .3, 1), scale 480ms cubic-bezier(.16, 1, .3, 1), box-shadow 480ms ease, border-color 480ms ease;
@@ -382,7 +373,6 @@ article p { max-width: 58ch; }
 .scramble-word.is-scrambling > :first-child { opacity: 0; }
 
 .page-lead { max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.2rem); margin-block: 0 2rem; }
-.contact > p + .page-lead { margin-top: .75rem; }
 .profile-actions { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
 .experience-card {
   height: 100%;
@@ -418,22 +408,18 @@ article p { max-width: 58ch; }
   .retail-feature { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .is-revealing { animation: reveal-content var(--reveal-duration, 550ms) cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms) backwards; }
+  .is-revealing { animation: reveal-content 550ms cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms) backwards; }
   .is-revealing:focus-within { animation: none; }
   @keyframes reveal-content {
     from { opacity: .15; transform: translateY(17px); }
   }
-  .timeline-entry.is-revealing, .opening-case.is-revealing {
+  .timeline-entry.is-revealing, .opening-case.is-revealing, .content-photo.is-revealing {
     animation-name: reveal-card;
     animation-duration: 1s;
   }
   @keyframes reveal-card {
     from { opacity: 0; transform: translateX(-24px); filter: blur(4px); }
     to { opacity: 1; transform: none; filter: none; }
-  }
-  .hero img.is-revealing, .retail-feature img.is-revealing { animation-name: reveal-image; }
-  @keyframes reveal-image {
-    from { opacity: .25; transform: translateY(12px) scale(.98); }
   }
   .page-lead.is-revealing, .introduction p.is-revealing { animation-name: reveal-copy; }
   @keyframes reveal-copy {
@@ -444,11 +430,11 @@ article p { max-width: 58ch; }
 <script>
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const groups = [
-    'main h1', '.subtitle', '.introduction > *', '.hero img',
+    'main h1', '.subtitle', '.introduction > *', '.content-photo',
     '.career-group > h2',
-    '.timeline li', '.opening-case', '.contact > p', '.contact-details a',
+    '.timeline li', '.opening-case',
     '.page-lead', '.profile-actions a',
-    '.retail-feature img', '.retail-feature figcaption', '.retail-feature div > *',
+    '.retail-feature figcaption', '.retail-feature div > *',
   ];
   const glyphs = 'abcdefghijklmnopqrstuvwxyz';
   const headingDuration = 1150;
@@ -508,7 +494,6 @@ article p { max-width: 58ch; }
       revealHeading(element, delay);
     }
     element.style.setProperty('--reveal-delay', `${delay}ms`);
-    if (element instanceof HTMLImageElement) element.style.setProperty('--reveal-duration', '760ms');
     element.classList.add('is-revealing');
   }
 
@@ -521,7 +506,7 @@ article p { max-width: 58ch; }
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting || !(target instanceof HTMLElement)) continue;
           observer.unobserve(target);
-          const isCard = target.matches('.timeline-entry, .opening-case');
+          const isCard = target.matches('.timeline-entry, .opening-case, .content-photo');
           const delay = isCard ? Math.min(cardIndex++, 5) * 120 : Math.min(index++, 5) * 70;
           reveal(target, delay);
         }
