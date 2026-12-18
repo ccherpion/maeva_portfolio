@@ -2,233 +2,232 @@
 import '@fontsource-variable/bodoni-moda';
 import PortfolioCard from './PortfolioCard.astro';
 import ContactActions from './ContactActions.astro';
-const { page = 'accueil' } = Astro.props;
-const navigation = [
-  ['accueil', 'Profil', './index.html'],
-  ['parcours', 'Parcours', './parcours.html'],
-  ['savoir-faire', 'Savoir-faire', './savoir-faire.html'],
-];
-const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'maeva@icloud.com';
-const brands: Record<string, string> = {
-  'MOA': 'moa.png', 'Karl Marc John': 'kmj.png', 'Des Petits Hauts': 'dph.svg',
-  'Jane de Boy': 'jdb.svg', 'Bérénice': 'berenice.svg', 'Kiwi': 'kiwi.jpg',
-  'Superdry': 'superdry.svg', 'Sephora': 'sephora.svg', 'Camaïeu': 'camaieu.svg',
-  'BMW': 'bmw.svg', 'Crédit Agricole': 'ca.svg', 'Allianz': 'allianz.svg',
+import common from '../content/common.json';
+import fr from '../content/fr.json';
+import en from '../content/en.json';
+
+type Page = 'accueil' | 'parcours' | 'savoir-faire';
+type Locale = 'fr' | 'en';
+interface Props {
+  page?: Page;
+  locale?: Locale;
+}
+const { page = 'accueil', locale = 'fr' } = Astro.props;
+const copy = locale === 'en' ? en : fr;
+const { nav, identity, profile, career, skills, seo, footer } = copy;
+const pages = {
+  fr: { accueil: 'index.html', parcours: 'parcours.html', 'savoir-faire': 'savoir-faire.html' },
+  en: { accueil: 'en.html', parcours: 'en/experience.html', 'savoir-faire': 'en/expertise.html' },
 };
-const otherExperiences = [
-  ['Allianz', 'En poste', 'Accueil et accompagnement des clients en agence d’assurances.'],
-  ['Crédit Agricole — Espace Pro', 'La Teste-de-Buch · 2025–2026', 'Assister les conseillers de l’Espace Pro pendant un remplacement. Accueillir les clients, les orienter et suivre leurs demandes.'],
-  ['Enjoy', 'Arcachon · 2025', 'Vente et conseil auprès de la clientèle en boutique.'],
-  ['BMW', 'La Teste-de-Buch · 2025', 'Accueillir les clients de l’atelier, suivre les réparations avec le service après-vente et organiser la restitution des véhicules.'],
-  ['Superdry & Kiwi', 'Arcachon et Cap Ferret · 2014', 'Assurer la vente et le conseil dans plusieurs boutiques entre Arcachon et le Cap Ferret.'],
-  ['Bérénice', 'Bordeaux, rue Porte-Dijeaux · 2012–2013', 'Conseiller la clientèle sur les collections haut de gamme et atteindre les objectifs de vente ouvrant droit aux primes à chaque période.'],
-  ['Sephora & Camaïeu', 'Bordeaux · 2012', 'Missions de vente et de conseil en intérim dans le prêt-à-porter et la beauté. Formation au maquillage et au conseil en esthétique.'],
-  ['Des Petits Hauts', 'Arcachon · 2011', 'Vendeuse en prêt-à-porter haut de gamme.'],
-  ['Pinasse', 'Arcachon · 2011', 'Accueil et vente auprès de la clientèle en boutique.'],
-];
-const education = [
-  {
-    title: 'Études et diplômes',
-    items: [
-      { title: 'Études de commerce', label: 'ISEG · Deux ans', description: 'Gestion, droit et économie appliqués au fonctionnement d’une entreprise.', logo: 'iseg.svg' },
-      { title: 'Cursus en esthétique', label: 'École Esthétique Française de Bordeaux', description: 'CAP esthétique obtenu en 2009, complété par deux années de formation au BP esthétique. Techniques de soin, relation client et conseil.', logo: null },
-      { title: 'Baccalauréat STG', label: 'Lycée de Grand Air · 2008', description: 'Baccalauréat Sciences et technologies de la gestion, avec des enseignements en informatique, marketing et gestion.', logo: 'grand-air.jpg' },
-    ],
-  },
-  {
-    title: 'Formation continue',
-    items: [
-      { title: 'Bureautique', label: 'COBAS · 2024', description: 'Formation aux outils bureautiques appliqués à la préparation de documents et à l’organisation de données.', logo: 'cobas.png' },
-    ],
-  },
-];
-const knowledge = [
-  { title: 'Microsoft Excel', description: 'Suivre le chiffre d’affaires, les écarts de caisse et les objectifs en tableau de bord.' },
-  { title: 'Microsoft Word', description: 'Préparer et mettre en forme des documents dans le cadre du suivi administratif.' },
-  { title: 'Communication numérique', description: 'Préparer les séances photo, publier sur Instagram et Facebook, répondre aux clientes et suivre leurs commandes.' },
-];
-const skillCards = [
-  { title: 'Management d’équipe', mark: 'ME', description: 'Recruter, former et accompagner les vendeuses, organiser les plannings et suivre les objectifs de l’équipe.' },
-  { title: 'Pilotage commercial', mark: 'PC', description: 'Suivre les ventes et les stocks, conduire les inventaires et ajuster les commandes à la demande.' },
-  { title: 'Merchandising visuel', mark: 'MV', description: 'Composer les vitrines, organiser les réassorts et adapter la présentation des collections aux saisons.' },
-  { title: 'Relation client', mark: 'RC', description: 'Conseiller et fidéliser la clientèle, puis assurer le suivi des échanges et des retouches.' },
-  { title: 'Suivi administratif', mark: 'SA', description: 'Suivre les recettes, préparer les fonds de caisse et les remises en banque, gérer les contrats et vérifier la paie.' },
-  { title: 'Banque et assurance', mark: 'BA', description: 'Accueillir et orienter les clients, traiter leurs demandes et accompagner les conseillers dans le suivi des dossiers.' },
-];
-const openings = [
-  { title: 'MOA · Les Océanides', label: 'La Teste-de-Buch', description: 'Création et lancement d’un point de vente MOA aux Océanides.', logos: ['./marques/moa.png'], mark: 'MOA' },
-  { title: 'MOA · Auchan Biganos', label: 'Biganos', description: 'Création et ouverture d’un autre point de vente MOA à Auchan Biganos.', logos: ['./marques/moa.png'], mark: 'MOA' },
-  { title: 'Karl Marc John', label: 'La Teste-de-Buch, puis Arcachon', description: 'Création d’une boutique de prêt-à-porter haut de gamme et développement du projet jusqu’à la revente à la maison mère.', logos: ['./marques/kmj.png'], mark: 'KMJ' },
-];
-const experiences = [
-  ['MOA', 'Les Océanides, La Teste-de-Buch et Auchan, Biganos · 2015–2023', 'Responsable gérante salariée de deux points de vente. Pilotage des ventes et des stocks, animation des équipes et suivi des objectifs. Jusqu’à 6 salariés et 60 000 € de chiffre d’affaires mensuel.'],
-  ['Karl Marc John', 'Les Océanides, La Teste-de-Buch, puis Arcachon · 2014–2018', 'Responsable gérante salariée d’une boutique de prêt-à-porter haut de gamme. Gestion quotidienne du magasin, mise en valeur des collections et encadrement d’une salariée. 80 000 € de chiffre d’affaires mensuel moyen.'],
-  ['Des Petits Hauts', 'Paris, rue de Passy · 2012', 'Responsable de la boutique de Passy, chargée de relancer les ventes. Jusqu’à 9 000 € de chiffre d’affaires journalier.'],
-  ['Jane de Boy', 'Arcachon · 2011', 'Responsable de la boutique de bijoux. Réorganisation de l’espace de vente et préparation de la présentation des collections pour la saison.'],
-];
+const relative = locale === 'en' && page !== 'accueil' ? '../' : './';
+const path = (target: Page, language: Locale = locale) => relative + pages[language][target];
+const asset = (value: string) => {
+  if (/^https?:\/\//i.test(value)) return value;
+  return relative + value.replace(/^(?:\.\/|\/)+/, '');
+};
+const navigation = [
+  { id: 'accueil', label: nav.profile },
+  { id: 'parcours', label: nav.career },
+  { id: 'savoir-faire', label: nav.skills },
+] as const;
+const otherLocale = locale === 'fr' ? 'en' : 'fr';
+const cvPath = locale === 'en' && common.cvEn ? common.cvEn : common.cv;
+const contact = {
+  email: import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email,
+  cv: cvPath ? asset(cvPath) : '',
+  writeLabel: identity.write,
+  downloadLabel: locale === 'en' && !common.cvEn ? identity.downloadFallback : identity.download,
+};
+const card = (item: { title: string; label?: string; description: string; mark?: string; logos?: string[] }) => ({
+  ...item,
+  mark: item.mark || item.title.charAt(0),
+  logos: (item.logos ?? []).filter(Boolean).map(asset),
+});
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={locale}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Maeva Gaudin</title>
-  <meta name="description" content="Le parcours de Maeva Gaudin en direction de boutique, management d’équipes et merchandising." />
-  <meta name="robots" content="noindex" />
-  <meta property="og:title" content="Maeva Gaudin" />
-  <meta property="og:description" content="Pilotage de boutiques, management d’équipes et mise en valeur des collections." />
+  <title>{seo.title}</title>
+  <meta name="description" content={seo.description} />
+  {!common.indexable && <meta name="robots" content="noindex" />}
+  <meta property="og:title" content={seo.title} />
+  <meta property="og:description" content={seo.description} />
+  <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
+  <link rel="alternate" hreflang="fr" href={path(page, 'fr')} />
+  <link rel="alternate" hreflang="en" href={path(page, 'en')} />
+  <script is:inline>
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem('maeva-theme'); } catch {}
+      document.documentElement.dataset.theme = preference === 'dark' || preference === 'light'
+        ? preference
+        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
 </head>
 <body>
-  <a class="skip" href="#contenu">Aller au contenu</a>
+  <a class="skip" href="#contenu">{nav.skip}</a>
   <div class="layout">
-  <aside class="identity" aria-label="Profil de Maeva Gaudin">
-    <img class="identity-portrait" src="./portrait-maeva.jpg" width="600" height="771" alt="Portrait de Maeva Gaudin" />
-    <a class="identity-name" href="./index.html">Maeva<br />Gaudin</a>
-    <p>Direction de boutique<br />&amp; merchandising</p>
-    <address class="identity-contact" aria-label="Coordonnées">
-      <p>La Teste-de-Buch<br />Bassin d’Arcachon</p>
-      <ContactActions {email} />
-    </address>
-  </aside>
-  <div class="reading">
-  <header class="wrap top">
-    <a class="home" href="./index.html" aria-label="Accueil — Maeva Gaudin">La Teste-de-Buch</a>
-    <nav aria-label="Navigation principale">
-      {navigation.map(([id, label, href]) => <a href={href} aria-current={id === page ? "page" : undefined}>{label}</a>)}
-    </nav>
-  </header>
-  <main id="contenu" tabindex="-1">
-    {page === "accueil" && <>
-    <div class="wrap">
-      <h1 data-scramble="uppercase">Maeva Gaudin</h1>
-      <p class="subtitle">Direction de boutique &amp; merchandising</p>
-      <section class="hero" aria-labelledby="intro">
-        <div class="introduction">
-          <h2 id="intro">Le sens du détail,<br />le goût du terrain.</h2>
-          <p>J’ai ouvert trois boutiques, deux pour MOA et une pour Karl Marc John, puis piloté leur activité et leurs équipes.</p>
-          <a class="action" href="./parcours.html">Découvrir mon parcours <span aria-hidden="true">→</span></a>
+    <aside class="identity" aria-label={common.name}>
+      {common.portrait && <img class="identity-portrait" src={asset(common.portrait)} width="600" height="771" alt={identity.portraitAlt} />}
+      <a class="identity-name" href={path('accueil')}>{common.name}</a>
+      <p>{identity.role}</p>
+      <address class="identity-contact" aria-label={nav.contact}>
+        <p>{identity.location}<br />{identity.region}</p>
+        <ContactActions {...contact} />
+      </address>
+    </aside>
+    <div class="reading">
+      <header class="wrap top">
+        <nav aria-label={nav.navigation}>
+          {navigation.map(({ id, label }) => <a href={path(id)} aria-current={id === page ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <div class="preferences" role="group" aria-label={nav.preferences}>
+          <a class="preference-button" href={path(page, otherLocale)} hreflang={otherLocale} lang={otherLocale} aria-label={nav.language} title={nav.language}>{otherLocale.toUpperCase()}</a>
+          <button class="preference-button theme-button" type="button" aria-label={nav.theme} title={nav.theme} aria-pressed="false">
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" /></svg>
+            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
+          </button>
         </div>
-        <img class="content-photo" src="./editorial.jpg" width="855" height="474" alt="Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial." fetchpriority="high" />
-      </section>
-      <div class="profile-actions">
-        <a class="action" href="./savoir-faire.html">Voir mes savoir-faire <span aria-hidden="true">→</span></a>
-      </div>
+      </header>
+      <main id="contenu" tabindex="-1">
+        {page === 'accueil' && (
+          <div class="wrap">
+            <h1 data-scramble="uppercase">{common.name}</h1>
+            <p class="subtitle">{identity.role}</p>
+            <section class="hero" aria-labelledby="intro">
+              <div class="introduction">
+                <h2 id="intro">{profile.heading}</h2>
+                <p>{profile.description}</p>
+                <a class="action" href={path('parcours')}>{profile.careerLink} <span aria-hidden="true">→</span></a>
+              </div>
+              {common.heroImage && <img class="content-photo" src={asset(common.heroImage)} width="855" height="474" alt={profile.imageAlt} fetchpriority="high" />}
+            </section>
+            <div class="profile-actions">
+              <a class="action" href={path('savoir-faire')}>{profile.skillsLink} <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        )}
+        {page === 'parcours' && (
+          <section class="wrap chapter" id="parcours">
+            <h1>{nav.career}</h1>
+            <section class="career-group" id="ouvertures">
+              <h2>{career.openingsTitle}</h2>
+              <ul class="timeline" role="list">
+                {(career.openings ?? []).map(item => <PortfolioCard {...card(item)} />)}
+              </ul>
+              <article class="experience-card opening-case">
+                <h3>{career.caseStudy.title}</h3>
+                <dl>
+                  {(career.caseStudy.details ?? []).map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+                </dl>
+              </article>
+            </section>
+            {[
+              { id: 'direction', title: career.managementTitle, items: career.management },
+              { id: 'vente', title: career.salesTitle, items: career.sales },
+              ...(career.education ?? []).map((group, i) => ({ ...group, id: `education-${i}` })),
+            ].map(({ id, title, items }) => (
+              <section class="career-group" id={id}>
+                <h2>{title}</h2>
+                <ul class="timeline" role="list">
+                  {(items ?? []).map(item => <PortfolioCard {...card(item)} />)}
+                </ul>
+              </section>
+            ))}
+          </section>
+        )}
+        {page === 'savoir-faire' && (
+          <section class="wrap chapter" id="savoir-faire">
+            <h1>{nav.skills}</h1>
+            <section class:list={['retail-feature', { 'retail-feature-text': !common.merchandisingImage }]} aria-labelledby="mise-en-valeur">
+              {common.merchandisingImage && (
+                <figure>
+                  <img class="content-photo" src={asset(common.merchandisingImage)} width="1320" height="880" alt={skills.feature.imageAlt} decoding="async" />
+                  {skills.feature.caption && <figcaption>{skills.feature.caption}</figcaption>}
+                </figure>
+              )}
+              <div>
+                <h2 id="mise-en-valeur">{skills.feature.title}</h2>
+                <p>{skills.feature.text}</p>
+                <a class="action" href={path('parcours') + '#direction'}>{skills.feature.careerLink} <span aria-hidden="true">→</span></a>
+              </div>
+            </section>
+            {(skills.groups ?? []).map(({ title, items }) => (
+              <section class="career-group">
+                <h2>{title}</h2>
+                <ul class="timeline" role="list">
+                  {(items ?? []).map(item => <PortfolioCard {...card(item)} />)}
+                </ul>
+              </section>
+            ))}
+          </section>
+        )}
+      </main>
+      <footer class="wrap footer">
+        <div class="mobile-contact"><ContactActions {...contact} /></div>
+        <p><strong>{footer.copyright}</strong></p>
+        <p>{footer.trademarks}</p>
+      </footer>
     </div>
-    </>}
-    {page === "parcours" && <>
-    <section class="wrap chapter" id="parcours">
-      <h1>Parcours</h1>
-      <section class="career-group" id="ouvertures">
-        <h2>Création de trois boutiques</h2>
-        <ul class="timeline" role="list">
-          {openings.map(item => <PortfolioCard {...item} />)}
-        </ul>
-        <article class="experience-card opening-case">
-          <h3>MOA, de l’ouverture au pilotage</h3>
-          <dl>
-            <div><dt>Implantation</dt><dd>Deux points de vente à créer dans le bassin d’Arcachon, aux Océanides et à Auchan Biganos.</dd></div>
-            <div><dt>Mon rôle</dt><dd>Monter et ouvrir les boutiques, puis organiser leur activité, suivre les ventes et les stocks et animer les équipes.</dd></div>
-            <div><dt>Résultats</dt><dd>Deux boutiques pilotées de 2015 à 2023, jusqu’à six salariés encadrés et jusqu’à 60 000 € de chiffre d’affaires mensuel.</dd></div>
-          </dl>
-        </article>
-      </section>
-      {[
-        ['Direction de boutique', experiences],
-        ['Vente et relation clientèle', otherExperiences],
-      ].map(([heading, entries]) => (
-        <section class="career-group" id={heading === "Direction de boutique" ? "direction" : undefined}>
-          <h2>{heading}</h2>
-          <ol class="timeline">
-            {entries.map(([name, dates, description]) => (
-              <PortfolioCard
-                title={name}
-                label={dates}
-                description={description}
-                logos={name.split(' — ')[0].split(' & ').map(brand => brands[brand]).filter(Boolean).map(logo => `./marques/${logo}`)}
-                mark={name.charAt(0)}
-              />
-            ))}
-          </ol>
-        </section>
-      ))}
-      {education.map(({ title, items }) => (
-        <section class="career-group">
-          <h2>{title}</h2>
-          <ul class="timeline" role="list">
-            {items.map(item => (
-              <PortfolioCard {...item} logos={item.logo ? [`./formations/${item.logo}`] : []} mark="É" />
-            ))}
-          </ul>
-        </section>
-      ))}
-    </section>
-    </>}
-    {page === "savoir-faire" && <>
-    <section class="wrap chapter" id="savoir-faire">
-      <h1>Savoir-faire</h1>
-      <section class="retail-feature" aria-labelledby="mise-en-valeur">
-        <figure>
-          <img class="content-photo" src="./merchandising.jpg" width="1320" height="880" alt="Collection de vêtements disposée par couleur, avec un présentoir en pierre dans une boutique." decoding="async" />
-          <figcaption>Illustration éditoriale</figcaption>
-        </figure>
-        <div>
-          <h2 id="mise-en-valeur">Mettre la collection en scène</h2>
-          <p>Chez Jane de Boy à Arcachon, j’ai repensé l’espace de vente et préparé la boutique pour la saison. Cette expérience résume une part de mon métier : organiser l’offre pour que les pièces se repèrent facilement et que le conseil trouve sa place.</p>
-          <a class="action" href="./parcours.html#direction">Voir mon parcours <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-      <section class="career-group">
-        <h2>Compétences professionnelles</h2>
-        <ul class="timeline" role="list">
-          {skillCards.map(item => <PortfolioCard {...item} />)}
-        </ul>
-      </section>
-      <section class="career-group">
-        <h2>Savoir-être</h2>
-        <ul class="timeline" role="list">
-          <PortfolioCard title="Organisation" mark="O" description="Structurer les priorités et les plannings dans un environnement de vente." />
-          <PortfolioCard title="Aisance relationnelle" mark="AR" description="Établir le contact et adapter son approche aux clientes comme à l’équipe." />
-          <PortfolioCard title="Sens de l’esthétisme" mark="SE" description="Soigner la présentation des collections et le détail de l’espace de vente." />
-        </ul>
-      </section>
-      <section class="career-group">
-        <h2>Outils et communication numérique</h2>
-        <ul class="timeline" role="list">
-          {knowledge.map((item, index) => <PortfolioCard {...item} mark={['X', 'W', 'CN'][index]} />)}
-        </ul>
-      </section>
-    </section>
-    </>}
-  </main>
-  <footer class="wrap footer">
-    <div class="mobile-contact"><ContactActions {email} /></div>
-    <p><strong>© 2027 Maeva Gaudin. Tous droits réservés.</strong></p>
-    <p>Les noms de produits, logos et marques appartiennent à leurs propriétaires respectifs. Leur utilisation n'implique aucune affiliation ou approbation.</p>
-  </footer>
-  </div>
   </div>
 </body>
 </html>
 <style is:global>
 :root {
-  color: #101c2e;
-  background: #fff;
+  --ink: #101c2e;
+  --surface: #fff;
+  --muted: #3b514b;
+  --accent: #09241d;
+  --hover: rgb(9 36 29 / .06);
+  --card-shadow: rgb(9 36 29 / .36);
+  color: var(--ink);
+  background: var(--surface);
+  color-scheme: light;
   --green: #09241d;
   --line: #b9c0bd;
   --block-radius: 4px;
   --display: "Bodoni Moda Variable", Didot, Georgia, serif;
   font: 1rem/1.6 system-ui, sans-serif;
 }
+html[data-theme="dark"] {
+  --ink: #edf2ef;
+  --surface: #141c1a;
+  --muted: #bbcbc3;
+  --accent: #c3e3d3;
+  --line: #546962;
+  --hover: rgb(211 238 223 / .10);
+  --card-shadow: rgb(0 0 0 / .55);
+  color-scheme: dark;
+}
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul { margin: 0; }
 a { color: inherit; text-underline-offset: .24em; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .wrap { width: min(94%, 1600px); margin-inline: auto; }
-.skip { position: absolute; top: 0; left: 1rem; padding: .5rem; background: white; transform: translateY(-120%); z-index: 1; }
+.skip { position: absolute; top: 0; left: 1rem; padding: .5rem; background: var(--surface); transform: translateY(-120%); z-index: 1; }
 .skip:focus { transform: none; }
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .15rem 1.5rem; border-bottom: 1px solid currentColor; font-size: .88rem; padding: .35rem 0; }
-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.85rem, 3vw, 2.5rem); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .1rem .7rem; border-bottom: 1px solid currentColor; font-size: .88rem; padding: .35rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.6rem, 2.5vw, 2.1rem); }
 nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.preferences { display: flex; gap: .35rem; margin-left: auto; }
+.preference-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 .45rem;
+  color: inherit; background: transparent; border: 1px solid var(--line);
+  border-radius: var(--block-radius); font: inherit; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+}
+.preference-button:hover { background: var(--hover); }
+.sun-icon, html[data-theme="dark"] .moon-icon { display: none; }
+html[data-theme="dark"] .sun-icon { display: block; }
+html[data-theme="dark"] .experience-logos img:is([src$="dph.svg"], [src$="kmj.png"], [src$="jdb.svg"], [src$="berenice.svg"], [src$="camaieu.svg"], [src$="sephora.svg"], [src$="superdry.svg"], [src$="iseg.svg"]) { filter: grayscale(1) brightness(0) invert(1); }
+@media (max-width: 380px) {
+  .top nav { font-size: .79rem; }
+  .preferences { gap: .2rem; }
+}
 nav a:hover { text-decoration: underline; }
 h1, h2, h3, .subtitle { font-family: var(--display); font-weight: 400; }
 h1 { text-align: center; text-transform: uppercase; letter-spacing: -.055em; font-size: clamp(2.65rem, 12.1vw, 12rem); line-height: .98; padding: .19em 0 .08em; }
@@ -238,8 +237,9 @@ h1 { text-align: center; text-transform: uppercase; letter-spacing: -.055em; fon
 .hero img { display: block; width: 100%; height: auto; grid-row: 1; grid-column: 1; }
 .introduction { grid-column: 2; }
 h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing: -.035em; }
+.introduction h2 { white-space: pre-line; }
 .introduction p { max-width: 40ch; margin-block: 1.25rem; font-size: clamp(1rem, 1.4vw, 1.3rem); }
-.action { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--green); }
+.action { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--accent); }
 .chapter { padding-block: clamp(2rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
 .chapter > h1 {
   margin-bottom: 1.75rem;
@@ -248,8 +248,7 @@ h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing
   text-transform: none;
   font-size: clamp(3.2rem, 8vw, 8rem);
 }
-.home { text-decoration: none; }
-.home:hover, nav a[aria-current="page"] { text-decoration: underline; }
+nav a[aria-current="page"] { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .top { view-transition-name: navigation; }
@@ -268,10 +267,10 @@ h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing
 article { border-top: 1px solid var(--line); padding-top: 1rem; }
 article h3 { font-size: clamp(1.55rem, 2.7vw, 2.5rem); line-height: 1.15; margin-block: .25rem .5rem; }
 article p { max-width: 58ch; }
-.meta { font-size: .87rem; color: #3b514b; }
+.meta { font-size: .87rem; color: var(--muted); }
 .footer {
   padding-block: 1.1rem;
-  color: #3b514b;
+  color: var(--muted);
   text-align: center;
   font-size: .75rem;
   line-height: 1.45;
@@ -293,7 +292,7 @@ article p { max-width: 58ch; }
 .reading { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
 .reading > main { flex: 1; }
 .identity { display: none; }
-.top { position: sticky; top: 0; z-index: 2; background: #fff; }
+.top { position: sticky; top: 0; z-index: 2; background: var(--surface); }
 .skip { z-index: 3; }
 .career-group > h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
 .career-group + .career-group { margin-top: clamp(2rem, 5vw, 4rem); }
@@ -315,7 +314,7 @@ article p { max-width: 58ch; }
 @media (min-width: 1024px) {
   .layout { display: grid; grid-template-columns: clamp(200px, 20vw, 290px) minmax(0, 1fr); min-height: 100vh; }
   .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; text-align: center; border-radius: 0 var(--block-radius) var(--block-radius) 0; }
-  .identity-name { animation: none; transition: none; display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 4vw, 4rem)/.97 var(--display); text-decoration: none; letter-spacing: -.035em; }
+  .identity-name { animation: none; transition: none; display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 3.5vw, 3.6rem)/1.02 var(--display); text-decoration: none; letter-spacing: -.035em; }
   .identity-portrait { display: block; width: clamp(5rem, 9vw, 8rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; margin: 0 auto 1.1rem; }
   .identity-contact { display: grid; gap: .45rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #79928b; font-size: .82rem; font-style: normal; }
   .identity-contact p { margin-bottom: .3rem; }
@@ -323,8 +322,6 @@ article p { max-width: 58ch; }
   .identity-contact .contact-button { border-color: #79928b; }
   .identity-contact .contact-button:hover { background: rgb(255 255 255 / .12); }
   .mobile-contact { display: none; }
-  .top .home { display: none; }
-  .top { justify-content: flex-end; }
   .reading { container-type: inline-size; }
   main h1 { font-size: clamp(2.75rem, 12cqw, 10rem); }
   .chapter > h1 { font-size: clamp(3.2rem, 8cqw, 8rem); }
@@ -353,7 +350,7 @@ article p { max-width: 58ch; }
   font-weight: 600;
   text-decoration: none;
 }
-.contact-button:hover { background: rgb(9 36 29 / .06); }
+.contact-button:hover { background: var(--hover); }
 .contact-button svg { flex: 0 0 18px; }
 @media (prefers-reduced-motion: no-preference) {
   .action span { display: inline-block; transition: transform 220ms ease; }
@@ -364,7 +361,7 @@ article p { max-width: 58ch; }
     }
     .experience-card:hover {
       position: relative; z-index: 1; translate: 0 -5px; scale: 1.02;
-      border-color: var(--green); box-shadow: 0 15px 32px -17px rgb(9 36 29 / .36);
+      border-color: var(--accent); box-shadow: 0 15px 32px -17px var(--card-shadow);
     }
   }
 }
@@ -379,27 +376,28 @@ article p { max-width: 58ch; }
   padding: .75rem;
   border: 1px solid var(--line);
   border-radius: var(--block-radius);
-  background: #fff;
+  background: var(--surface);
 }
 .opening-case { margin-top: .65rem; }
 .opening-case h3 { font-size: clamp(1.35rem, 2vw, 2rem); }
 .opening-case dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .7rem 1rem; margin: .6rem 0 0; }
-.opening-case dt { font-weight: 600; color: var(--green); }
+.opening-case dt { font-weight: 600; color: var(--accent); }
 .opening-case dd { margin: .2rem 0 0; font-size: .9rem; line-height: 1.45; }
 .experience-heading { display: flex; align-items: flex-start; gap: .65rem; }
 .experience-heading > div:last-child { min-width: 0; }
 .experience-heading .meta { font-size: .75rem; line-height: 1.35; }
 .experience-description { margin-top: .55rem; font-size: .9rem; line-height: 1.45; }
 .experience-logos { display: grid; flex: 0 0 clamp(80px, 8vw, 104px); gap: .3rem; padding: .25rem; }
-.generic-mark { border-radius: var(--block-radius); display: grid; place-items: center; margin-inline: auto; min-width: 2.45rem; height: 2.45rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--green); font: 400 1.05rem var(--display); }
+.generic-mark { border-radius: var(--block-radius); display: grid; place-items: center; margin-inline: auto; min-width: 2.45rem; height: 2.45rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--accent); font: 400 1.05rem var(--display); }
 .experience-logos img { display: block; width: 100%; height: 42px; object-fit: contain; }
 .experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 52px; }
 .experience-logos:has(img + img) img { height: 29px; }
 .experience-logos img[src*="/formations/"] { height: 48px; }
 .retail-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); margin-bottom: 3rem; }
+.retail-feature-text { grid-template-columns: 1fr; }
 .retail-feature figure { margin: 0; }
 .retail-feature img { width: 100%; height: auto; display: block; }
-.retail-feature figcaption { margin-top: .35rem; font-size: .75rem; color: #3b514b; }
+.retail-feature figcaption { margin-top: .35rem; font-size: .75rem; color: var(--muted); }
 .retail-feature h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); margin-bottom: .7rem; }
 .retail-feature .action { margin-top: .5rem; }
 .career-group[id] { scroll-margin-top: 7rem; }
@@ -428,6 +426,24 @@ article p { max-width: 58ch; }
 }
 </style>
 <script>
+  const themeButton = document.querySelector<HTMLButtonElement>('.theme-button');
+  const root = document.documentElement;
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  function updateTheme(theme: string) {
+    root.dataset.theme = theme;
+    themeButton?.setAttribute('aria-pressed', String(theme === 'dark'));
+  }
+  updateTheme(root.dataset.theme ?? 'light');
+  themeButton?.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    updateTheme(theme);
+    try { localStorage.setItem('maeva-theme', theme); } catch {}
+  });
+  systemTheme.addEventListener('change', event => {
+    try { if (localStorage.getItem('maeva-theme')) return; } catch {}
+    updateTheme(event.matches ? 'dark' : 'light');
+  });
+
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const groups = [
     'main h1', '.subtitle', '.introduction > *', '.content-photo',

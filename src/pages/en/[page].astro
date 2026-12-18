@@ -1,0 +1,12 @@
+---
+import Portfolio from '../../components/Portfolio.astro';
+
+export function getStaticPaths() {
+  return [
+    { params: { page: 'experience' }, props: { section: 'parcours' as const } },
+    { params: { page: 'expertise' }, props: { section: 'savoir-faire' as const } },
+  ];
+}
+const { section } = Astro.props;
+---
+<Portfolio page={section} locale="en" />

@@ -1,0 +1,339 @@
+{
+  "seo": {
+    "title": "Maeva Gaudin",
+    "description": "Maeva Gaudin’s portfolio in store management, team leadership and visual merchandising."
+  },
+  "nav": {
+    "profile": "Profile",
+    "career": "Experience",
+    "skills": "Expertise",
+    "navigation": "Main navigation",
+    "preferences": "Language and appearance",
+    "skip": "Skip to content",
+    "language": "Voir la version française",
+    "theme": "Dark theme",
+    "contact": "Contact details"
+  },
+  "identity": {
+    "role": "Store management & visual merchandising",
+    "location": "La Teste-de-Buch",
+    "region": "Arcachon Bay",
+    "portraitAlt": "Portrait of Maeva Gaudin",
+    "write": "Email me",
+    "download": "Download CV",
+    "downloadFallback": "Download CV (French)"
+  },
+  "profile": {
+    "heading": "An eye for detail,\na hands-on approach.",
+    "description": "I opened three stores, two for MOA and one for Karl Marc John, then ran their day-to-day operations and led their teams.",
+    "careerLink": "Explore my experience",
+    "skillsLink": "Explore my expertise",
+    "imageAlt": "Editorial image of a navy jacket and forest-green fabric on a stone plinth."
+  },
+  "career": {
+    "openingsTitle": "Three store openings",
+    "openings": [
+      {
+        "title": "MOA · Les Océanides",
+        "label": "La Teste-de-Buch",
+        "description": "Set up and launched an MOA store at Les Océanides.",
+        "logos": [
+          "/marques/moa.png"
+        ],
+        "mark": "MOA"
+      },
+      {
+        "title": "MOA · Auchan Biganos",
+        "label": "Biganos",
+        "description": "Set up and opened a second MOA store at Auchan Biganos.",
+        "logos": [
+          "/marques/moa.png"
+        ],
+        "mark": "MOA"
+      },
+      {
+        "title": "Karl Marc John",
+        "label": "La Teste-de-Buch, then Arcachon",
+        "description": "Opened a premium ready-to-wear store and developed the business until it was sold back to the parent company.",
+        "logos": [
+          "/marques/kmj.png"
+        ],
+        "mark": "KMJ"
+      }
+    ],
+    "caseStudy": {
+      "title": "MOA, from opening to management",
+      "details": [
+        {
+          "label": "Locations",
+          "text": "Two stores to open in the Arcachon Bay area, at Les Océanides and Auchan Biganos."
+        },
+        {
+          "label": "My role",
+          "text": "Set up and open the stores, then oversee daily operations, monitor sales and inventory, and lead the teams."
+        },
+        {
+          "label": "Results",
+          "text": "Managed two stores from 2015 to 2023, overseeing up to six staff and generating up to €60,000 in monthly sales."
+        }
+      ]
+    },
+    "managementTitle": "Store management",
+    "management": [
+      {
+        "title": "MOA",
+        "label": "Les Océanides, La Teste-de-Buch and Auchan, Biganos · 2015–2023",
+        "description": "Employed manager of two stores. Led the teams and oversaw sales, inventory and performance targets. Up to six staff and €60,000 in monthly sales.",
+        "mark": "M",
+        "logos": [
+          "/marques/moa.png"
+        ]
+      },
+      {
+        "title": "Karl Marc John",
+        "label": "Les Océanides, La Teste-de-Buch, then Arcachon · 2014–2018",
+        "description": "Employed manager of a premium ready-to-wear store. Ran daily operations, presented collections and supervised one employee. Average monthly sales of €80,000.",
+        "mark": "K",
+        "logos": [
+          "/marques/kmj.png"
+        ]
+      },
+      {
+        "title": "Des Petits Hauts",
+        "label": "Rue de Passy, Paris · 2012",
+        "description": "Managed the Passy store with a brief to improve sales. Daily sales reached €9,000.",
+        "mark": "D",
+        "logos": [
+          "/marques/dph.svg"
+        ]
+      },
+      {
+        "title": "Jane de Boy",
+        "label": "Arcachon · 2011",
+        "description": "Managed a jewellery store, reorganised the sales floor and prepared collection displays for the season.",
+        "mark": "J",
+        "logos": [
+          "/marques/jdb.svg"
+        ]
+      }
+    ],
+    "salesTitle": "Sales and customer service",
+    "sales": [
+      {
+        "title": "Allianz",
+        "label": "Current",
+        "description": "Welcome and assist customers in an insurance agency.",
+        "mark": "A",
+        "logos": [
+          "/marques/allianz.svg"
+        ]
+      },
+      {
+        "title": "Crédit Agricole — Business Centre",
+        "label": "La Teste-de-Buch · 2025–2026",
+        "description": "Provided temporary support to business advisers, greeted clients and followed up on enquiries.",
+        "mark": "C",
+        "logos": [
+          "/marques/ca.svg"
+        ]
+      },
+      {
+        "title": "Enjoy",
+        "label": "Arcachon · 2025",
+        "description": "Advised customers and assisted with in-store sales.",
+        "mark": "E",
+        "logos": []
+      },
+      {
+        "title": "BMW",
+        "label": "La Teste-de-Buch · 2025",
+        "description": "Welcomed workshop customers, monitored repairs with the after-sales team and coordinated vehicle handovers.",
+        "mark": "B",
+        "logos": [
+          "/marques/bmw.svg"
+        ]
+      },
+      {
+        "title": "Superdry & Kiwi",
+        "label": "Arcachon and Cap Ferret · 2014",
+        "description": "Handled sales and customer advice across several stores.",
+        "mark": "S",
+        "logos": [
+          "/marques/superdry.svg",
+          "/marques/kiwi.jpg"
+        ]
+      },
+      {
+        "title": "Bérénice",
+        "label": "Rue Porte-Dijeaux, Bordeaux · 2012–2013",
+        "description": "Advised customers on premium collections and consistently met sales targets for performance bonuses.",
+        "mark": "B",
+        "logos": [
+          "/marques/berenice.svg"
+        ]
+      },
+      {
+        "title": "Sephora & Camaïeu",
+        "label": "Bordeaux · 2012",
+        "description": "Temporary sales and advisory roles in fashion and beauty, with training in makeup and beauty advice.",
+        "mark": "S",
+        "logos": [
+          "/marques/sephora.svg",
+          "/marques/camaieu.svg"
+        ]
+      },
+      {
+        "title": "Des Petits Hauts",
+        "label": "Arcachon · 2011",
+        "description": "Sales associate in premium ready-to-wear.",
+        "mark": "D",
+        "logos": [
+          "/marques/dph.svg"
+        ]
+      },
+      {
+        "title": "Pinasse",
+        "label": "Arcachon · 2011",
+        "description": "Welcomed customers and handled in-store sales.",
+        "mark": "P",
+        "logos": []
+      }
+    ],
+    "education": [
+      {
+        "title": "Education and qualifications",
+        "items": [
+          {
+            "title": "Business studies",
+            "label": "ISEG · Two years",
+            "description": "Management, law and economics applied to business operations.",
+            "mark": "É",
+            "logos": [
+              "/formations/iseg.svg"
+            ]
+          },
+          {
+            "title": "Beauty therapy",
+            "label": "École Esthétique Française de Bordeaux",
+            "description": "French vocational certificate (CAP) in beauty therapy, earned in 2009, followed by two years of training towards the BP qualification.",
+            "mark": "É",
+            "logos": []
+          },
+          {
+            "title": "STG Baccalaureate",
+            "label": "Lycée de Grand Air · 2008",
+            "description": "French secondary-school diploma in management, with coursework in computing, marketing and business management.",
+            "mark": "É",
+            "logos": [
+              "/formations/grand-air.jpg"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Professional training",
+        "items": [
+          {
+            "title": "Office software",
+            "label": "COBAS · 2024",
+            "description": "Training in office software for document preparation and data organisation.",
+            "mark": "É",
+            "logos": [
+              "/formations/cobas.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "skills": {
+    "feature": {
+      "title": "Presenting collections in store",
+      "text": "At Jane de Boy in Arcachon, I reorganised the sales floor and prepared the store for the season. I arranged the collections so customers could find pieces easily and the team could offer personal advice.",
+      "imageAlt": "Clothing arranged by colour alongside a stone display in a boutique.",
+      "caption": "Editorial illustration",
+      "careerLink": "See my experience"
+    },
+    "groups": [
+      {
+        "title": "Professional skills",
+        "items": [
+          {
+            "title": "Team management",
+            "mark": "ME",
+            "description": "Recruit, train and support sales staff, organise schedules and monitor team targets."
+          },
+          {
+            "title": "Retail operations",
+            "mark": "PC",
+            "description": "Monitor sales and stock, run stocktakes and adjust orders to demand."
+          },
+          {
+            "title": "Visual merchandising",
+            "mark": "MV",
+            "description": "Design window displays, manage replenishment and adapt collection presentation to the seasons."
+          },
+          {
+            "title": "Customer relations",
+            "mark": "RC",
+            "description": "Advise customers, build loyalty and follow up on exchanges and alterations."
+          },
+          {
+            "title": "Administration",
+            "mark": "SA",
+            "description": "Track takings, prepare cash floats and bank deposits, handle contracts and check payroll."
+          },
+          {
+            "title": "Banking and insurance",
+            "mark": "BA",
+            "description": "Welcome and direct clients, handle their enquiries and support advisers with case follow-up."
+          }
+        ]
+      },
+      {
+        "title": "Personal strengths",
+        "items": [
+          {
+            "title": "Organisation",
+            "mark": "O",
+            "description": "Set priorities and manage schedules in a retail environment."
+          },
+          {
+            "title": "People skills",
+            "mark": "AR",
+            "description": "Build rapport and adapt my approach to customers and colleagues."
+          },
+          {
+            "title": "Eye for detail",
+            "mark": "SE",
+            "description": "Pay close attention to how collections and retail spaces are presented."
+          }
+        ]
+      },
+      {
+        "title": "Tools and digital communication",
+        "items": [
+          {
+            "title": "Microsoft Excel",
+            "description": "Track sales, cash discrepancies and targets using dashboards.",
+            "mark": "X"
+          },
+          {
+            "title": "Microsoft Word",
+            "description": "Prepare and format documents for administrative follow-up.",
+            "mark": "W"
+          },
+          {
+            "title": "Digital communication",
+            "description": "Plan photo shoots, publish on Instagram and Facebook, answer customer enquiries and track orders.",
+            "mark": "CN"
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2027 Maeva Gaudin. All rights reserved.",
+    "trademarks": "Product names, logos and trademarks belong to their respective owners. Their use does not imply affiliation or endorsement."
+  }
+}
