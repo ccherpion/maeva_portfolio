@@ -1,7 +1,7 @@
 # Maeva Gaudin — Portfolio
 Site statique Astro. Installer Node 22.19 ou supérieur et lancer `npm ci`, puis `npm run dev` pour travailler ou `npm run build` pour générer `dist/`.
 
-Pour Cloudflare Pages en chargement direct, déposer le dossier `dist/` ou l’archive `maeva-cloudflare-v13.zip`. GitHub est facultatif. Pour une intégration Git, utiliser `npm run build` et `dist` comme dossier de sortie.
+Pour Cloudflare Pages en chargement direct, déposer le dossier `dist/` ou l’archive `maeva-cloudflare-v14.zip`. GitHub est facultatif. Pour une intégration Git, utiliser `npm run build` et `dist` comme dossier de sortie.
 
 Modifier les expériences dans `src/components/Portfolio.astro`. Le visuel `public/editorial.jpg` est une illustration issue de la maquette. Remplacer le fichier et adapter sa description si nécessaire.
 

@@ -1,0 +1,26 @@
+---
+interface Props {
+  title: string;
+  label?: string;
+  description: string;
+  logos?: string[];
+  mark: string;
+}
+const { title, label, description, logos = [], mark } = Astro.props;
+---
+<li class="timeline-entry">
+  <article class="experience-card">
+    <div class="experience-heading">
+      <div class="experience-logos" aria-hidden="true">
+        {logos.length > 0
+          ? logos.map(logo => <img src={logo} alt="" loading="lazy" decoding="async" />)
+          : <span class="generic-mark">{mark}</span>}
+      </div>
+      <div>
+        <h3>{title}</h3>
+        {label && <p class="meta">{label}</p>}
+      </div>
+    </div>
+    <p class="experience-description">{description}</p>
+  </article>
+</li>

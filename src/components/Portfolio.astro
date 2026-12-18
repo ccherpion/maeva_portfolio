@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/bodoni-moda';
+import PortfolioCard from './PortfolioCard.astro';
 const { page = 'accueil' } = Astro.props;
 const navigation = [
   ['accueil', 'Profil', './index.html'],
@@ -18,42 +19,55 @@ const brands: Record<string, string> = {
   'BMW': 'bmw.svg', 'Crédit Agricole': 'ca.svg', 'Allianz': 'allianz.svg',
 };
 const otherExperiences = [
-  ['Allianz', 'En poste', 'Expérience en agence d’assurances.'],
-  ['Crédit Agricole — Espace Pro', 'La Teste-de-Buch · 2025–2026', 'Assistante clientèle en remplacement. Accueil, orientation, suivi des demandes et appui administratif aux conseillers.'],
-  ['Enjoy', 'Arcachon · 2025', 'Vendeuse.'],
-  ['BMW', 'La Teste-de-Buch · 2025', 'Réceptionniste et assistante SAV. Suivi des réparations et restitution des véhicules.'],
-  ['Superdry & Kiwi', 'Arcachon et Cap Ferret · 2014', 'Vendeuse multiboutique.'],
-  ['Bérénice', 'Bordeaux, rue Porte-Dijeaux · 2012–2013', 'Vendeuse en prêt-à-porter haut de gamme. Primes sur objectifs obtenues à chaque période.'],
-  ['Sephora & Camaïeu', 'Bordeaux · 2012', 'Missions de vente en intérim. Formation au maquillage et conseil en esthétique.'],
+  ['Allianz', 'En poste', 'Accueil et accompagnement des clients en agence d’assurances.'],
+  ['Crédit Agricole — Espace Pro', 'La Teste-de-Buch · 2025–2026', 'Assister les conseillers de l’Espace Pro pendant un remplacement. Accueillir les clients, les orienter et suivre leurs demandes.'],
+  ['Enjoy', 'Arcachon · 2025', 'Vente et conseil auprès de la clientèle en boutique.'],
+  ['BMW', 'La Teste-de-Buch · 2025', 'Accueillir les clients de l’atelier, suivre les réparations avec le service après-vente et organiser la restitution des véhicules.'],
+  ['Superdry & Kiwi', 'Arcachon et Cap Ferret · 2014', 'Assurer la vente et le conseil dans plusieurs boutiques entre Arcachon et le Cap Ferret.'],
+  ['Bérénice', 'Bordeaux, rue Porte-Dijeaux · 2012–2013', 'Conseiller la clientèle sur les collections haut de gamme et atteindre les objectifs de vente ouvrant droit aux primes à chaque période.'],
+  ['Sephora & Camaïeu', 'Bordeaux · 2012', 'Missions de vente et de conseil en intérim dans le prêt-à-porter et la beauté. Formation au maquillage et au conseil en esthétique.'],
   ['Des Petits Hauts', 'Arcachon · 2011', 'Vendeuse en prêt-à-porter haut de gamme.'],
-  ['Pinasse', 'Arcachon · 2011', 'Vendeuse.'],
+  ['Pinasse', 'Arcachon · 2011', 'Accueil et vente auprès de la clientèle en boutique.'],
 ];
 const education = [
   {
     title: 'Études et diplômes',
     items: [
-      { title: 'Études de commerce', label: 'ISEG · Deux ans', description: 'Gestion, droit et économie.', logo: 'iseg.svg' },
-      { title: 'Cursus en esthétique', label: 'École Esthétique Française de Bordeaux', description: 'Formation au BP esthétique sur deux ans et CAP esthétique en 2009.', logo: null },
-      { title: 'Baccalauréat STG', label: 'Lycée de Grand Air · 2008', description: 'Informatique, marketing et gestion.', logo: 'grand-air.jpg' },
+      { title: 'Études de commerce', label: 'ISEG · Deux ans', description: 'Gestion, droit et économie appliqués au fonctionnement d’une entreprise.', logo: 'iseg.svg' },
+      { title: 'Cursus en esthétique', label: 'École Esthétique Française de Bordeaux', description: 'CAP esthétique obtenu en 2009, complété par deux années de formation au BP esthétique. Techniques de soin, relation client et conseil.', logo: null },
+      { title: 'Baccalauréat STG', label: 'Lycée de Grand Air · 2008', description: 'Baccalauréat Sciences et technologies de la gestion, avec des enseignements en informatique, marketing et gestion.', logo: 'grand-air.jpg' },
     ],
   },
   {
     title: 'Formation continue',
     items: [
-      { title: 'Bureautique', label: 'COBAS · 2024', description: 'Formation à Microsoft Word et Excel.', logo: 'cobas.png' },
+      { title: 'Bureautique', label: 'COBAS · 2024', description: 'Formation aux outils bureautiques appliqués à la préparation de documents et à l’organisation de données.', logo: 'cobas.png' },
     ],
   },
 ];
 const knowledge = [
   { title: 'Microsoft Excel', description: 'Suivre le chiffre d’affaires, les écarts de caisse et les objectifs en tableau de bord.' },
   { title: 'Microsoft Word', description: 'Préparer et mettre en forme des documents dans le cadre du suivi administratif.' },
-  { title: 'Communication numérique', description: 'Préparer les publications et stories, répondre aux clientes et suivre les commandes sur Instagram et Facebook.' },
+  { title: 'Communication numérique', description: 'Préparer les séances photo, publier sur Instagram et Facebook, répondre aux clientes et suivre leurs commandes.' },
+];
+const skillCards = [
+  { title: 'Management d’équipe', mark: 'ME', description: 'Recruter, former et accompagner les vendeuses, organiser les plannings et suivre les objectifs de l’équipe.' },
+  { title: 'Pilotage commercial', mark: 'PC', description: 'Suivre les ventes et les stocks, conduire les inventaires et ajuster les commandes à la demande.' },
+  { title: 'Merchandising visuel', mark: 'MV', description: 'Composer les vitrines, organiser les réassorts et adapter la présentation des collections aux saisons.' },
+  { title: 'Relation client', mark: 'RC', description: 'Conseiller et fidéliser la clientèle, puis assurer le suivi des échanges et des retouches.' },
+  { title: 'Suivi administratif', mark: 'SA', description: 'Suivre les recettes, préparer les fonds de caisse et les remises en banque, gérer les contrats et vérifier la paie.' },
+  { title: 'Banque et assurance', mark: 'BA', description: 'Accueillir et orienter les clients, traiter leurs demandes et accompagner les conseillers dans le suivi des dossiers.' },
+];
+const openings = [
+  { title: 'MOA · Les Océanides', label: 'La Teste-de-Buch', description: 'Création et lancement d’un point de vente MOA aux Océanides.', logos: ['./marques/moa.png'], mark: 'MOA' },
+  { title: 'MOA · Auchan Biganos', label: 'Biganos', description: 'Création et ouverture d’un autre point de vente MOA à Auchan Biganos.', logos: ['./marques/moa.png'], mark: 'MOA' },
+  { title: 'Karl Marc John', label: 'La Teste-de-Buch, puis Arcachon', description: 'Création d’une boutique de prêt-à-porter haut de gamme et développement du projet jusqu’à la revente à la maison mère.', logos: ['./marques/kmj.png'], mark: 'KMJ' },
 ];
 const experiences = [
-  ['MOA', 'Les Océanides, La Teste-de-Buch et Auchan, Biganos · 2015–2023', 'Responsable gérante salariée. J’ai monté et développé les deux boutiques MOA, aux Océanides et à Auchan Biganos. Jusqu’à 6 salariés et 60 000 € de chiffre d’affaires mensuel.'],
-  ['Karl Marc John', 'Les Océanides, La Teste-de-Buch, puis Arcachon · 2014–2018', 'Responsable gérante salariée. J’ai monté et développé la boutique de prêt-à-porter haut de gamme, implantée aux Océanides puis à Arcachon, avant sa revente à la maison mère. Une salariée encadrée et 80 000 € de chiffre d’affaires mensuel moyen.'],
-  ['Des Petits Hauts', 'Paris, rue de Passy · 2012', 'Responsable de boutique, avec pour mission de relancer les ventes. Le chiffre d’affaires journalier a atteint jusqu’à 9 000 €.'],
-  ['Jane de Boy', 'Arcachon · 2011', 'Responsable de la boutique de bijoux. Refonte de l’espace de vente et préparation de la saison.'],
+  ['MOA', 'Les Océanides, La Teste-de-Buch et Auchan, Biganos · 2015–2023', 'Responsable gérante salariée de deux points de vente. Pilotage des ventes et des stocks, animation des équipes et suivi des objectifs. Jusqu’à 6 salariés et 60 000 € de chiffre d’affaires mensuel.'],
+  ['Karl Marc John', 'Les Océanides, La Teste-de-Buch, puis Arcachon · 2014–2018', 'Responsable gérante salariée d’une boutique de prêt-à-porter haut de gamme. Gestion quotidienne du magasin, mise en valeur des collections et encadrement d’une salariée. 80 000 € de chiffre d’affaires mensuel moyen.'],
+  ['Des Petits Hauts', 'Paris, rue de Passy · 2012', 'Responsable de la boutique de Passy, chargée de relancer les ventes. Jusqu’à 9 000 € de chiffre d’affaires journalier.'],
+  ['Jane de Boy', 'Arcachon · 2011', 'Responsable de la boutique de bijoux. Réorganisation de l’espace de vente et préparation de la présentation des collections pour la saison.'],
 ];
 ---
 <!doctype html>
@@ -71,15 +85,14 @@ const experiences = [
   <a class="skip" href="#contenu">Aller au contenu</a>
   <div class="layout">
   <aside class="identity" aria-label="Profil de Maeva Gaudin">
+    <img class="identity-portrait" src="./portrait-maeva.jpg" width="600" height="771" alt="Portrait de Maeva Gaudin" />
     <a class="identity-name" href="./index.html">Maeva<br />Gaudin</a>
     <p>Direction de boutique<br />&amp; merchandising</p>
-    <p class="identity-location">La Teste-de-Buch<br />Bassin d’Arcachon</p>
-    <ul class="identity-skills">
-      <li>Gestion multiboutique</li>
-      <li>Management d’équipes</li>
-      <li>Merchandising visuel</li>
-    </ul>
-    {email && <a class="action" href={`mailto:${email}`}>Écrire à Maeva <span aria-hidden="true">→</span></a>}
+    <address class="identity-contact" aria-label="Coordonnées">
+      <p>La Teste-de-Buch<br />Bassin d’Arcachon</p>
+      {email && <a href={`mailto:${email}`}><span>Écrire</span><span>{email}</span></a>}
+      {phone && <a href={`tel:${phoneLink}`}><span>Appeler</span><span>{phone}</span></a>}
+    </address>
   </aside>
   <div class="reading">
   <header class="wrap top">
@@ -91,7 +104,7 @@ const experiences = [
   <main id="contenu" tabindex="-1">
     {page === "accueil" && <>
     <div class="wrap">
-      <h1>Maeva Gaudin</h1>
+      <h1 data-scramble="uppercase">Maeva Gaudin</h1>
       <p class="subtitle">Direction de boutique &amp; merchandising</p>
       <section class="hero" aria-labelledby="intro">
         <div class="introduction">
@@ -110,7 +123,12 @@ const experiences = [
     {page === "parcours" && <>
     <section class="wrap chapter" id="parcours">
       <h1>Parcours</h1>
-      <p class="page-lead">J’ai monté <strong>trois boutiques</strong> : deux pour MOA et une pour Karl Marc John. Cette expérience entrepreneuriale m’a appris à lancer un point de vente, à faire grandir une équipe et à développer l’activité commerciale.</p>
+      <section class="career-group" id="ouvertures">
+        <h2>Création de trois boutiques</h2>
+        <ul class="timeline" role="list">
+          {openings.map(item => <PortfolioCard {...item} />)}
+        </ul>
+      </section>
       {[
         ['Direction de boutique', experiences],
         ['Vente et relation clientèle', otherExperiences],
@@ -118,27 +136,15 @@ const experiences = [
         <section class="career-group" id={heading === "Direction de boutique" ? "direction" : undefined}>
           <h2>{heading}</h2>
           <ol class="timeline">
-            {entries.map(([name, dates, description]) => {
-              const logos = name.split(' — ')[0].split(' & ').map(brand => brands[brand]).filter(Boolean);
-              return (
-                <li class="timeline-entry">
-                  <article class="experience-card">
-                    <div class="experience-heading">
-                      {logos.length > 0 && (
-                        <div class="experience-logos" aria-hidden="true">
-                          {logos.map(logo => <img src={`./marques/${logo}`} alt="" loading="lazy" decoding="async" />)}
-                        </div>
-                      )}
-                      <div>
-                        <h3>{name}</h3>
-                        <p class="meta">{dates}</p>
-                      </div>
-                    </div>
-                    <p class="experience-description">{description}</p>
-                  </article>
-                </li>
-              );
-            })}
+            {entries.map(([name, dates, description]) => (
+              <PortfolioCard
+                title={name}
+                label={dates}
+                description={description}
+                logos={name.split(' — ')[0].split(' & ').map(brand => brands[brand]).filter(Boolean).map(logo => `./marques/${logo}`)}
+                mark={name.charAt(0)}
+              />
+            ))}
           </ol>
         </section>
       ))}
@@ -147,39 +153,11 @@ const experiences = [
           <h2>{title}</h2>
           <ul class="timeline" role="list">
             {items.map(item => (
-              <li class="timeline-entry">
-                <article class="experience-card">
-                  <div class="experience-heading">
-                    {item.logo && (
-                      <div class="experience-logos" aria-hidden="true">
-                        <img src={`./formations/${item.logo}`} alt="" loading="lazy" decoding="async" />
-                      </div>
-                    )}
-                    <div>
-                      <h3>{item.title}</h3>
-                      <p class="meta">{item.label}</p>
-                    </div>
-                  </div>
-                  <p class="experience-description">{item.description}</p>
-                </article>
-              </li>
+              <PortfolioCard {...item} logos={item.logo ? [`./formations/${item.logo}`] : []} mark="É" />
             ))}
           </ul>
         </section>
       ))}
-      <section class="career-group">
-        <h2>Outils et domaines de connaissance</h2>
-        <ul class="timeline" role="list">
-          {knowledge.map(({ title, description }) => (
-            <li class="timeline-entry">
-              <article class="experience-card">
-                <h3>{title}</h3>
-                <p class="experience-description">{description}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </section>
     </section>
     </>}
     {page === "savoir-faire" && <>
@@ -196,15 +174,26 @@ const experiences = [
           <a class="action" href="./parcours.html#direction">Voir mon parcours <span aria-hidden="true">→</span></a>
         </div>
       </section>
-      <div class="entries skills">
-        <article><h3>Management</h3><p>Recruter, former et animer les équipes. Mener les entretiens, organiser les plannings, suivre les objectifs et gérer les contrats et la vérification de la paie.</p></article>
-        <article><h3>Pilotage</h3><p>Suivre les ventes et les stocks, gérer les inventaires et ajuster les commandes aux habitudes de la clientèle.</p></article>
-        <article><h3>Merchandising</h3><p>Composer les vitrines, organiser les réassorts, adapter la présentation aux saisons et gérer les promotions, les prix et les soldes.</p></article>
-        <article><h3>Relation client</h3><p>Conseiller, fidéliser et gérer les échanges, les retouches et les demandes SAV.</p></article>
-        <article><h3>Communication de marque</h3><p>Réaliser des séances photo, préparer les publications et stories, répondre aux clientes et suivre les commandes sur Instagram et Facebook.</p></article>
-        <article><h3>Suivi commercial</h3><p>Tenir les tableaux de bord Excel, suivre les recettes et les écarts et préparer les fonds de caisse et les remises en banque, puis suivre les comptes et le bilan.</p></article>
-        <article><h3>Banque et assurance</h3><p>Accueillir et orienter les clients, traiter les demandes courantes et accompagner les conseillers dans le suivi des dossiers et des opérations bancaires de base.</p></article>
-      </div>
+      <section class="career-group">
+        <h2>Compétences professionnelles</h2>
+        <ul class="timeline" role="list">
+          {skillCards.map(item => <PortfolioCard {...item} />)}
+        </ul>
+      </section>
+      <section class="career-group">
+        <h2>Savoir-être</h2>
+        <ul class="timeline" role="list">
+          <PortfolioCard title="Organisation" mark="O" description="Structurer les priorités et les plannings dans un environnement de vente." />
+          <PortfolioCard title="Aisance relationnelle" mark="AR" description="Établir le contact et adapter son approche aux clientes comme à l’équipe." />
+          <PortfolioCard title="Sens de l’esthétisme" mark="SE" description="Soigner la présentation des collections et le détail de l’espace de vente." />
+        </ul>
+      </section>
+      <section class="career-group">
+        <h2>Outils et communication numérique</h2>
+        <ul class="timeline" role="list">
+          {knowledge.map((item, index) => <PortfolioCard {...item} mark={['X', 'W', 'CN'][index]} />)}
+        </ul>
+      </section>
     </section>
     </>}
     {page === "contact" && <>
@@ -268,6 +257,9 @@ h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing
   @view-transition { navigation: auto; }
   .top { view-transition-name: navigation; }
   main { view-transition-name: content; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
   ::view-transition-group(navigation),
   ::view-transition-old(navigation),
   ::view-transition-new(navigation) { animation: none; }
@@ -276,8 +268,6 @@ h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing
   @keyframes page-out { to { opacity: 0; transform: translateY(-5px); } }
   @keyframes page-in { from { opacity: 0; transform: translateY(9px); } }
 }
-.entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 4rem; }
-.skills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 article { border-top: 1px solid var(--line); padding-top: 1rem; }
 article h3 { font-size: clamp(1.55rem, 2.7vw, 2.5rem); line-height: 1.15; margin-block: .25rem .5rem; }
 article p { max-width: 58ch; }
@@ -291,7 +281,6 @@ article p { max-width: 58ch; }
   .hero img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
 }
 @media (max-width: 560px) {
-  .entries, .skills { grid-template-columns: 1fr; }
   .top { padding-top: .55rem; }
 }
 
@@ -317,17 +306,16 @@ article p { max-width: 58ch; }
 #parcours .page-lead { margin-bottom: 1.25rem; }
 #parcours .career-group + .career-group { margin-top: clamp(1.35rem, 3vw, 2.4rem); }
 #parcours .career-group > h2 { margin-bottom: .7rem; }
-#parcours .entries { gap: .65rem 1rem; }
-#parcours .entries article { padding-top: .5rem; }
-#parcours .entries article h3 { font-size: 1.3rem; margin-block: .1rem .25rem; }
 @media (min-width: 1024px) {
   .layout { display: grid; grid-template-columns: clamp(200px, 20vw, 290px) minmax(0, 1fr); min-height: 100vh; }
   .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; }
   .identity-name { display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 4vw, 4rem)/.97 var(--display); text-decoration: none; letter-spacing: -.035em; }
-  .identity-location, .identity-skills { margin-top: 1.5rem; padding: 1rem 0 0; border-top: 1px solid #79928b; font-size: .86rem; }
-  .identity-skills { list-style: none; }
-  .identity-skills li + li { margin-top: .45rem; }
-  .identity .action { color: inherit; margin-top: 1rem; }
+  .identity-portrait { display: block; width: clamp(5rem, 9vw, 8rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; margin-bottom: 1.1rem; }
+  .identity-contact { display: grid; gap: .45rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #79928b; font-size: .82rem; font-style: normal; }
+  .identity-contact p { margin-bottom: .3rem; }
+  .identity-contact a { display: grid; align-content: center; min-height: 48px; padding: .3rem .6rem; border: 1px solid #79928b; text-decoration: none; overflow-wrap: anywhere; }
+  .identity-contact a:hover { background: rgb(255 255 255 / .12); }
+  .identity-contact a span:first-child { font-weight: 600; }
   .top .home { display: none; }
   .top { justify-content: flex-end; }
   .reading { container-type: inline-size; }
@@ -339,8 +327,8 @@ article p { max-width: 58ch; }
 @media (prefers-reduced-motion: no-preference) {
   .identity { view-transition-name: profile; }
   ::view-transition-group(profile),
-  ::view-transition-old(profile),
   ::view-transition-new(profile) { animation: none; }
+  ::view-transition-old(profile) { animation: none; opacity: 0; }
 }
 .contact-details { display: grid; justify-items: start; gap: .45rem; font-style: normal; margin-top: 1.2rem; }
 .contact-details a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--green); overflow-wrap: anywhere; }
@@ -350,10 +338,10 @@ article p { max-width: 58ch; }
   .contact-details a:hover span, .contact-details a:focus-visible span { transform: translateX(4px); }
   .hero { overflow: clip; }
   @media (hover: hover) and (pointer: fine) {
-    .entries article, .experience-card {
+    .experience-card {
       transition: translate 480ms cubic-bezier(.16, 1, .3, 1), scale 480ms cubic-bezier(.16, 1, .3, 1), box-shadow 480ms ease, border-color 480ms ease;
     }
-    .entries article:hover, .experience-card:hover {
+    .experience-card:hover {
       position: relative; z-index: 1; translate: 0 -5px; scale: 1.02;
       border-color: var(--green); box-shadow: 0 15px 32px -17px rgb(9 36 29 / .36);
     }
@@ -377,6 +365,7 @@ article p { max-width: 58ch; }
 .experience-heading .meta { font-size: .75rem; line-height: 1.35; }
 .experience-description { margin-top: .55rem; font-size: .9rem; line-height: 1.45; }
 .experience-logos { display: grid; flex: 0 0 clamp(80px, 8vw, 104px); gap: .3rem; padding: .25rem; }
+.generic-mark { display: grid; place-items: center; margin-inline: auto; min-width: 2.45rem; height: 2.45rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--green); font: 400 1.05rem var(--display); }
 .experience-logos img { display: block; width: 100%; height: 42px; object-fit: contain; }
 .experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 52px; }
 .experience-logos:has(img + img) img { height: 29px; }
@@ -398,7 +387,7 @@ article p { max-width: 58ch; }
   @keyframes reveal-content {
     from { opacity: .15; transform: translateY(17px); }
   }
-  .timeline-entry.is-revealing, .entries article.is-revealing {
+  .timeline-entry.is-revealing {
     animation-name: reveal-card;
     animation-duration: 1s;
   }
@@ -419,10 +408,9 @@ article p { max-width: 58ch; }
 <script>
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const groups = [
-    '.identity > *', '.identity-skills li', '.top > .home', '.top nav a',
     'main h1', '.subtitle', '.introduction > *', '.hero img',
-    '.career-group > h2', '.entries article',
-    '.timeline li', '.contact > p', '.contact-details a', '.footer',
+    '.career-group > h2',
+    '.timeline li', '.contact > p', '.contact-details a',
     '.page-lead', '.profile-actions a',
     '.retail-feature img', '.retail-feature figcaption', '.retail-feature div > *',
   ];
@@ -433,6 +421,7 @@ article p { max-width: 58ch; }
   function revealHeading(heading: Element, delay: number) {
     // Réserver la largeur du texte réel et conserver son libellé pour la lecture d’écran.
     const label = heading.textContent ?? '';
+    const uppercase = heading.matches('[data-scramble=uppercase]');
     const words = label.split(/(\s+)/).map(part => {
       if (!part.trim()) return document.createTextNode(part);
       const word = document.createElement('span');
@@ -464,7 +453,8 @@ article p { max-width: 58ch; }
           const glyph = index < settled || !/\p{L}/u.test(letter)
             ? letter.toLocaleLowerCase('fr')
             : glyphs[(index * 7 + Math.floor(elapsed / glyphInterval) * 11) % glyphs.length];
-          textByWord.set(word, (textByWord.get(word) ?? '') + glyph);
+          const cased = uppercase || index === 0 ? glyph.toLocaleUpperCase('fr') : glyph;
+          textByWord.set(word, (textByWord.get(word) ?? '') + cased);
         });
         textByWord.forEach((value, word) => {
           word.classList.add('is-scrambling');
@@ -495,7 +485,7 @@ article p { max-width: 58ch; }
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting || !(target instanceof HTMLElement)) continue;
           observer.unobserve(target);
-          const isCard = target.matches('.timeline-entry, .entries article');
+          const isCard = target.matches('.timeline-entry');
           const delay = isCard ? Math.min(cardIndex++, 5) * 120 : Math.min(index++, 5) * 70;
           reveal(target, delay);
         }
