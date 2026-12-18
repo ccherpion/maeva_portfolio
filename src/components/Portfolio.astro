@@ -8,10 +8,7 @@ const navigation = [
   ['savoir-faire', 'Savoir-faire', './savoir-faire.html'],
   ['contact', 'Contact', './contact.html'],
 ];
-const pageLabel = navigation.find(([id]) => id === page)?.[1];
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'maeva@icloud.com';
-const phone = import.meta.env.PUBLIC_CONTACT_PHONE ?? '06 70 37 02 43';
-const phoneLink = phone.replace(/[^+0-9]/g, '').replace(/^0/, '+33');
 const brands: Record<string, string> = {
   'MOA': 'moa.png', 'Karl Marc John': 'kmj.png', 'Des Petits Hauts': 'dph.svg',
   'Jane de Boy': 'jdb.svg', 'Bérénice': 'berenice.svg', 'Kiwi': 'kiwi.jpg',
@@ -75,10 +72,10 @@ const experiences = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{page === "accueil" ? "Maeva Gaudin — Direction de boutique & merchandising" : `${pageLabel} — Maeva Gaudin`}</title>
+  <title>Maeva Gaudin</title>
   <meta name="description" content="Le parcours de Maeva Gaudin en direction de boutique, management d’équipes et merchandising." />
   <meta name="robots" content="noindex" />
-  <meta property="og:title" content="Maeva Gaudin — Direction de boutique & merchandising" />
+  <meta property="og:title" content="Maeva Gaudin" />
   <meta property="og:description" content="Pilotage de boutiques, management d’équipes et mise en valeur des collections." />
 </head>
 <body>
@@ -91,7 +88,6 @@ const experiences = [
     <address class="identity-contact" aria-label="Coordonnées">
       <p>La Teste-de-Buch<br />Bassin d’Arcachon</p>
       {email && <a href={`mailto:${email}`}><span>Écrire</span><span>{email}</span></a>}
-      {phone && <a href={`tel:${phoneLink}`}><span>Appeler</span><span>{phone}</span></a>}
     </address>
   </aside>
   <div class="reading">
@@ -203,7 +199,6 @@ const experiences = [
       <p class="page-lead">Échangeons sur un projet de boutique, de merchandising ou de management d’équipe.</p>
       <address class="contact-details">
         {email && <a href={`mailto:${email}`}>{email} <span aria-hidden="true">↗</span></a>}
-        {phone && <a href={`tel:${phoneLink}`}>{phone} <span aria-hidden="true">↗</span></a>}
       </address>
     </section>
     </>}
@@ -219,6 +214,7 @@ const experiences = [
   background: #fff;
   --green: #09241d;
   --line: #b9c0bd;
+  --block-radius: 4px;
   --display: "Bodoni Moda Variable", Didot, Georgia, serif;
   font: 1rem/1.6 system-ui, sans-serif;
 }
@@ -308,12 +304,13 @@ article p { max-width: 58ch; }
 #parcours .career-group > h2 { margin-bottom: .7rem; }
 @media (min-width: 1024px) {
   .layout { display: grid; grid-template-columns: clamp(200px, 20vw, 290px) minmax(0, 1fr); min-height: 100vh; }
-  .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; }
-  .identity-name { display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 4vw, 4rem)/.97 var(--display); text-decoration: none; letter-spacing: -.035em; }
-  .identity-portrait { display: block; width: clamp(5rem, 9vw, 8rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; margin-bottom: 1.1rem; }
+  .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; text-align: center; border-radius: 0 var(--block-radius) var(--block-radius) 0; }
+  .identity-name { animation: none; transition: none; display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 4vw, 4rem)/.97 var(--display); text-decoration: none; letter-spacing: -.035em; }
+  .identity-portrait { display: block; width: clamp(5rem, 9vw, 8rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; margin: 0 auto 1.1rem; }
   .identity-contact { display: grid; gap: .45rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #79928b; font-size: .82rem; font-style: normal; }
   .identity-contact p { margin-bottom: .3rem; }
   .identity-contact a { display: grid; align-content: center; min-height: 48px; padding: .3rem .6rem; border: 1px solid #79928b; text-decoration: none; overflow-wrap: anywhere; }
+  .identity-contact a { border-radius: var(--block-radius); }
   .identity-contact a:hover { background: rgb(255 255 255 / .12); }
   .identity-contact a span:first-child { font-weight: 600; }
   .top .home { display: none; }
@@ -358,6 +355,7 @@ article p { max-width: 58ch; }
   height: 100%;
   padding: .75rem;
   border: 1px solid var(--line);
+  border-radius: var(--block-radius);
   background: #fff;
 }
 .experience-heading { display: flex; align-items: flex-start; gap: .65rem; }
@@ -365,7 +363,7 @@ article p { max-width: 58ch; }
 .experience-heading .meta { font-size: .75rem; line-height: 1.35; }
 .experience-description { margin-top: .55rem; font-size: .9rem; line-height: 1.45; }
 .experience-logos { display: grid; flex: 0 0 clamp(80px, 8vw, 104px); gap: .3rem; padding: .25rem; }
-.generic-mark { display: grid; place-items: center; margin-inline: auto; min-width: 2.45rem; height: 2.45rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--green); font: 400 1.05rem var(--display); }
+.generic-mark { border-radius: var(--block-radius); display: grid; place-items: center; margin-inline: auto; min-width: 2.45rem; height: 2.45rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--green); font: 400 1.05rem var(--display); }
 .experience-logos img { display: block; width: 100%; height: 42px; object-fit: contain; }
 .experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 52px; }
 .experience-logos:has(img + img) img { height: 29px; }
@@ -378,6 +376,7 @@ article p { max-width: 58ch; }
 .retail-feature .action { margin-top: .5rem; }
 .career-group[id] { scroll-margin-top: 7rem; }
 .footer a { text-decoration: none; }
+.hero img, .retail-feature img, .skip { border-radius: var(--block-radius); }
 @media (max-width: 700px) {
   .retail-feature { grid-template-columns: 1fr; }
 }

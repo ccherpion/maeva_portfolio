@@ -5,7 +5,7 @@ Pour Cloudflare Pages en chargement direct, déposer le dossier `dist/` ou l’a
 
 Modifier les expériences dans `src/components/Portfolio.astro`. Le visuel `public/editorial.jpg` est une illustration issue de la maquette. Remplacer le fichier et adapter sa description si nécessaire.
 
-Les coordonnées du CV sont intégrées à la page Contact. PUBLIC_CONTACT_EMAIL et PUBLIC_CONTACT_PHONE permettent de les remplacer ou de les masquer en définissant une valeur vide. Valider les coordonnées avant de rendre le site public. La balise noindex ne restreint pas l’accès à un lien d’aperçu.
+L’adresse e-mail est affichée dans la colonne de profil et sur la page Contact. Définir PUBLIC_CONTACT_EMAIL pour utiliser une autre adresse ou une valeur vide pour la masquer. La balise noindex ne restreint pas l’accès à un lien d’aperçu.
 
 Le site comporte quatre pages. Pour voir les transitions, lancez `npm run dev` ou ouvrez le site hébergé dans un navigateur compatible avec les transitions entre documents. Si la préférence de mouvements réduits est activée, la navigation est immédiate. L’archive statique peut aussi être décompressée puis ouverte via `index.html`.
 
