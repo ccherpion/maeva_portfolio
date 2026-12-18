@@ -35,7 +35,7 @@
     "openings": [
       {
         "title": "MOA · Les Océanides",
-        "label": "La Teste-de-Buch",
+        "label": "La Teste-de-Buch · 2015–2023",
         "description": "Set up and launched an MOA store at Les Océanides.",
         "logos": [
           "/marques/moa.png"
@@ -44,7 +44,7 @@
       },
       {
         "title": "MOA · Auchan Biganos",
-        "label": "Biganos",
+        "label": "Biganos · 2015–2023",
         "description": "Set up and opened a second MOA store at Auchan Biganos.",
         "logos": [
           "/marques/moa.png"
@@ -53,8 +53,8 @@
       },
       {
         "title": "Karl Marc John",
-        "label": "La Teste-de-Buch, then Arcachon",
-        "description": "Opened a premium ready-to-wear store and developed the business until it was sold back to the parent company.",
+        "label": "La Teste-de-Buch, then Arcachon · 2014–2018",
+        "description": "Opened a premium ready-to-wear store and developed the business until it was sold back to the parent company. Ran daily store operations with one employee and averaged €80,000 in monthly sales.",
         "logos": [
           "/marques/kmj.png"
         ],
@@ -78,50 +78,58 @@
         }
       ]
     },
-    "managementTitle": "Store management",
-    "management": [
+    "education": [
       {
-        "title": "MOA",
-        "label": "Les Océanides, La Teste-de-Buch and Auchan, Biganos · 2015–2023",
-        "description": "Employed manager of two stores. Led the teams and oversaw sales, inventory and performance targets. Up to six staff and €60,000 in monthly sales.",
-        "mark": "M",
-        "logos": [
-          "/marques/moa.png"
+        "title": "Education and qualifications",
+        "items": [
+          {
+            "title": "Business studies",
+            "label": "ISEG · Two years",
+            "description": "Management, law and economics applied to business operations.",
+            "mark": "É",
+            "logos": [
+              "/formations/iseg.svg"
+            ]
+          },
+          {
+            "title": "Beauty therapy",
+            "label": "École Esthétique Française de Bordeaux",
+            "description": "French vocational certificate (CAP) in beauty therapy, earned in 2009, followed by two years of training towards the BP qualification.",
+            "mark": "É",
+            "logos": []
+          },
+          {
+            "title": "STG Baccalaureate",
+            "label": "Lycée de Grand Air · 2008",
+            "description": "French secondary-school diploma in management, with coursework in computing, marketing and business management.",
+            "mark": "É",
+            "logos": [
+              "/formations/grand-air.jpg"
+            ]
+          }
         ]
       },
       {
-        "title": "Karl Marc John",
-        "label": "Les Océanides, La Teste-de-Buch, then Arcachon · 2014–2018",
-        "description": "Employed manager of a premium ready-to-wear store. Ran daily operations, presented collections and supervised one employee. Average monthly sales of €80,000.",
-        "mark": "K",
-        "logos": [
-          "/marques/kmj.png"
-        ]
-      },
-      {
-        "title": "Des Petits Hauts",
-        "label": "Rue de Passy, Paris · 2012",
-        "description": "Managed the Passy store with a brief to improve sales. Daily sales reached €9,000.",
-        "mark": "D",
-        "logos": [
-          "/marques/dph.svg"
-        ]
-      },
-      {
-        "title": "Jane de Boy",
-        "label": "Arcachon · 2011",
-        "description": "Managed a jewellery store, reorganised the sales floor and prepared collection displays for the season.",
-        "mark": "J",
-        "logos": [
-          "/marques/jdb.svg"
+        "title": "Professional training",
+        "items": [
+          {
+            "title": "Office software",
+            "label": "COBAS · 2024",
+            "description": "Training in office software for document preparation and data organisation.",
+            "mark": "É",
+            "logos": [
+              "/formations/cobas.png"
+            ]
+          }
         ]
       }
     ],
-    "salesTitle": "Sales and customer service",
-    "sales": [
+    "experienceTitle": "Professional experience",
+    "openingsLink": "Explore the three store openings",
+    "experience": [
       {
         "title": "Allianz",
-        "label": "Current",
+        "label": "Since 2026 · Current",
         "description": "Welcome and assist customers in an insurance agency.",
         "mark": "A",
         "logos": [
@@ -173,6 +181,15 @@
         ]
       },
       {
+        "title": "Des Petits Hauts",
+        "label": "Rue de Passy, Paris · 2012",
+        "description": "Managed the Passy store with a brief to improve sales. Daily sales reached €9,000.",
+        "mark": "D",
+        "logos": [
+          "/marques/dph.svg"
+        ]
+      },
+      {
         "title": "Sephora & Camaïeu",
         "label": "Bordeaux · 2012",
         "description": "Temporary sales and advisory roles in fashion and beauty, with training in makeup and beauty advice.",
@@ -192,57 +209,20 @@
         ]
       },
       {
+        "title": "Jane de Boy",
+        "label": "Arcachon · 2011",
+        "description": "Managed a jewellery store, reorganised the sales floor and prepared collection displays for the season.",
+        "mark": "J",
+        "logos": [
+          "/marques/jdb.svg"
+        ]
+      },
+      {
         "title": "Pinasse",
         "label": "Arcachon · 2011",
         "description": "Welcomed customers and handled in-store sales.",
         "mark": "P",
         "logos": []
-      }
-    ],
-    "education": [
-      {
-        "title": "Education and qualifications",
-        "items": [
-          {
-            "title": "Business studies",
-            "label": "ISEG · Two years",
-            "description": "Management, law and economics applied to business operations.",
-            "mark": "É",
-            "logos": [
-              "/formations/iseg.svg"
-            ]
-          },
-          {
-            "title": "Beauty therapy",
-            "label": "École Esthétique Française de Bordeaux",
-            "description": "French vocational certificate (CAP) in beauty therapy, earned in 2009, followed by two years of training towards the BP qualification.",
-            "mark": "É",
-            "logos": []
-          },
-          {
-            "title": "STG Baccalaureate",
-            "label": "Lycée de Grand Air · 2008",
-            "description": "French secondary-school diploma in management, with coursework in computing, marketing and business management.",
-            "mark": "É",
-            "logos": [
-              "/formations/grand-air.jpg"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Professional training",
-        "items": [
-          {
-            "title": "Office software",
-            "label": "COBAS · 2024",
-            "description": "Training in office software for document preparation and data organisation.",
-            "mark": "É",
-            "logos": [
-              "/formations/cobas.png"
-            ]
-          }
-        ]
       }
     ]
   },

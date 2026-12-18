@@ -195,42 +195,14 @@ collections:
             widget: text
           summary: '{{label}}'
           required: false
-      - name: managementTitle
-        label: Titre des postes de direction
+      - name: experienceTitle
+        label: Titre des expériences professionnelles
         widget: string
-      - name: management
-        label: Postes de direction
-        widget: list
-        fields:
-        - name: title
-          label: Titre ou enseigne
-          widget: string
-        - name: label
-          label: Lieu, période ou établissement
-          widget: string
-          required: false
-        - name: description
-          label: Description
-          widget: text
-        - name: mark
-          label: Monogramme de remplacement
-          widget: string
-          required: false
-        - name: logos
-          label: Logos
-          widget: list
-          field:
-            name: logo
-            label: Logo
-            widget: image
-          required: false
-        summary: '{{title}}'
-        required: false
-      - name: salesTitle
-        label: Titre des expériences commerciales
+      - name: openingsLink
+        label: Lien vers la création de boutiques
         widget: string
-      - name: sales
-        label: Autres expériences
+      - name: experience
+        label: Expériences professionnelles (du plus récent au plus ancien)
         widget: list
         fields:
         - name: title
@@ -508,42 +480,14 @@ collections:
             widget: text
           summary: '{{label}}'
           required: false
-      - name: managementTitle
-        label: Titre des postes de direction
+      - name: experienceTitle
+        label: Titre des expériences professionnelles
         widget: string
-      - name: management
-        label: Postes de direction
-        widget: list
-        fields:
-        - name: title
-          label: Titre ou enseigne
-          widget: string
-        - name: label
-          label: Lieu, période ou établissement
-          widget: string
-          required: false
-        - name: description
-          label: Description
-          widget: text
-        - name: mark
-          label: Monogramme de remplacement
-          widget: string
-          required: false
-        - name: logos
-          label: Logos
-          widget: list
-          field:
-            name: logo
-            label: Logo
-            widget: image
-          required: false
-        summary: '{{title}}'
-        required: false
-      - name: salesTitle
-        label: Titre des expériences commerciales
+      - name: openingsLink
+        label: Lien vers la création de boutiques
         widget: string
-      - name: sales
-        label: Autres expériences
+      - name: experience
+        label: Expériences professionnelles (du plus récent au plus ancien)
         widget: list
         fields:
         - name: title

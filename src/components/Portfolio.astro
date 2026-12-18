@@ -71,8 +71,12 @@ const card = (item: { title: string; label?: string; description: string; mark?:
   <a class="skip" href="#contenu">{nav.skip}</a>
   <div class="layout">
     <aside class="identity" aria-label={common.name}>
-      {common.portrait && <img class="identity-portrait" src={asset(common.portrait)} width="600" height="771" alt={identity.portraitAlt} />}
-      <a class="identity-name" href={path('accueil')}>{common.name}</a>
+      {common.portrait && (
+        <a class="identity-portrait-link" href={path('accueil')} aria-label={`${nav.profile} · ${common.name}`}>
+          <img class="identity-portrait" src={asset(common.portrait)} width="600" height="771" alt={identity.portraitAlt} />
+        </a>
+      )}
+      <p class="identity-name">{common.name}</p>
       <p>{identity.role}</p>
       <address class="identity-contact" aria-label={nav.contact}>
         <p>{identity.location}<br />{identity.region}</p>
@@ -113,6 +117,13 @@ const card = (item: { title: string; label?: string; description: string; mark?:
         {page === 'parcours' && (
           <section class="wrap chapter" id="parcours">
             <h1>{nav.career}</h1>
+            <a class="action openings-link" href="#ouvertures">{career.openingsLink} <span aria-hidden="true">↓</span></a>
+            <section class="career-group" id="direction">
+              <h2>{career.experienceTitle}</h2>
+              <ol class="timeline" role="list">
+                {(career.experience ?? []).map(item => <PortfolioCard {...card(item)} />)}
+              </ol>
+            </section>
             <section class="career-group" id="ouvertures">
               <h2>{career.openingsTitle}</h2>
               <ul class="timeline" role="list">
@@ -125,11 +136,7 @@ const card = (item: { title: string; label?: string; description: string; mark?:
                 </dl>
               </article>
             </section>
-            {[
-              { id: 'direction', title: career.managementTitle, items: career.management },
-              { id: 'vente', title: career.salesTitle, items: career.sales },
-              ...(career.education ?? []).map((group, i) => ({ ...group, id: `education-${i}` })),
-            ].map(({ id, title, items }) => (
+            {(career.education ?? []).map((group, i) => ({ ...group, id: `education-${i}` })).map(({ id, title, items }) => (
               <section class="career-group" id={id}>
                 <h2>{title}</h2>
                 <ul class="timeline" role="list">
@@ -308,6 +315,7 @@ article p { max-width: 58ch; }
 .timeline h3 { font-size: clamp(1.25rem, 1.65vw, 1.7rem); line-height: 1.12; margin-block: .15rem .3rem; }
 #parcours { padding-block: clamp(1.5rem, 3.5vw, 3rem); }
 #parcours > h1 { margin-bottom: .85rem; }
+.openings-link { margin-bottom: .85rem; }
 #parcours .page-lead { margin-bottom: 1.25rem; }
 #parcours .career-group + .career-group { margin-top: clamp(1.35rem, 3vw, 2.4rem); }
 #parcours .career-group > h2 { margin-bottom: .7rem; }
@@ -315,7 +323,8 @@ article p { max-width: 58ch; }
   .layout { display: grid; grid-template-columns: clamp(200px, 20vw, 290px) minmax(0, 1fr); min-height: 100vh; }
   .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; text-align: center; border-radius: 0 var(--block-radius) var(--block-radius) 0; }
   .identity-name { animation: none; transition: none; display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 3.5vw, 3.6rem)/1.02 var(--display); text-decoration: none; letter-spacing: -.035em; }
-  .identity-portrait { display: block; width: clamp(5rem, 9vw, 8rem); height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: 50%; margin: 0 auto 1.1rem; }
+  .identity-portrait-link { display: block; width: clamp(5rem, 9vw, 8rem); margin: 0 auto 1.1rem; border-radius: 50%; }
+  .identity-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: inherit; }
   .identity-contact { display: grid; gap: .45rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #79928b; font-size: .82rem; font-style: normal; }
   .identity-contact p { margin-bottom: .3rem; }
   .identity-contact .contact-actions { display: grid; }
