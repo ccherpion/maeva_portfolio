@@ -306,13 +306,13 @@ article p { max-width: 58ch; }
 .career-group > h2 { margin-bottom: 1.25rem; }
 .timeline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(290px, calc((100% - 1.3rem) / 3))), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, calc((100% - 1.3rem) / 3))), 1fr));
   gap: .65rem;
   padding: 0;
   list-style: none;
 }
 .timeline-entry { min-width: 0; }
-.timeline h3 { font-size: clamp(1.25rem, 1.65vw, 1.7rem); line-height: 1.12; margin-block: .15rem .3rem; }
+.timeline h3 { font-size: clamp(1.1rem, 1.25vw, 1.35rem); line-height: 1.12; margin-block: .15rem .3rem; }
 #parcours { padding-block: clamp(1.5rem, 3.5vw, 3rem); }
 #parcours > h1 { margin-bottom: .85rem; }
 .openings-link { margin-bottom: .85rem; }
@@ -384,7 +384,7 @@ article p { max-width: 58ch; }
 .profile-actions { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
 .experience-card {
   height: 100%;
-  padding: .75rem;
+  padding: .65rem .75rem;
   border: 1px solid var(--line);
   border-radius: var(--block-radius);
   background: var(--surface);
@@ -396,14 +396,14 @@ article p { max-width: 58ch; }
 .opening-case dd { margin: .2rem 0 0; font-size: .9rem; line-height: 1.45; }
 .experience-heading { display: flex; align-items: flex-start; gap: .65rem; }
 .experience-heading > div:last-child { min-width: 0; }
-.experience-heading .meta { font-size: .75rem; line-height: 1.35; }
-.experience-description { margin-top: .55rem; font-size: .9rem; line-height: 1.45; }
-.experience-logos { display: grid; flex: 0 0 clamp(80px, 8vw, 104px); gap: .3rem; padding: .25rem; }
-.generic-mark { border-radius: var(--block-radius); display: grid; place-items: center; margin-inline: auto; min-width: 2.45rem; height: 2.45rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--accent); font: 400 1.05rem var(--display); }
-.experience-logos img { display: block; width: 100%; height: 42px; object-fit: contain; }
-.experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 52px; }
-.experience-logos:has(img + img) img { height: 29px; }
-.experience-logos img[src*="/formations/"] { height: 48px; }
+.experience-heading .meta { font-size: .72rem; line-height: 1.35; }
+.experience-description { margin-top: .45rem; font-size: .85rem; line-height: 1.45; }
+.experience-logos { display: grid; flex: 0 0 clamp(56px, 5.5vw, 76px); gap: .3rem; padding: .25rem; }
+.generic-mark { border-radius: var(--block-radius); display: grid; place-items: center; margin-inline: auto; min-width: 2rem; height: 2rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--accent); font: 400 1.05rem var(--display); }
+.experience-logos img { display: block; width: 100%; height: 30px; object-fit: contain; }
+.experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 38px; }
+.experience-logos:has(img + img) img { height: 22px; }
+.experience-logos img[src*="/formations/"] { height: 36px; }
 .retail-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); margin-bottom: 3rem; }
 .retail-feature-text { grid-template-columns: 1fr; }
 .retail-feature figure { margin: 0; }
