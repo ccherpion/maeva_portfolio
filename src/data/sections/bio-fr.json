@@ -3,5 +3,31 @@
   "description": "J’ai ouvert trois boutiques, deux pour MOA et une pour Karl Marc John, puis piloté leur activité et leurs équipes.",
   "careerLink": "Découvrir mon parcours",
   "skillsLink": "Voir mes savoir-faire",
-  "imageAlt": "Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial."
+  "imageAlt": "Veste bleu nuit et tissu vert forêt sur un socle en pierre, visuel éditorial.",
+  "kicker": [
+    "Direction de boutique",
+    "Merchandising",
+    "Bassin d’Arcachon"
+  ],
+  "stats": [
+    {
+      "label": "Expérience",
+      "value": "15 ans"
+    },
+    {
+      "label": "Boutiques créées",
+      "value": "3 ouvertures"
+    },
+    {
+      "label": "Équipe encadrée",
+      "value": "6 salariés"
+    },
+    {
+      "label": "Chiffre d’affaires piloté",
+      "value": "80 000 € / mois"
+    }
+  ],
+  "ctaKicker": "Contact",
+  "ctaTitle": "Une boutique à faire grandir ?",
+  "ctaText": "Parlons de votre point de vente, de votre équipe et de vos objectifs."
 }

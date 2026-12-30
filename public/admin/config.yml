@@ -29,6 +29,25 @@ collections:
     - name: imageAlt
       label: Texte alternatif de la photo
       widget: string
+    - name: kicker
+      label: Mots-clés au-dessus de l’accroche
+      widget: list
+      field: { name: item, label: Mot-clé, widget: string }
+    - name: stats
+      label: Chiffres clés
+      widget: list
+      fields:
+      - { name: label, label: Libellé, widget: string }
+      - { name: value, label: Valeur, widget: string }
+    - name: ctaKicker
+      label: Appel à contact · surtitre
+      widget: string
+    - name: ctaTitle
+      label: Appel à contact · titre
+      widget: string
+    - name: ctaText
+      label: Appel à contact · texte
+      widget: text
   - name: bio-en
     label: Présentation · Anglais
     file: src/data/sections/bio-en.json
@@ -48,6 +67,25 @@ collections:
     - name: imageAlt
       label: Texte alternatif de la photo
       widget: string
+    - name: kicker
+      label: Mots-clés au-dessus de l’accroche
+      widget: list
+      field: { name: item, label: Mot-clé, widget: string }
+    - name: stats
+      label: Chiffres clés
+      widget: list
+      fields:
+      - { name: label, label: Libellé, widget: string }
+      - { name: value, label: Valeur, widget: string }
+    - name: ctaKicker
+      label: Appel à contact · surtitre
+      widget: string
+    - name: ctaTitle
+      label: Appel à contact · titre
+      widget: string
+    - name: ctaText
+      label: Appel à contact · texte
+      widget: text
   - name: profil-media
     label: Photo de présentation
     file: src/data/sections/profil-media.json

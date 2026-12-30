@@ -1,6 +1,11 @@
 ---
+// Mise en page commune aux trois pages (Profil, Parcours, Savoir-faire), en français et en anglais.
+// Le contenu vient de src/data/sections/*.json (modifiables depuis /admin) ; les comportements
+// (panneaux, menu, thème, nuage de points, animations) sont dans src/scripts/site.ts.
 import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/bodoni-moda/wght-italic.css';
 import displayFontUrl from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2?url';
+import '../styles/site.css';
 import PortfolioCard from './PortfolioCard.astro';
 import ContactActions from './ContactActions.astro';
 import { common, copy } from '../data';
@@ -24,14 +29,16 @@ const asset = (value: string) => {
   return relative + value.replace(/^(?:\.\/|\/)+/, '');
 };
 const navigation = [
-  { id: 'accueil', label: nav.profile },
-  { id: 'parcours', label: nav.career },
-  { id: 'savoir-faire', label: nav.skills },
+  { id: 'accueil', n: '01', label: nav.profile },
+  { id: 'parcours', n: '02', label: nav.career },
+  { id: 'savoir-faire', n: '03', label: nav.skills },
 ] as const;
+const current = navigation.find(item => item.id === page)!;
 const otherLocale = locale === 'fr' ? 'en' : 'fr';
 const cvPath = locale === 'en' && common.cvEn ? common.cvEn : common.cv;
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email;
 const contact = {
-  email: import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email,
+  email,
   cv: cvPath ? asset(cvPath) : '',
   writeLabel: identity.write,
   downloadLabel: locale === 'en' && !common.cvEn ? identity.downloadFallback : identity.download,
@@ -41,6 +48,36 @@ const card = (item: { title: string; label?: string; description: string; mark?:
   mark: item.mark || item.title.charAt(0),
   logos: (item.logos ?? []).filter(Boolean).map(asset),
 });
+
+// Libellés d'interface propres à la mise en page (le contenu éditorial reste dans src/data)
+const t = locale === 'en' ? {
+  menu: 'Menu', close: 'Close', openProfile: 'Open the profile panel', openContact: 'Open the contact panel',
+  contact: 'Contact', available: 'Open to new opportunities', explore: 'Explore', sections: 'On this page',
+  emailLabel: 'Email', base: 'Based in', links: 'Links',
+} : {
+  menu: 'Menu', close: 'Fermer', openProfile: 'Ouvrir le panneau profil', openContact: 'Ouvrir le panneau contact',
+  contact: 'Contact', available: 'Ouverte à de nouvelles opportunités', explore: 'Explorer', sections: 'Sur cette page',
+  emailLabel: 'E-mail', base: 'Basée à', links: 'Liens',
+};
+
+// Accroche : le dernier mot passe en italique, couleur d'accent
+const headingLines = String(profile.heading ?? '').split('\n');
+const lastLine = headingLines.pop() ?? '';
+const lastWords = lastLine.split(' ');
+const accentWord = lastWords.length > 1 ? lastWords.pop() : '';
+const headingStart = [...headingLines, lastWords.join(' ')];
+
+// Sections des pages (pour les ancres en tête de page)
+const educationGroups = (career.education ?? []).map((group: any, i: number) => ({ ...group, id: `education-${i}` }));
+const careerSections = [
+  { id: 'direction', title: career.experienceTitle },
+  { id: 'ouvertures', title: career.openingsTitle },
+  ...educationGroups.map((g: any) => ({ id: g.id, title: g.title })),
+];
+const skillGroups = (skills.groups ?? []).map((group: any, i: number) => ({ ...group, id: `savoir-${i}` }));
+const skillSections = [{ id: 'mise-en-valeur', title: skills.feature.title }, ...skillGroups.map((g: any) => ({ id: g.id, title: g.title }))];
+const two = (n: number) => String(n).padStart(2, '0');
+const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } as const;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -48,7 +85,7 @@ const card = (item: { title: string; label?: string; description: string; mark?:
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{seo.title}</title>
-  <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin="anonymous" media="(min-width: 1024px)" />
+  <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
   <meta name="description" content={seo.description} />
   {!common.indexable && <meta name="robots" content="noindex" />}
@@ -61,486 +98,258 @@ const card = (item: { title: string; label?: string; description: string; mark?:
     (() => {
       let preference;
       try { preference = localStorage.getItem('maeva-theme'); } catch {}
-      document.documentElement.dataset.theme = preference === 'dark' || preference === 'light'
+      const root = document.documentElement;
+      root.dataset.theme = preference === 'dark' || preference === 'light'
         ? preference
         : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      root.classList.add('js');
     })();
   </script>
 </head>
-<body>
+<body data-page={page}>
   <a class="skip" href="#contenu">{nav.skip}</a>
-  <div class="layout">
-    <aside class="identity" aria-label={common.name}>
-      {common.portrait && (
-        <a class="identity-portrait-link" href={path('accueil')} aria-label={`${nav.profile} · ${common.name}`}>
-          <img class="identity-portrait" src={asset(common.portrait)} width="600" height="771" alt={identity.portraitAlt} />
+
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="logo" href={path('accueil')}><span class="logo-mark" aria-hidden="true">M</span>{common.name}</a>
+      <nav class="nav" aria-label={nav.navigation}>
+        {navigation.map(({ id, n, label }) => <a href={path(id)} aria-current={id === page ? 'page' : undefined}><i aria-hidden="true">{n}</i>{label}</a>)}
+      </nav>
+      <div class="tools" role="group" aria-label={nav.preferences}>
+        <button type="button" class="icon-button" data-drawer="drawer-profile" aria-expanded="false" aria-controls="drawer-profile" aria-label={t.openProfile} title={t.openProfile}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+        </button>
+        <button type="button" class="icon-button theme-button" aria-label={nav.theme} title={nav.theme} aria-pressed="false">
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" /></svg>
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
+        </button>
+        <a class="lang" href={path(page, otherLocale)} hreflang={otherLocale} aria-label={nav.language} title={nav.language}>
+          {locale === 'fr' ? <><b>FR</b> / <span>EN</span></> : <><span>FR</span> / <b>EN</b></>}
         </a>
-      )}
-      <p class="identity-name">{common.name}</p>
-      <p>{identity.role}</p>
-      <address class="identity-contact" aria-label={nav.contact}>
-        <p>{identity.location}<br />{identity.region}</p>
-        <ContactActions {...contact} />
-      </address>
-    </aside>
-    <div class="reading">
-      <header class="wrap top">
-        <nav aria-label={nav.navigation}>
-          {navigation.map(({ id, label }) => <a href={path(id)} aria-current={id === page ? 'page' : undefined}>{label}</a>)}
-        </nav>
-        <div class="preferences" role="group" aria-label={nav.preferences}>
-          <a class="preference-button" href={path(page, otherLocale)} hreflang={otherLocale} lang={otherLocale} aria-label={nav.language} title={nav.language}>{otherLocale.toUpperCase()}</a>
-          <button class="preference-button theme-button" type="button" aria-label={nav.theme} title={nav.theme} aria-pressed="false">
-            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" /></svg>
-            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
-          </button>
-        </div>
-      </header>
-      <main id="contenu" tabindex="-1">
-        {page === 'accueil' && (
-          <div class="wrap">
-            <h1 data-scramble="uppercase">{common.name}</h1>
-            <p class="subtitle">{identity.role}</p>
-            <section class="hero" aria-labelledby="intro">
-              <div class="introduction">
-                <h2 id="intro">{profile.heading}</h2>
-                <p>{profile.description}</p>
-                <a class="action" href={path('parcours')}>{profile.careerLink} <span aria-hidden="true">→</span></a>
-              </div>
-              {common.heroImage && <img class="content-photo" src={asset(common.heroImage)} width="855" height="474" alt={profile.imageAlt} fetchpriority="high" />}
-            </section>
-            <div class="profile-actions">
-              <a class="action" href={path('savoir-faire')}>{profile.skillsLink} <span aria-hidden="true">→</span></a>
+      </div>
+      {email && <a class="button primary write" href={`mailto:${email}`}>{identity.write} <span aria-hidden="true">↗</span></a>}
+      <button type="button" class="icon-button burger" aria-expanded="false" aria-controls="mobile-nav" aria-label={t.menu}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav">
+      <div class="mobile-inner">
+      <nav aria-label={nav.navigation}>
+        {navigation.map(({ id, n, label }) => <a href={path(id)} aria-current={id === page ? 'page' : undefined}><i aria-hidden="true">{n}</i>{label}</a>)}
+      </nav>
+      <div class="mobile-tools">
+        <button type="button" class="icon-button theme-button" aria-label={nav.theme} aria-pressed="false">
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" /></svg>
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
+        </button>
+        <a class="lang" href={path(page, otherLocale)} hreflang={otherLocale} aria-label={nav.language}>
+          {locale === 'fr' ? <><b>FR</b> / <span>EN</span></> : <><span>FR</span> / <b>EN</b></>}
+        </a>
+        {email && <a class="button primary" href={`mailto:${email}`}>{identity.write} <span aria-hidden="true">↗</span></a>}
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panneaux latéraux : ouverts depuis les onglets en bord d'écran ou le bandeau -->
+  <button type="button" class="edge edge-left" data-drawer="drawer-profile" aria-expanded="false" aria-controls="drawer-profile" aria-label={t.openProfile}><span class="dot" aria-hidden="true"></span>{nav.profile}</button>
+  <button type="button" class="edge edge-right" data-drawer="drawer-contact" aria-expanded="false" aria-controls="drawer-contact" aria-label={t.openContact}><span class="dot" aria-hidden="true"></span>{t.contact}</button>
+  <div class="scrim" hidden></div>
+
+  <aside class="drawer left" id="drawer-profile" aria-label={nav.profile} aria-hidden="true" inert>
+    <div class="drawer-head"><span class="k">{nav.profile}</span><button type="button" class="icon-button drawer-close" aria-label={t.close}>✕</button></div>
+    <div class="drawer-card identity-card">
+      {common.portrait && <img src={asset(common.portrait)} width="112" height="112" alt={identity.portraitAlt} loading="lazy" />}
+      <div>
+        <p class="drawer-name">{common.name}</p>
+        <p class="k">{identity.role}</p>
+      </div>
+      <p class="status"><span class="dot" aria-hidden="true"></span>{t.available}</p>
+    </div>
+    <div class="drawer-card"><p>{profile.description}</p></div>
+    <nav class="drawer-card drawer-links" aria-label={nav.navigation}>
+      {navigation.map(({ id, n, label }) => <a href={path(id)} aria-current={id === page ? 'page' : undefined}><i aria-hidden="true">{n}</i>{label}<span aria-hidden="true">→</span></a>)}
+    </nav>
+    <div class="drawer-card"><ContactActions {...contact} /></div>
+  </aside>
+
+  <aside class="drawer right" id="drawer-contact" aria-label={nav.contact} aria-hidden="true" inert>
+    <div class="drawer-head"><span class="k">{t.contact}</span><button type="button" class="icon-button drawer-close" aria-label={t.close}>✕</button></div>
+    <div class="drawer-card">
+      <p class="drawer-title">{profile.ctaTitle}</p>
+      <p>{profile.ctaText}</p>
+    </div>
+    {email && (
+      <div class="drawer-card">
+        <p class="k">{t.emailLabel}</p>
+        <a class="drawer-email" href={`mailto:${email}`}>{email}</a>
+      </div>
+    )}
+    <div class="drawer-card">
+      <p class="k">{t.base}</p>
+      <p class="drawer-place">{identity.location}<br />{identity.region}</p>
+    </div>
+    <div class="drawer-card"><ContactActions {...contact} /></div>
+  </aside>
+
+  <main id="contenu" tabindex="-1">
+    {page === 'accueil' && (
+      <>
+        <section class="wrap hero">
+          <div class="hero-text">
+            <p class="kicker">{(profile.kicker ?? []).map((word: string, i: number) => <span><i>{two(i + 1)}.</i>{word}</span>)}</p>
+            <h1 class="display split">
+              {headingStart.map((line, i) => <>{i > 0 && <br />}{line}</>)}
+              {accentWord && <> <em>{accentWord}</em></>}
+            </h1>
+            <p class="lead">{profile.description}</p>
+            <div class="buttons">
+              <a class="button primary" href={path('parcours')}>{profile.careerLink} <span aria-hidden="true">→</span></a>
+              {contact.cv && <a class="button" href={contact.cv} download>{contact.downloadLabel} <span aria-hidden="true">↓</span></a>}
             </div>
           </div>
-        )}
-        {page === 'parcours' && (
-          <section class="wrap chapter" id="parcours">
-            <h1>{nav.career}</h1>
-            <a class="action openings-link" href="#ouvertures">{career.openingsLink} <span aria-hidden="true">↓</span></a>
-            <section class="career-group" id="direction">
-              <h2>{career.experienceTitle}</h2>
-              <ol class="timeline" role="list">
-                {(career.experience ?? []).map(item => <PortfolioCard {...card(item)} />)}
-              </ol>
-            </section>
-            <section class="career-group" id="ouvertures">
-              <h2>{career.openingsTitle}</h2>
-              <ul class="timeline" role="list">
-                {(career.openings ?? []).map(item => <PortfolioCard {...card(item)} />)}
-              </ul>
-              <article class="experience-card opening-case">
-                <h3>{career.caseStudy.title}</h3>
-                <dl>
-                  {(career.caseStudy.details ?? []).map(({ label, text }) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-                </dl>
-              </article>
-            </section>
-            {(career.education ?? []).map((group, i) => ({ ...group, id: `education-${i}` })).map(({ id, title, items }) => (
-              <section class="career-group" id={id}>
-                <h2>{title}</h2>
-                <ul class="timeline" role="list">
-                  {(items ?? []).map(item => <PortfolioCard {...card(item)} />)}
-                </ul>
-              </section>
-            ))}
+          <div class="cloud-slot" data-shape={shapes[page]}><canvas class="cloud" aria-hidden="true"></canvas></div>
+        </section>
+
+        {(profile.stats ?? []).length > 0 && (
+          <section class="wrap">
+            <dl class="stats reveal">
+              {(profile.stats ?? []).map(({ label, value }: { label: string; value: string }) => (
+                <div><dt class="k">{label}</dt><dd>{value}</dd></div>
+              ))}
+            </dl>
           </section>
         )}
-        {page === 'savoir-faire' && (
-          <section class="wrap chapter" id="savoir-faire">
-            <h1>{nav.skills}</h1>
-            <section class:list={['retail-feature', { 'retail-feature-text': !common.merchandisingImage }]} aria-labelledby="mise-en-valeur">
-              {common.merchandisingImage && (
-                <figure>
-                  <img class="content-photo" src={asset(common.merchandisingImage)} width="1320" height="880" alt={skills.feature.imageAlt} decoding="async" />
-                  {skills.feature.caption && <figcaption>{skills.feature.caption}</figcaption>}
-                </figure>
-              )}
-              <div>
-                <h2 id="mise-en-valeur">{skills.feature.title}</h2>
-                <p>{skills.feature.text}</p>
-                <a class="action" href={path('parcours') + '#direction'}>{skills.feature.careerLink} <span aria-hidden="true">→</span></a>
-              </div>
-            </section>
-            {(skills.groups ?? []).map(({ title, items }) => (
-              <section class="career-group">
-                <h2>{title}</h2>
-                <ul class="timeline" role="list">
-                  {(items ?? []).map(item => <PortfolioCard {...card(item)} />)}
-                </ul>
-              </section>
-            ))}
+
+        <section class="wrap explore" aria-labelledby="explorer">
+          <h2 id="explorer" class="visually-hidden">{t.explore}</h2>
+          {common.heroImage && (
+            <figure class="explore-photo reveal">
+              <img src={asset(common.heroImage)} width="855" height="474" alt={profile.imageAlt} fetchpriority="high" />
+            </figure>
+          )}
+          <div class="explore-links">
+            <a class="tile reveal" href={path('parcours')}>
+              <span class="k"><i>02</i> {nav.career}</span>
+              <span class="tile-title">{career.experienceTitle}</span>
+              <span class="tile-meta">{career.openingsTitle} · {(career.education ?? []).map((g: any) => g.title).join(' · ')}</span>
+              <span class="tile-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="tile reveal" href={path('savoir-faire')}>
+              <span class="k"><i>03</i> {nav.skills}</span>
+              <span class="tile-title">{skills.feature.title}</span>
+              <span class="tile-meta">{skillGroups.map((g: any) => g.title).join(' · ')}</span>
+              <span class="tile-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+      </>
+    )}
+
+    {page === 'parcours' && (
+      <section class="wrap chapter" id="parcours">
+        <div class="intro">
+          <div>
+            <p class="kicker"><span><i>{current.n}.</i>{current.label}</span></p>
+            <h1 class="display split">{nav.career}</h1>
+            <nav class="anchors" aria-label={t.sections}>
+              {careerSections.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+            </nav>
+          </div>
+          <div class="cloud-slot small" data-shape={shapes[page]}><canvas class="cloud" aria-hidden="true"></canvas></div>
+        </div>
+        <section class="career-group" id="direction">
+          <div class="section-head"><span class="k">01</span><h2 class="split">{career.experienceTitle}</h2><span class="k count">{(career.experience ?? []).length}</span></div>
+          <ol class="timeline" role="list">
+            {(career.experience ?? []).map(item => <PortfolioCard {...card(item)} />)}
+          </ol>
+        </section>
+        <section class="career-group" id="ouvertures">
+          <div class="section-head"><span class="k">02</span><h2 class="split">{career.openingsTitle}</h2><span class="k count">{(career.openings ?? []).length}</span></div>
+          <ul class="timeline" role="list">
+            {(career.openings ?? []).map(item => <PortfolioCard {...card(item)} />)}
+          </ul>
+          <article class="experience-card opening-case reveal">
+            <h3>{career.caseStudy.title}</h3>
+            <dl>
+              {(career.caseStudy.details ?? []).map(({ label, text }) => <div><dt class="k">{label}</dt><dd>{text}</dd></div>)}
+            </dl>
+          </article>
+        </section>
+        {educationGroups.map(({ id, title, items }: any, i: number) => (
+          <section class="career-group" id={id}>
+            <div class="section-head"><span class="k">{two(i + 3)}</span><h2 class="split">{title}</h2><span class="k count">{(items ?? []).length}</span></div>
+            <ul class="timeline" role="list">
+              {(items ?? []).map((item: any) => <PortfolioCard {...card(item)} />)}
+            </ul>
           </section>
-        )}
-      </main>
-      <footer class="wrap footer">
-        <div class="mobile-contact"><ContactActions {...contact} /></div>
-        <p><strong>{footer.copyright}</strong></p>
-        <p>{footer.trademarks}</p>
-      </footer>
+        ))}
+      </section>
+    )}
+
+    {page === 'savoir-faire' && (
+      <section class="wrap chapter" id="savoir-faire">
+        <div class="intro">
+          <div>
+            <p class="kicker"><span><i>{current.n}.</i>{current.label}</span></p>
+            <h1 class="display split">{nav.skills}</h1>
+            <nav class="anchors" aria-label={t.sections}>
+              {skillSections.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
+            </nav>
+          </div>
+          <div class="cloud-slot small" data-shape={shapes[page]}><canvas class="cloud" aria-hidden="true"></canvas></div>
+        </div>
+        <section class:list={['retail-feature', 'career-group', { 'retail-feature-text': !common.merchandisingImage }]} id="mise-en-valeur" aria-labelledby="mise-en-valeur-titre">
+          {common.merchandisingImage && (
+            <figure class="reveal">
+              <img src={asset(common.merchandisingImage)} width="1320" height="880" alt={skills.feature.imageAlt} decoding="async" />
+              {skills.feature.caption && <figcaption class="k">{skills.feature.caption}</figcaption>}
+            </figure>
+          )}
+          <div>
+            <h2 id="mise-en-valeur-titre" class="split">{skills.feature.title}</h2>
+            <p class="lead">{skills.feature.text}</p>
+            <a class="button" href={path('parcours') + '#direction'}>{skills.feature.careerLink} <span aria-hidden="true">→</span></a>
+          </div>
+        </section>
+        {skillGroups.map(({ id, title, items }: any, i: number) => (
+          <section class="career-group" id={id}>
+            <div class="section-head"><span class="k">{two(i + 1)}</span><h2 class="split">{title}</h2><span class="k count">{(items ?? []).length}</span></div>
+            <ul class="timeline" role="list">
+              {(items ?? []).map((item: any) => <PortfolioCard {...card(item)} />)}
+            </ul>
+          </section>
+        ))}
+      </section>
+    )}
+
+    <section class="wrap cta reveal" aria-labelledby="cta-titre">
+      <div>
+        <p class="k">{profile.ctaKicker}</p>
+        <h2 id="cta-titre" class="split">{profile.ctaTitle}</h2>
+        <p>{profile.ctaText}</p>
+      </div>
+      <div class="buttons">
+        {email && <a class="button primary" href={`mailto:${email}`}>{identity.write} <span aria-hidden="true">↗</span></a>}
+        {contact.cv && <a class="button" href={contact.cv} download>{contact.downloadLabel} <span aria-hidden="true">↓</span></a>}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="k">{footer.copyright}</p>
+        <p class="disclaimer">{footer.trademarks}</p>
+      </div>
+      <nav class="footer-links" aria-label={t.links}>
+        {email && <a href={`mailto:${email}`}>{t.emailLabel}</a>}
+        {contact.cv && <a href={contact.cv} download>CV</a>}
+        <a href={path(page, otherLocale)} hreflang={otherLocale}>{otherLocale.toUpperCase()}</a>
+      </nav>
     </div>
-  </div>
+    <p class="giant" aria-hidden="true">{common.name}</p>
+  </footer>
+  <script src="../scripts/site.ts"></script>
 </body>
 </html>
-<style is:global>
-:root {
-  --ink: #101c2e;
-  --surface: #fff;
-  --muted: #3b514b;
-  --accent: #09241d;
-  --hover: rgb(9 36 29 / .06);
-  --card-shadow: rgb(9 36 29 / .36);
-  color: var(--ink);
-  background: var(--surface);
-  color-scheme: light;
-  --green: #09241d;
-  --line: #b9c0bd;
-  --block-radius: 4px;
-  --display: "Bodoni Moda Variable", Didot, Georgia, serif;
-  font: 1rem/1.6 system-ui, sans-serif;
-}
-html[data-theme="dark"] {
-  --ink: #edf2ef;
-  --surface: #141c1a;
-  --muted: #bbcbc3;
-  --accent: #c3e3d3;
-  --line: #546962;
-  --hover: rgb(211 238 223 / .10);
-  --card-shadow: rgb(0 0 0 / .55);
-  color-scheme: dark;
-}
-*, *::before, *::after { box-sizing: border-box; }
-body, h1, h2, h3, p, ul { margin: 0; }
-a { color: inherit; text-underline-offset: .24em; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-.wrap { width: min(94%, 1600px); margin-inline: auto; }
-.skip { position: absolute; top: 0; left: 1rem; padding: .5rem; background: var(--surface); transform: translateY(-120%); z-index: 1; }
-.skip:focus { transform: none; }
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .1rem .7rem; border-bottom: 1px solid currentColor; font-size: .88rem; padding: .35rem 0; }
-nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.6rem, 2.5vw, 2.1rem); }
-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-.preferences { display: flex; gap: .35rem; margin-left: auto; }
-.preference-button {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 44px; padding: 0 .45rem;
-  color: inherit; background: transparent; border: 1px solid var(--line);
-  border-radius: var(--block-radius); font: inherit; font-weight: 600;
-  text-decoration: none; cursor: pointer;
-}
-.preference-button:hover { background: var(--hover); }
-.sun-icon, html[data-theme="dark"] .moon-icon { display: none; }
-html[data-theme="dark"] .sun-icon { display: block; }
-html[data-theme="dark"] .experience-logos img:is([src$="dph.svg"], [src$="kmj.png"], [src$="jdb.svg"], [src$="berenice.svg"], [src$="camaieu.svg"], [src$="sephora.svg"], [src$="superdry.svg"], [src$="iseg.svg"]) { filter: grayscale(1) brightness(0) invert(1); }
-@media (max-width: 380px) {
-  .top nav { font-size: .79rem; }
-  .preferences { gap: .2rem; }
-}
-nav a:hover { text-decoration: underline; }
-h1, h2, h3, .subtitle { font-family: var(--display); font-weight: 400; }
-h1 { text-align: center; text-transform: uppercase; letter-spacing: -.055em; font-size: clamp(2.65rem, 12.1vw, 12rem); line-height: .98; padding: .19em 0 .08em; }
-.subtitle { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 2rem); text-align: center; font-size: clamp(1rem, 2vw, 1.75rem); line-height: 1.3; }
-.subtitle::before, .subtitle::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
-.hero { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); margin-block: clamp(1.75rem, 3vw, 3rem) clamp(2rem, 6vw, 6rem); }
-.hero img { display: block; width: 100%; height: auto; grid-row: 1; grid-column: 1; }
-.introduction { grid-column: 2; }
-h2 { font-size: clamp(2.2rem, 4.4vw, 4.65rem); line-height: 1.05; letter-spacing: -.035em; }
-.introduction h2 { white-space: pre-line; }
-.introduction p { max-width: 40ch; margin-block: 1.25rem; font-size: clamp(1rem, 1.4vw, 1.3rem); }
-.action { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: var(--accent); }
-.chapter { padding-block: clamp(2rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
-.chapter > h1 {
-  margin-bottom: 1.75rem;
-  padding: 0;
-  text-align: left;
-  text-transform: none;
-  font-size: clamp(3.2rem, 8vw, 8rem);
-}
-nav a[aria-current="page"] { text-decoration: underline; }
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
-  .top { view-transition-name: navigation; }
-  main { view-transition-name: content; }
-  ::view-transition-group(root),
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-group(navigation),
-  ::view-transition-old(navigation),
-  ::view-transition-new(navigation) { animation: none; }
-  ::view-transition-old(content) { animation: 160ms ease-in both page-out; }
-  ::view-transition-new(content) { animation: 370ms cubic-bezier(.22, 1, .36, 1) both page-in; }
-  @keyframes page-out { to { opacity: 0; transform: translateY(-5px); } }
-  @keyframes page-in { from { opacity: 0; transform: translateY(9px); } }
-}
-article { border-top: 1px solid var(--line); padding-top: 1rem; }
-article h3 { font-size: clamp(1.55rem, 2.7vw, 2.5rem); line-height: 1.15; margin-block: .25rem .5rem; }
-article p { max-width: 58ch; }
-.meta { font-size: .87rem; color: var(--muted); }
-.footer {
-  padding-block: 1.1rem;
-  color: var(--muted);
-  text-align: center;
-  font-size: .75rem;
-  line-height: 1.45;
-}
-.footer p { max-width: 70ch; margin-inline: auto; }
-.footer p + p { margin-top: .25rem; }
-@media (max-width: 800px) {
-  .wrap { width: 92%; }
-  h1 { font-size: clamp(2.5rem, 10.9vw, 6rem); }
-  .hero { grid-template-columns: 1fr; }
-  .introduction, .hero img { grid-column: auto; grid-row: auto; }
-  .hero img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; }
-}
-@media (max-width: 560px) {
-  .top { padding-top: .55rem; }
-}
-
-/* Colonne de profil et espace de lecture */
-.reading { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
-.reading > main { flex: 1; }
-.identity { display: none; }
-.top { position: sticky; top: 0; z-index: 2; background: var(--surface); }
-.skip { z-index: 3; }
-.career-group > h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); }
-.career-group + .career-group { margin-top: clamp(2rem, 5vw, 4rem); }
-.career-group > h2 { margin-bottom: 1.25rem; }
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(260px, calc((100% - 1.3rem) / 3))), 1fr));
-  gap: .65rem;
-  padding: 0;
-  list-style: none;
-}
-.timeline-entry { min-width: 0; }
-.timeline h3 { font-size: clamp(1.1rem, 1.25vw, 1.35rem); line-height: 1.12; margin-block: .15rem .3rem; }
-#parcours { padding-block: clamp(1.5rem, 3.5vw, 3rem); }
-#parcours > h1 { margin-bottom: .85rem; }
-.openings-link { margin-bottom: .85rem; }
-#parcours .page-lead { margin-bottom: 1.25rem; }
-#parcours .career-group + .career-group { margin-top: clamp(1.35rem, 3vw, 2.4rem); }
-#parcours .career-group > h2 { margin-bottom: .7rem; }
-@media (min-width: 1024px) {
-  .layout { display: grid; grid-template-columns: clamp(200px, 20vw, 290px) minmax(0, 1fr); min-height: 100vh; }
-  .identity { display: block; position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: clamp(1.25rem, 3vw, 3rem); background: var(--green); color: #fff; text-align: center; border-radius: 0 var(--block-radius) var(--block-radius) 0; }
-  .identity-name { animation: none; transition: none; display: inline-block; margin-bottom: 1.25rem; font: 400 clamp(2.1rem, 3.5vw, 3.6rem)/1.02 var(--display); text-decoration: none; letter-spacing: -.035em; }
-  .identity-portrait-link { display: block; width: clamp(5rem, 9vw, 8rem); margin: 0 auto 1.1rem; border-radius: 50%; }
-  .identity-portrait { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 28%; border-radius: inherit; }
-  .identity-contact { display: grid; gap: .45rem; margin-top: 1.2rem; padding-top: .9rem; border-top: 1px solid #79928b; font-size: .82rem; font-style: normal; }
-  .identity-contact p { margin-bottom: .3rem; }
-  .identity-contact .contact-actions { display: grid; }
-  .identity-contact .contact-button { border-color: #79928b; }
-  .identity-contact .contact-button:hover { background: rgb(255 255 255 / .12); }
-  .mobile-contact { display: none; }
-  .reading { container-type: inline-size; }
-  main h1 { font-size: clamp(2.75rem, 12cqw, 10rem); }
-  .chapter > h1 { font-size: clamp(3.2rem, 8cqw, 8rem); }
-  .hero h2 { font-size: clamp(2.1rem, 4.8cqw, 4.65rem); }
-  .hero { gap: clamp(1.5rem, 3.6cqw, 4rem); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .identity { view-transition-name: profile; }
-  ::view-transition-group(profile),
-  ::view-transition-image-pair(profile),
-  ::view-transition-new(profile) { animation: none; }
-  ::view-transition-old(profile) { display: none; }
-  ::view-transition-new(profile) { mix-blend-mode: normal; }
-}
-.mobile-contact { margin-bottom: .9rem; }
-.mobile-contact .contact-actions { justify-content: center; }
-.contact-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
-.contact-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .5rem;
-  min-height: 44px;
-  padding: .45rem .8rem;
-  border: 1px solid var(--line);
-  border-radius: var(--block-radius);
-  font-size: .85rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-.contact-button:hover { background: var(--hover); }
-.contact-button svg { flex: 0 0 18px; }
-@media (prefers-reduced-motion: no-preference) {
-  .action span { display: inline-block; transition: transform 220ms ease; }
-  .action:hover span, .action:focus-visible span { transform: translateX(4px); }
-  @media (hover: hover) and (pointer: fine) {
-    .experience-card {
-      transition: translate 480ms cubic-bezier(.16, 1, .3, 1), scale 480ms cubic-bezier(.16, 1, .3, 1), box-shadow 480ms ease, border-color 480ms ease;
-    }
-    .experience-card:hover {
-      position: relative; z-index: 1; translate: 0 -5px; scale: 1.02;
-      border-color: var(--accent); box-shadow: 0 15px 32px -17px var(--card-shadow);
-    }
-  }
-}
-.scramble-word { position: relative; display: inline-block; }
-.scramble-word > [aria-hidden] { position: absolute; inset: 0; white-space: nowrap; text-transform: none; }
-.scramble-word.is-scrambling > :first-child { opacity: 0; }
-
-.page-lead { max-width: 62ch; font-size: clamp(1rem, 1.6vw, 1.2rem); margin-block: 0 2rem; }
-.profile-actions { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; border-top: 1px solid var(--line); }
-.experience-card {
-  height: 100%;
-  padding: .65rem .75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--block-radius);
-  background: var(--surface);
-}
-.opening-case { margin-top: .65rem; }
-.opening-case h3 { font-size: clamp(1.35rem, 2vw, 2rem); }
-.opening-case dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .7rem 1rem; margin: .6rem 0 0; }
-.opening-case dt { font-weight: 600; color: var(--accent); }
-.opening-case dd { margin: .2rem 0 0; font-size: .9rem; line-height: 1.45; }
-.experience-heading { display: flex; align-items: flex-start; gap: .65rem; }
-.experience-heading > div:last-child { min-width: 0; }
-.experience-heading .meta { font-size: .72rem; line-height: 1.35; }
-.experience-description { margin-top: .45rem; font-size: .85rem; line-height: 1.45; }
-.experience-logos { display: grid; flex: 0 0 clamp(56px, 5.5vw, 76px); gap: .3rem; padding: .25rem; }
-.generic-mark { border-radius: var(--block-radius); display: grid; place-items: center; margin-inline: auto; min-width: 2rem; height: 2rem; padding-inline: .25rem; border: 1px solid var(--line); color: var(--accent); font: 400 1.05rem var(--display); }
-.experience-logos img { display: block; width: 100%; height: 30px; object-fit: contain; }
-.experience-logos img[src$="moa.png"], .experience-logos img[src$="kmj.png"] { height: 38px; }
-.experience-logos:has(img + img) img { height: 22px; }
-.experience-logos img[src*="/formations/"] { height: 36px; }
-.retail-feature { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); margin-bottom: 3rem; }
-.retail-feature-text { grid-template-columns: 1fr; }
-.retail-feature figure { margin: 0; }
-.retail-feature img { width: 100%; height: auto; display: block; }
-.retail-feature figcaption { margin-top: .35rem; font-size: .75rem; color: var(--muted); }
-.retail-feature h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); margin-bottom: .7rem; }
-.retail-feature .action { margin-top: .5rem; }
-.career-group[id] { scroll-margin-top: 7rem; }
-.hero img, .retail-feature img, .skip { border-radius: var(--block-radius); }
-@media (max-width: 700px) {
-  .retail-feature { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .is-revealing { animation: reveal-content 550ms cubic-bezier(.16, 1, .3, 1) var(--reveal-delay, 0ms) backwards; }
-  .is-revealing:focus-within { animation: none; }
-  @keyframes reveal-content {
-    from { opacity: .15; transform: translateY(17px); }
-  }
-  .timeline-entry.is-revealing, .opening-case.is-revealing, .content-photo.is-revealing {
-    animation-name: reveal-card;
-    animation-duration: 1s;
-  }
-  @keyframes reveal-card {
-    from { opacity: 0; transform: translateX(-24px); filter: blur(4px); }
-    to { opacity: 1; transform: none; filter: none; }
-  }
-  .page-lead.is-revealing, .introduction p.is-revealing { animation-name: reveal-copy; }
-  @keyframes reveal-copy {
-    from { opacity: .2; transform: translateY(15px); filter: blur(4px); }
-  }
-}
-</style>
-<script>
-  const themeButton = document.querySelector<HTMLButtonElement>('.theme-button');
-  const root = document.documentElement;
-  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-  function updateTheme(theme: string) {
-    root.dataset.theme = theme;
-    themeButton?.setAttribute('aria-pressed', String(theme === 'dark'));
-  }
-  updateTheme(root.dataset.theme ?? 'light');
-  themeButton?.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    updateTheme(theme);
-    try { localStorage.setItem('maeva-theme', theme); } catch {}
-  });
-  systemTheme.addEventListener('change', event => {
-    try { if (localStorage.getItem('maeva-theme')) return; } catch {}
-    updateTheme(event.matches ? 'dark' : 'light');
-  });
-
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const groups = [
-    'h1', '.subtitle', '.introduction > *', '.content-photo',
-    '.career-group > h2',
-    '.timeline li', '.opening-case',
-    '.page-lead', '.profile-actions a',
-    '.retail-feature figcaption', '.retail-feature div > *',
-  ];
-  const glyphs = 'abcdefghijklmnopqrstuvwxyz';
-  const headingDuration = 1150;
-  const glyphInterval = 90;
-
-  function revealHeading(heading: Element, delay: number) {
-    // Réserver la largeur du texte réel et conserver son libellé pour la lecture d’écran.
-    const label = heading.textContent ?? '';
-    const uppercase = heading.matches('[data-scramble=uppercase]');
-    const words = label.split(/(\s+)/).map(part => {
-      if (!part.trim()) return document.createTextNode(part);
-      const word = document.createElement('span');
-      word.className = 'scramble-word';
-      const original = document.createElement('span');
-      original.textContent = part;
-      const overlay = document.createElement('span');
-      overlay.setAttribute('aria-hidden', 'true');
-      word.append(original, overlay);
-      return word;
-    });
-    heading.replaceChildren(...words);
-
-    const cells = words.filter(word => word instanceof HTMLElement).flatMap(word =>
-      Array.from(word.firstElementChild?.textContent ?? '').map(letter => ({ word, letter }))
-    );
-    let started: number | undefined;
-    function frame(timestamp: number) {
-      started ??= timestamp;
-      const elapsed = timestamp - started - delay;
-      if (motion.matches || elapsed >= headingDuration) {
-        heading.textContent = label;
-        return;
-      }
-      if (elapsed >= 0) {
-        const settled = Math.floor(cells.length * elapsed / headingDuration);
-        const textByWord = new Map<HTMLElement, string>();
-        cells.forEach(({ word, letter }, index) => {
-          const glyph = index < settled || !/\p{L}/u.test(letter)
-            ? letter.toLocaleLowerCase('fr')
-            : glyphs[(index * 7 + Math.floor(elapsed / glyphInterval) * 11) % glyphs.length];
-          const cased = uppercase || index === 0 ? glyph.toLocaleUpperCase('fr') : glyph;
-          textByWord.set(word, (textByWord.get(word) ?? '') + cased);
-        });
-        textByWord.forEach((value, word) => {
-          word.classList.add('is-scrambling');
-          if (word.lastElementChild) word.lastElementChild.textContent = value;
-        });
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function reveal(element: HTMLElement, delay: number) {
-    if (motion.matches || element.contains(document.activeElement)) return;
-    if (element.matches('main h1, .career-group > h2, .retail-feature h2') && !element.children.length) {
-      revealHeading(element, delay);
-    }
-    element.style.setProperty('--reveal-delay', `${delay}ms`);
-    element.classList.add('is-revealing');
-  }
-
-  if (!motion.matches) {
-    const targets = document.querySelector('main')?.querySelectorAll<HTMLElement>(groups.join(',')) ?? [];
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        let index = 0;
-        let cardIndex = 0;
-        for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting || !(target instanceof HTMLElement)) continue;
-          observer.unobserve(target);
-          const isCard = target.matches('.timeline-entry, .opening-case, .content-photo');
-          const delay = isCard ? Math.min(cardIndex++, 5) * 120 : Math.min(index++, 5) * 70;
-          reveal(target, delay);
-        }
-      }, { rootMargin: '0px 0px 24px', threshold: 0 });
-      targets.forEach(target => observer.observe(target));
-    } else {
-      targets.forEach((target, index) => reveal(target, Math.min(index, 5) * 70));
-    }
-  }
-</script>

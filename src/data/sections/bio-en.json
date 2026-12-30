@@ -3,5 +3,31 @@
   "description": "I opened three stores, two for MOA and one for Karl Marc John, then ran their day-to-day operations and led their teams.",
   "careerLink": "Explore my experience",
   "skillsLink": "Explore my expertise",
-  "imageAlt": "Editorial image of a navy jacket and forest-green fabric on a stone plinth."
+  "imageAlt": "Editorial image of a navy jacket and forest-green fabric on a stone plinth.",
+  "kicker": [
+    "Store management",
+    "Visual merchandising",
+    "Arcachon Bay"
+  ],
+  "stats": [
+    {
+      "label": "Experience",
+      "value": "15 years"
+    },
+    {
+      "label": "Stores opened",
+      "value": "3 openings"
+    },
+    {
+      "label": "Team led",
+      "value": "6 employees"
+    },
+    {
+      "label": "Revenue managed",
+      "value": "€80,000 / month"
+    }
+  ],
+  "ctaKicker": "Contact",
+  "ctaTitle": "A store ready to grow?",
+  "ctaText": "Let’s talk about your store, your team and your goals."
 }
