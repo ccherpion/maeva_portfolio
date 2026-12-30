@@ -1,7 +1,9 @@
 ---
 // CV imprimable (une page A4) construit à partir des mêmes données que le site (src/data, modifiable dans /admin).
 // Les PDF sont produits par scripts/cv-pdf.mjs (Chromium via Playwright) à partir de /cv et /en/cv.
+// Mise en page : colonne verte pleine hauteur à gauche, frise d'expériences reliées par un fil doré à droite.
 import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/bodoni-moda/wght-italic.css';
 import '../styles/cv.css';
 import { common, copy } from '../data';
 
@@ -15,11 +17,11 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email;
 
 const t = en ? {
   title: 'Résumé', profile: 'Profile', key: 'Key figures', exp: 'Experience', openings: 'Store openings', edu: 'Education',
-  skills: 'Skills', soft: 'Soft skills', tools: 'Tools', back: 'Back to site', print: 'Print', pdf: 'Download PDF',
+  contact: 'Contact', back: 'Back to site', print: 'Print', pdf: 'Download PDF',
   other: 'Version française', otherHref: '/cv', home: '/en', pdfFile: '/documents/CV_Maeva_EN.pdf', note: 'Generated from', updated: 'Updated',
 } : {
   title: 'CV', profile: 'Profil', key: 'Chiffres clés', exp: 'Expérience', openings: 'Créations de boutiques', edu: 'Formation',
-  skills: 'Compétences', soft: 'Savoir-être', tools: 'Outils', back: 'Retour au site', print: 'Imprimer', pdf: 'Télécharger le PDF',
+  contact: 'Contact', back: 'Retour au site', print: 'Imprimer', pdf: 'Télécharger le PDF',
   other: 'English version', otherHref: '/en/cv', home: '/', pdfFile: '/documents/CV_Maeva_FR.pdf', note: 'Généré depuis', updated: 'Mis à jour le',
 };
 
@@ -37,6 +39,7 @@ const openings = items(career.openings);
 const education = (career.education ?? []).flatMap((g: any) => items(g.items));
 const groups = skills.groups ?? [];
 const stats = profile.stats ?? [];
+const result = (career.caseStudy?.details ?? []).find((d: any) => /r[ée]sultat|result/i.test(d.label))?.text;
 const today = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date());
 ---
 <!doctype html>
@@ -59,79 +62,87 @@ const today = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', { month: 'long', y
   </nav>
 
   <main class="sheet">
-    <header class="cv-hd">
-      <div>
-        <h1>{common.name}</h1>
-        <p class="role">{identity.role}</p>
-        <ul class="contact">
-          <li>{identity.location} · {identity.region}</li>
+    <aside class="band">
+      {common.portrait && <img class="ph" src={common.portrait} alt="" width="120" height="120" />}
+      <h1>{common.name}</h1>
+      <p class="role">{identity.role}</p>
+
+      <section>
+        <h2>{t.contact}</h2>
+        <ul class="lines">
+          <li>{identity.location}<br />{identity.region}</li>
           {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
           <li><a href={site}>{host}</a></li>
         </ul>
-      </div>
-      {common.portrait && <img class="ph" src={common.portrait} alt="" width="80" height="80" />}
-    </header>
+      </section>
 
-    <div class="cv-grid">
-      <div class="main">
+      {stats.length > 0 && (
         <section>
-          <h2>{t.profile}</h2>
-          <p class="bio">{profile.description}</p>
-          {stats.length > 0 && (
-            <ul class="kpi">
-              {stats.map(({ label, value }: { label: string; value: string }) => <li><b>{value}</b><span>{label}</span></li>)}
-            </ul>
-          )}
+          <h2>{t.key}</h2>
+          <dl class="figures">
+            {stats.map(({ label, value }: { label: string; value: string }) => <div><dd>{value}</dd><dt>{label}</dt></div>)}
+          </dl>
         </section>
+      )}
 
+      {groups.map((g: any) => (
         <section>
-          <h2>{t.exp}</h2>
+          <h2>{g.title}</h2>
+          <ul class="lines tight">{(g.items ?? []).map((i: any) => <li>{i.title}</li>)}</ul>
+        </section>
+      ))}
+    </aside>
+
+    <div class="content">
+      <section>
+        <h2>{t.profile}</h2>
+        <p class="bio">{profile.heading?.replace(/\n/g, ' ')} {profile.description}</p>
+      </section>
+
+      <section>
+        <h2>{t.exp}</h2>
+        <ol class="thread">
           {experience.map(e => (
-            <article class="item">
-              <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
-              <div class="item-hd"><h3>{e.title}</h3><span class="date">{e.date}</span></div>
-              {e.place && <p class="org">{e.place}</p>}
+            <li>
+              <span class="knot" aria-hidden="true"></span>
+              <div class="item-hd">
+                <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
+                <h3>{e.title}{e.place && <span class="place"> · {e.place}</span>}</h3>
+                <span class="date">{e.date}</span>
+              </div>
               <p class="desc">{e.description}</p>
-            </article>
+            </li>
           ))}
-        </section>
-      </div>
+        </ol>
+      </section>
 
-      <aside class="side">
+      <div class="duo">
         <section>
           <h2>{t.openings}</h2>
-          {openings.map(e => (
-            <article class="item">
-              <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
-              <div class="item-hd"><h3>{e.title}</h3></div>
-              <p class="org">{[e.place, e.date].filter(Boolean).join(' · ')}</p>
-            </article>
-          ))}
-          {career.caseStudy && (
-            <p class="case">{(career.caseStudy.details ?? []).find((d: any) => /r[ée]sultat|result/i.test(d.label))?.text}</p>
-          )}
+          <ul class="cards">
+            {openings.map(e => (
+              <li>
+                <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
+                <div><h3>{e.title}</h3><p class="meta">{[e.place, e.date].filter(Boolean).join(' · ')}</p></div>
+              </li>
+            ))}
+          </ul>
+          {result && <p class="result">{result}</p>}
         </section>
-
         <section>
           <h2>{t.edu}</h2>
-          {education.map(e => (
-            <article class="item">
-              <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
-              <div class="item-hd"><h3>{e.title}</h3></div>
-              <p class="org">{[e.place, e.date].filter(Boolean).join(' · ')}</p>
-            </article>
-          ))}
+          <ul class="cards">
+            {education.map(e => (
+              <li>
+                <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
+                <div><h3>{e.title}</h3><p class="meta">{[e.place, e.date].filter(Boolean).join(' · ')}</p></div>
+              </li>
+            ))}
+          </ul>
         </section>
-
-        {groups.map((g: any) => (
-          <section>
-            <h2>{g.title}</h2>
-            <p class="tags">{(g.items ?? []).map((i: any) => i.title).join(' · ')}</p>
-          </section>
-        ))}
-      </aside>
+      </div>
+      <p class="cv-ft">{t.note} <a href={site}>{host}</a> · {t.updated} {today}</p>
     </div>
-    <p class="cv-ft">{t.note} <a href={site}>{host}</a> · {t.updated} {today}</p>
   </main>
 </body>
 </html>
