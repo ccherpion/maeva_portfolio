@@ -104,7 +104,7 @@ function splitLetters(heading: HTMLElement, step: number) {
   };
   wrap(heading);
 }
-document.querySelectorAll<HTMLElement>('.split').forEach(h => splitLetters(h, h.matches('h1') ? 26 : 14));
+document.querySelectorAll<HTMLElement>('.split').forEach(h => splitLetters(h, h.matches('h1') ? 16 : 9));
 
 // ——— Libellés : effet « décodage » à l'apparition ———
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -148,7 +148,7 @@ function countUp(element: HTMLElement) {
 const observer = new IntersectionObserver(entries => {
   entries.filter(e => e.isIntersecting).forEach((entry, n) => {
     const el = entry.target as HTMLElement;
-    if (el.classList.contains('reveal')) el.style.setProperty('--d', `${Math.min(n, 6) * 0.07}s`);
+    if (el.classList.contains('reveal')) el.style.setProperty('--d', `${Math.min(n, 6) * 0.04}s`);
     el.classList.add('in');
     if (el.classList.contains('stats')) {
       el.querySelectorAll<HTMLElement>('dd').forEach(countUp);
@@ -157,7 +157,7 @@ const observer = new IntersectionObserver(entries => {
     if (el.matches('.kicker, .section-head .k:first-child')) decode(el);
     observer.unobserve(el);
   });
-}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+}, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
 document.querySelectorAll('.reveal, .split, .kicker, .section-head .k:first-child').forEach(el => observer.observe(el));
 
 // ——— Halo qui suit la souris sur les cartes ———

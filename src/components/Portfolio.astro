@@ -5,6 +5,7 @@
 import '@fontsource-variable/bodoni-moda';
 import '@fontsource-variable/bodoni-moda/wght-italic.css';
 import displayFontUrl from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-normal.woff2?url';
+import displayItalicUrl from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-wght-italic.woff2?url';
 import '../styles/site.css';
 import PortfolioCard from './PortfolioCard.astro';
 import ContactActions from './ContactActions.astro';
@@ -35,13 +36,14 @@ const navigation = [
 ] as const;
 const current = navigation.find(item => item.id === page)!;
 const otherLocale = locale === 'fr' ? 'en' : 'fr';
-const cvPath = locale === 'en' && common.cvEn ? common.cvEn : common.cv;
+// CV PDF généré depuis les données du site (scripts/cv-pdf.mjs), dans la langue de la page
+const cvPath = locale === 'en' ? '/documents/CV_Maeva_EN.pdf' : '/documents/CV_Maeva_FR.pdf';
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email;
 const contact = {
   email,
   cv: cvPath ? asset(cvPath) : '',
   writeLabel: identity.write,
-  downloadLabel: locale === 'en' && !common.cvEn ? identity.downloadFallback : identity.download,
+  downloadLabel: identity.download,
 };
 const card = (item: { title: string; label?: string; description: string; mark?: string; logos?: string[] }) => ({
   ...item,
@@ -89,6 +91,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{seo.title}</title>
   <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href={displayItalicUrl} as="font" type="font/woff2" crossorigin="anonymous" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
   <meta name="description" content={seo.description} />
   {!common.indexable && <meta name="robots" content="noindex" />}
@@ -228,7 +231,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
           <h2 id="explorer" class="visually-hidden">{t.explore}</h2>
           {common.heroImage && (
             <figure class="explore-photo reveal">
-              <img src={asset(common.heroImage)} width="855" height="474" alt={profile.imageAlt} fetchpriority="high" />
+              <img src={asset(common.heroImage)} width="855" height="474" alt={profile.imageAlt} loading="lazy" decoding="async" />
             </figure>
           )}
           <div class="explore-links">
@@ -305,7 +308,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
         <section class:list={['retail-feature', 'career-group', { 'retail-feature-text': !common.merchandisingImage }]} id="mise-en-valeur" aria-labelledby="mise-en-valeur-titre">
           {common.merchandisingImage && (
             <figure class="reveal">
-              <img src={asset(common.merchandisingImage)} width="1320" height="880" alt={skills.feature.imageAlt} decoding="async" />
+              <img src={asset(common.merchandisingImage)} width="1320" height="880" alt={skills.feature.imageAlt} loading="lazy" decoding="async" />
               {skills.feature.caption && <figcaption class="k">{skills.feature.caption}</figcaption>}
             </figure>
           )}

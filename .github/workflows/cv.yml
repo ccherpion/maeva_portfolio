@@ -1,0 +1,66 @@
+# Régénère les CV PDF (FR et EN) quand leur contenu change, puis ouvre une pull request.
+# Rien n'est publié directement : la PR est à relire et fusionner à la main.
+# Prérequis (une fois) : Settings > Actions > General > « Allow GitHub Actions to create and approve pull requests ».
+name: CV PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/**'
+      - 'src/components/Cv.astro'
+      - 'src/pages/cv.astro'
+      - 'src/pages/en/cv.astro'
+      - 'src/styles/cv.css'
+      - 'public/marques/**'
+      - 'public/formations/**'
+      - 'public/portrait-maeva.jpg'
+      - 'scripts/cv-pdf.mjs'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Régénérer même si le contenu est inchangé'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: cv-pdf
+  cancel-in-progress: true
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Générer les PDF
+        run: node scripts/cv-pdf.mjs ${{ inputs.force && '--force' || '' }}
+      - name: Ouvrir une pull request si les PDF ont changé
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- public/documents; then
+            echo "CV inchangé." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="bot/cv-$(date -u +%Y%m%d-%H%M)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add public/documents/CV_Maeva_FR.pdf public/documents/CV_Maeva_EN.pdf public/documents/cv-hash.json
+          git commit -m "CV PDF régénérés depuis les données du site"
+          git push -u origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "CV PDF mis à jour" \
+            --body "Les CV PDF (FR et EN) ont été régénérés automatiquement à partir des pages /cv et /en/cv, suite à une modification du contenu. Vérifiez le rendu avant de fusionner."
+          echo "PR ouverte sur $branch." >> "$GITHUB_STEP_SUMMARY"

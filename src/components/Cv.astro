@@ -1,0 +1,137 @@
+---
+// CV imprimable (une page A4) construit à partir des mêmes données que le site (src/data, modifiable dans /admin).
+// Les PDF sont produits par scripts/cv-pdf.mjs (Chromium via Playwright) à partir de /cv et /en/cv.
+import '@fontsource-variable/bodoni-moda';
+import '../styles/cv.css';
+import { common, copy } from '../data';
+
+interface Props { locale: 'fr' | 'en' }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const { identity, profile, career, skills, seo } = copy[locale];
+const site = (Astro.site?.origin ?? 'https://maevagaudin.fr');
+const host = site.replace(/^https?:\/\/(www\.)?/, '');
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email;
+
+const t = en ? {
+  title: 'Résumé', profile: 'Profile', key: 'Key figures', exp: 'Experience', openings: 'Store openings', edu: 'Education',
+  skills: 'Skills', soft: 'Soft skills', tools: 'Tools', back: 'Back to site', print: 'Print', pdf: 'Download PDF',
+  other: 'Version française', otherHref: '/cv', home: '/en', pdfFile: '/documents/CV_Maeva_EN.pdf', note: 'Generated from', updated: 'Updated',
+} : {
+  title: 'CV', profile: 'Profil', key: 'Chiffres clés', exp: 'Expérience', openings: 'Créations de boutiques', edu: 'Formation',
+  skills: 'Compétences', soft: 'Savoir-être', tools: 'Outils', back: 'Retour au site', print: 'Imprimer', pdf: 'Télécharger le PDF',
+  other: 'English version', otherHref: '/en/cv', home: '/', pdfFile: '/documents/CV_Maeva_FR.pdf', note: 'Généré depuis', updated: 'Mis à jour le',
+};
+
+// « La Teste-de-Buch · 2025–2026 » → lieu « La Teste-de-Buch », date « 2025–2026 » (le segment qui contient une année)
+const split = (label = '') => {
+  const parts = label.split(' · ').map(s => s.trim()).filter(Boolean);
+  const i = parts.findIndex(p => /\b(19|20)\d{2}\b/.test(p));
+  const date = i >= 0 ? parts.splice(i, 1)[0] : '';
+  return { place: parts.join(' · '), date };
+};
+type Item = { title: string; label?: string; description: string; logos?: string[]; mark?: string };
+const items = (list: Item[] = []) => list.map(item => ({ ...item, ...split(item.label), logo: (item.logos ?? []).filter(Boolean)[0], mark: item.mark || item.title.charAt(0) }));
+const experience = items(career.experience);
+const openings = items(career.openings);
+const education = (career.education ?? []).flatMap((g: any) => items(g.items));
+const groups = skills.groups ?? [];
+const stats = profile.stats ?? [];
+const today = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', { month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }).format(new Date());
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{common.name} · {t.title}</title>
+  <meta name="description" content={seo.description} />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+</head>
+<body class="cv-body">
+  <nav class="cv-bar" aria-label={t.title}>
+    <a href={t.home}>← {t.back}</a>
+    <span class="sp"></span>
+    <a href={t.otherHref} hreflang={en ? 'fr' : 'en'}>{t.other}</a>
+    <button type="button" onclick="window.print()">{t.print}</button>
+    <a class="dl" href={t.pdfFile} download>{t.pdf} ↓</a>
+  </nav>
+
+  <main class="sheet">
+    <header class="cv-hd">
+      <div>
+        <h1>{common.name}</h1>
+        <p class="role">{identity.role}</p>
+        <ul class="contact">
+          <li>{identity.location} · {identity.region}</li>
+          {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+          <li><a href={site}>{host}</a></li>
+        </ul>
+      </div>
+      {common.portrait && <img class="ph" src={common.portrait} alt="" width="80" height="80" />}
+    </header>
+
+    <div class="cv-grid">
+      <div class="main">
+        <section>
+          <h2>{t.profile}</h2>
+          <p class="bio">{profile.description}</p>
+          {stats.length > 0 && (
+            <ul class="kpi">
+              {stats.map(({ label, value }: { label: string; value: string }) => <li><b>{value}</b><span>{label}</span></li>)}
+            </ul>
+          )}
+        </section>
+
+        <section>
+          <h2>{t.exp}</h2>
+          {experience.map(e => (
+            <article class="item">
+              <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
+              <div class="item-hd"><h3>{e.title}</h3><span class="date">{e.date}</span></div>
+              {e.place && <p class="org">{e.place}</p>}
+              <p class="desc">{e.description}</p>
+            </article>
+          ))}
+        </section>
+      </div>
+
+      <aside class="side">
+        <section>
+          <h2>{t.openings}</h2>
+          {openings.map(e => (
+            <article class="item">
+              <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
+              <div class="item-hd"><h3>{e.title}</h3></div>
+              <p class="org">{[e.place, e.date].filter(Boolean).join(' · ')}</p>
+            </article>
+          ))}
+          {career.caseStudy && (
+            <p class="case">{(career.caseStudy.details ?? []).find((d: any) => /r[ée]sultat|result/i.test(d.label))?.text}</p>
+          )}
+        </section>
+
+        <section>
+          <h2>{t.edu}</h2>
+          {education.map(e => (
+            <article class="item">
+              <span class="lg">{e.logo ? <img src={e.logo} alt="" /> : <span class="mk">{e.mark}</span>}</span>
+              <div class="item-hd"><h3>{e.title}</h3></div>
+              <p class="org">{[e.place, e.date].filter(Boolean).join(' · ')}</p>
+            </article>
+          ))}
+        </section>
+
+        {groups.map((g: any) => (
+          <section>
+            <h2>{g.title}</h2>
+            <p class="tags">{(g.items ?? []).map((i: any) => i.title).join(' · ')}</p>
+          </section>
+        ))}
+      </aside>
+    </div>
+    <p class="cv-ft">{t.note} <a href={site}>{host}</a> · {t.updated} {today}</p>
+  </main>
+</body>
+</html>
