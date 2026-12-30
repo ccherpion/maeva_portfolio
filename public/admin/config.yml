@@ -523,17 +523,15 @@ collections:
       widget: image
       required: false
     - name: cv
-      label: CV français (généré automatiquement)
-      widget: string
+      label: CV français
+      widget: file
       required: false
-      hint: Ne pas modifier. Le PDF est régénéré automatiquement à partir des textes du site à chaque modification.
-      default: /documents/CV_Maeva_FR.pdf
+      accept: application/pdf
     - name: cvEn
-      label: CV anglais (généré automatiquement)
-      widget: string
+      label: CV anglais
+      widget: file
       required: false
-      hint: Ne pas modifier. Le PDF est régénéré automatiquement à partir des textes du site à chaque modification.
-      default: /documents/CV_Maeva_EN.pdf
+      accept: application/pdf
   - name: identite-fr
     label: Métier, localisation et libellés des boutons · Français
     file: src/data/sections/identite-fr.json
