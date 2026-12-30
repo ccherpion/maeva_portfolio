@@ -17,11 +17,11 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? common.email;
 
 const t = en ? {
   title: 'Résumé', profile: 'Profile', key: 'Key figures', exp: 'Experience', openings: 'Store openings', edu: 'Education',
-  contact: 'Contact', back: 'Back to site', print: 'Print', pdf: 'Download PDF',
+  contact: 'Contact', back: 'Back to site', print: 'Print', pdf: 'Open PDF',
   other: 'Version française', otherHref: '/cv', home: '/en', pdfFile: '/documents/CV_Maeva_EN.pdf', note: 'Generated from', updated: 'Updated',
 } : {
   title: 'CV', profile: 'Profil', key: 'Chiffres clés', exp: 'Expérience', openings: 'Créations de boutiques', edu: 'Formation',
-  contact: 'Contact', back: 'Retour au site', print: 'Imprimer', pdf: 'Télécharger le PDF',
+  contact: 'Contact', back: 'Retour au site', print: 'Imprimer', pdf: 'Ouvrir le PDF',
   other: 'English version', otherHref: '/en/cv', home: '/', pdfFile: '/documents/CV_Maeva_FR.pdf', note: 'Généré depuis', updated: 'Mis à jour le',
 };
 
@@ -58,7 +58,7 @@ const today = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', { month: 'long', y
     <span class="sp"></span>
     <a href={t.otherHref} hreflang={en ? 'fr' : 'en'}>{t.other}</a>
     <button type="button" onclick="window.print()">{t.print}</button>
-    <a class="dl" href={t.pdfFile} download>{t.pdf} ↓</a>
+    <a class="dl" href={t.pdfFile} target="_blank" rel="noopener">{t.pdf} ↗</a>
   </nav>
 
   <main class="sheet">

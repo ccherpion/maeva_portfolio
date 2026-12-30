@@ -286,3 +286,43 @@ if (canvas && slot && context) {
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(canvas);
   new MutationObserver(() => { readColor(); draw(performance.now()); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 }
+
+// ——— Carte OpenStreetMap : chargée à la demande, teintée selon le thème, repère sur La Teste-de-Buch ———
+const maps = document.querySelectorAll<HTMLElement>('.map');
+if (maps.length) {
+  const HOME: [number, number] = [44.6306, -1.1449];
+  const made: { invalidateSize: () => void }[] = [];
+  const init = async (element: HTMLElement) => {
+    // Feuille de style de Leaflet, servie depuis public/vendor (chargée une seule fois, à la première carte)
+    const css = new Promise<void>(resolve => {
+      if (document.querySelector('link[data-leaflet]')) return resolve();
+      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/vendor/leaflet.css' });
+      link.dataset.leaflet = '1';
+      link.onload = link.onerror = () => resolve();
+      document.head.append(link);
+    });
+    const [{ default: L }] = await Promise.all([import('leaflet'), css]);
+    const fly = !!element.dataset.fly && !reduceMotion, zoom = +(element.dataset.zoom ?? 11);
+    const map = L.map(element, { zoomControl: true, scrollWheelZoom: false, dragging: !L.Browser.mobile, attributionControl: true })
+      .setView(fly ? [46.6, 2.4] : HOME, fly ? 5 : zoom);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    }).addTo(map);
+    L.marker(HOME, { icon: L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), keyboard: false, interactive: false }).addTo(map);
+    map.attributionControl.setPrefix(false);
+    made.push(map);
+    setTimeout(() => { map.invalidateSize(); if (fly) map.flyTo(HOME, zoom, { duration: 2.6 }); }, 350);
+  };
+  const mapObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+    const element = entry.target as HTMLElement;
+    if (!entry.isIntersecting || element.dataset.ready) return;
+    element.dataset.ready = '1';
+    mapObserver.unobserve(element);
+    init(element);
+  }), { threshold: 0.3 });
+  maps.forEach(m => mapObserver.observe(m));
+  // Le panneau contact s'ouvre en glissant : on recalcule la taille de sa carte à l'arrivée
+  document.querySelectorAll('[data-drawer="drawer-contact"]').forEach(b => b.addEventListener('click', () =>
+    setTimeout(() => made.forEach(map => map.invalidateSize()), 600)));
+}

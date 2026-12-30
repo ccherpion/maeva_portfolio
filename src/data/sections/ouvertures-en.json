@@ -1,6 +1,24 @@
 {
-  "openingsTitle": "Three store openings",
+  "openingsTitle": "Four store openings",
   "openings": [
+    {
+      "title": "Karl Marc John · Leclerc",
+      "label": "La Teste-de-Buch · 2014–2018",
+      "description": "Opened a first Karl Marc John premium ready-to-wear store in the Leclerc shopping centre.",
+      "logos": [
+        "/marques/kmj.png"
+      ],
+      "mark": "KMJ"
+    },
+    {
+      "title": "Karl Marc John · Arcachon",
+      "label": "Arcachon · 2014–2018",
+      "description": "Opened the Arcachon store and developed the business until it was sold back to the parent company. Ran daily store operations with one employee and averaged €80,000 in monthly sales.",
+      "logos": [
+        "/marques/kmj.png"
+      ],
+      "mark": "KMJ"
+    },
     {
       "title": "MOA · Les Océanides",
       "label": "La Teste-de-Buch · 2015–2023",
@@ -18,15 +36,6 @@
         "/marques/moa.png"
       ],
       "mark": "MOA"
-    },
-    {
-      "title": "Karl Marc John",
-      "label": "La Teste-de-Buch, then Arcachon · 2014–2018",
-      "description": "Opened a premium ready-to-wear store and developed the business until it was sold back to the parent company. Ran daily store operations with one employee and averaged €80,000 in monthly sales.",
-      "logos": [
-        "/marques/kmj.png"
-      ],
-      "mark": "KMJ"
     }
   ],
   "caseStudy": {

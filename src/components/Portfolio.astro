@@ -55,11 +55,11 @@ const card = (item: { title: string; label?: string; description: string; mark?:
 const t = locale === 'en' ? {
   menu: 'Menu', close: 'Close', openProfile: 'Open the profile panel', openContact: 'Open the contact panel',
   contact: 'Contact', available: 'Open to new opportunities', explore: 'Explore', sections: 'On this page',
-  emailLabel: 'Email', base: 'Based in', links: 'Links',
+  emailLabel: 'Email', base: 'Based in', links: 'Links', map: 'Map of La Teste-de-Buch, Arcachon Bay', mapText: 'Based on the Arcachon Bay, in Gironde.',
 } : {
   menu: 'Menu', close: 'Fermer', openProfile: 'Ouvrir le panneau profil', openContact: 'Ouvrir le panneau contact',
   contact: 'Contact', available: 'Ouverte à de nouvelles opportunités', explore: 'Explorer', sections: 'Sur cette page',
-  emailLabel: 'E-mail', base: 'Basée à', links: 'Liens',
+  emailLabel: 'E-mail', base: 'Basée à', links: 'Liens', map: 'Carte de La Teste-de-Buch, sur le Bassin d’Arcachon', mapText: 'Basée sur le Bassin d’Arcachon, en Gironde.',
 };
 
 // Accroche : le dernier mot passe en italique, couleur d'accent
@@ -194,6 +194,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
     <div class="drawer-card">
       <p class="k">{t.base}</p>
       <p class="drawer-place">{identity.location}<br />{identity.region}</p>
+      <div class="map" data-zoom="11" role="img" aria-label={t.map}></div>
     </div>
     <div class="drawer-card"><ContactActions {...contact} /></div>
   </aside>
@@ -211,7 +212,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
             <p class="lead">{profile.description}</p>
             <div class="buttons">
               <a class="button primary" href={path('parcours')}>{profile.careerLink} <span aria-hidden="true">→</span></a>
-              {contact.cv && <a class="button" href={contact.cv} download>{contact.downloadLabel} <span aria-hidden="true">↓</span></a>}
+              {contact.cv && <a class="button" href={contact.cv} target="_blank" rel="noopener">{contact.downloadLabel} <span aria-hidden="true">↗</span></a>}
             </div>
           </div>
           <div class="cloud-slot" data-shape={shapes[page]}><canvas class="cloud" aria-hidden="true"></canvas></div>
@@ -250,6 +251,18 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
           </div>
         </section>
       </>
+    )}
+
+    {page === 'accueil' && (
+      <section class="wrap map-card reveal" aria-labelledby="point-attache">
+        <div class="map-text">
+          <p class="k">{t.base}</p>
+          <h2 id="point-attache">{identity.location}</h2>
+          <p>{identity.region}</p>
+          <p class="map-note">{t.mapText}</p>
+        </div>
+        <div class="map" data-zoom="11" data-fly="1" role="img" aria-label={t.map}></div>
+      </section>
     )}
 
     {page === 'parcours' && (
@@ -337,7 +350,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
       </div>
       <div class="buttons">
         {email && <a class="button primary" href={`mailto:${email}`}>{identity.write} <span aria-hidden="true">↗</span></a>}
-        {contact.cv && <a class="button" href={contact.cv} download>{contact.downloadLabel} <span aria-hidden="true">↓</span></a>}
+        {contact.cv && <a class="button" href={contact.cv} target="_blank" rel="noopener">{contact.downloadLabel} <span aria-hidden="true">↗</span></a>}
       </div>
     </section>
   </main>
@@ -350,7 +363,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
       </div>
       <nav class="footer-links" aria-label={t.links}>
         {email && <a href={`mailto:${email}`}>{t.emailLabel}</a>}
-        {contact.cv && <a href={contact.cv} download>CV</a>}
+        {contact.cv && <a href={contact.cv} target="_blank" rel="noopener">CV</a>}
         <a href={path(page, otherLocale)} hreflang={otherLocale}>{otherLocale.toUpperCase()}</a>
       </nav>
     </div>
