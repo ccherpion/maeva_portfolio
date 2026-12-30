@@ -77,6 +77,9 @@ const careerSections = [
 const skillGroups = (skills.groups ?? []).map((group: any, i: number) => ({ ...group, id: `savoir-${i}` }));
 const skillSections = [{ id: 'mise-en-valeur', title: skills.feature.title }, ...skillGroups.map((g: any) => ({ id: g.id, title: g.title }))];
 const two = (n: number) => String(n).padStart(2, '0');
+// Copyright : {year} (ou une année écrite en dur) remplacé par l'année en cours, au build puis dans le navigateur
+const copyrightTemplate = String(footer.copyright ?? '').replace(/\b(?:19|20)\d{2}\b/, '{year}');
+const copyright = copyrightTemplate.replace('{year}', String(new Date().getFullYear()));
 const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } as const;
 ---
 <!doctype html>
@@ -339,7 +342,7 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
   <footer class="footer">
     <div class="wrap footer-row">
       <div>
-        <p class="k">{footer.copyright}</p>
+        <p class="k" id="copyright" data-template={copyrightTemplate}>{copyright}</p>
         <p class="disclaimer">{footer.trademarks}</p>
       </div>
       <nav class="footer-links" aria-label={t.links}>

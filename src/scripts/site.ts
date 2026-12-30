@@ -20,6 +20,10 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', eve
   applyTheme(event.matches ? 'dark' : 'light');
 });
 
+// ——— Année du copyright, toujours à jour ———
+const copyright = document.getElementById('copyright');
+if (copyright?.dataset.template) copyright.textContent = copyright.dataset.template.replace('{year}', String(new Date().getFullYear()));
+
 // ——— Menu mobile ———
 const burger = document.querySelector<HTMLButtonElement>('.burger');
 const mobileNav = document.getElementById('mobile-nav');
