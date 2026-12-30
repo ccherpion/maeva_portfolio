@@ -1,0 +1,12 @@
+{
+  // Déploiement Cloudflare Workers : site statique généré par Astro dans dist/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maeva-portfolio",
+  "compatibility_date": "2025-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  },
+  // Requis par « npx wrangler preview » (aperçus par branche dans Workers Builds) ; peut rester vide
+  "previews": {}
+}
