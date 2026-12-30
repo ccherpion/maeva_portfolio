@@ -171,32 +171,45 @@ if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
   }, { passive: true });
 }
 
-// ——— Nuage de points : une forme par page (perle, bague, drapé), transformée d'une page à l'autre ———
+// ——— Fil doré : une forme par page (pelote, bobine, tissage), qui se défait et se réenroule d'une page à l'autre ———
 const canvas = document.querySelector<HTMLCanvasElement>('canvas.cloud');
 const slot = canvas?.parentElement;
 const context = canvas?.getContext('2d');
 if (canvas && slot && context) {
   type Point = [number, number, number];
   type Shape = 'pearl' | 'ring' | 'drape';
-  const N = 1500;
+  // Chaque forme = S brins de L points : même nombre de points partout, pour passer de l'une à l'autre
+  const S = 14, L = 110;
   const golden = 2.39996;
-  const builders: Record<Shape, (i: number) => Point> = {
-    pearl: i => {
-      const y = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - y * y), t = i * golden;
-      return [Math.cos(t) * r * 0.92, y * 0.92, Math.sin(t) * r * 0.92];
+  const builders: Record<Shape, (s: number, i: number) => Point> = {
+    // Pelote : des cercles de fil enroulés dans toutes les directions
+    pearl: (s, i) => {
+      const y = 1 - 2 * (s + 0.5) / S, r = Math.sqrt(1 - y * y), a = s * golden;
+      const n: Point = [Math.cos(a) * r, y, Math.sin(a) * r];
+      const ref: Point = Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+      const u: Point = [n[1] * ref[2] - n[2] * ref[1], n[2] * ref[0] - n[0] * ref[2], n[0] * ref[1] - n[1] * ref[0]];
+      const lu = Math.hypot(...u); u[0] /= lu; u[1] /= lu; u[2] /= lu;
+      const v: Point = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+      const t = (i / (L - 1)) * Math.PI * 2, R = 0.86 + 0.04 * Math.sin(s * 1.7);
+      return [0, 1, 2].map(k => R * (Math.cos(t) * u[k] + Math.sin(t) * v[k])) as Point;
     },
-    ring: i => {
-      const u = (i / N) * Math.PI * 2, v = i * golden * 9, R = 0.66, r = 0.24;
-      return [(R + r * Math.cos(v)) * Math.cos(u), r * Math.sin(v), (R + r * Math.cos(v)) * Math.sin(u)];
+    // Bobine : un seul fil enroulé en spirale autour d'un cylindre
+    ring: (s, i) => {
+      const p = (s * L + i) / (S * L - 1), turns = 16, a = p * turns * Math.PI * 2;
+      const r = 0.5 + 0.06 * Math.sin(p * Math.PI);
+      return [Math.cos(a) * r, -0.78 + 1.56 * p, Math.sin(a) * r];
     },
-    drape: i => {
-      const side = Math.floor(Math.sqrt(N)), g = i % (side * side);
-      const x = (g % side) / (side - 1) * 2 - 1, z = Math.floor(g / side) / (side - 1) * 2 - 1;
-      return [x * 0.95, 0.16 * Math.sin(x * 5.5 + z * 0.8) * (0.65 + 0.35 * Math.cos(z * 2.2)), z * 0.95];
+    // Tissage : fils de chaîne et de trame qui passent dessus-dessous, dans un tissu qui ondule
+    drape: (s, i) => {
+      const half = S / 2, warp = s < half, k = warp ? s : s - half;
+      const pos = (k + 0.5) / half * 2 - 1, run = i / (L - 1) * 2 - 1;
+      const x = warp ? pos : run, z = warp ? run : pos;
+      const weave = 0.035 * Math.sin((run + 1) * half * Math.PI / 2 + (k % 2) * Math.PI) * (warp ? 1 : -1);
+      return [x * 0.9, 0.15 * Math.sin(x * 3.2 + z * 0.9) + weave, z * 0.9];
     },
   };
-  const tilt: Record<Shape, number> = { pearl: 0.35, ring: 1.05, drape: 0.6 };
-  const make = (s: Shape) => Array.from({ length: N }, (_, i) => builders[s](i));
+  const tilt: Record<Shape, number> = { pearl: 0.3, ring: 0.42, drape: 0.62 };
+  const make = (shape: Shape) => Array.from({ length: S * L }, (_, g) => builders[shape](Math.floor(g / L), g % L));
   const shape = (slot.dataset.shape as Shape) || 'pearl';
   let previous: Shape | null = null;
   try { previous = sessionStorage.getItem('maeva-shape') as Shape | null; sessionStorage.setItem('maeva-shape', shape); } catch {}
@@ -206,9 +219,11 @@ if (canvas && slot && context) {
   const current = from.map(p => p.slice() as Point);
   let tiltNow = tilt[startShape];
   const tiltFrom = tiltNow;
-  let morphStart = startShape !== shape ? performance.now() + 150 : 0;
+  let morphStart = startShape !== shape ? performance.now() + 120 : 0;
   let angle = 0.9, visible = true, color = '#a07a3c', ripple = startShape === 'drape' ? 1 : 0;
   const rippleFrom = ripple;
+  // Au premier affichage, le fil se déroule progressivement
+  let drawn = reduceMotion || startShape !== shape ? 1 : 0;
   const ease = (x: number) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
   const readColor = () => { color = getComputedStyle(root).getPropertyValue('--cloud').trim() || color; };
 
@@ -218,32 +233,47 @@ if (canvas && slot && context) {
     canvas.width = Math.round(size * ratio);
     canvas.height = Math.round(size * ratio);
   };
+  const projected = new Float32Array(S * L * 3);
   const draw = (time: number) => {
-    const W = canvas.width, H = canvas.height, R = W * 0.42, dotScale = Math.max(W / 900, 0.55 * Math.min(window.devicePixelRatio || 1, 2));
+    const W = canvas.width, H = canvas.height, R = W * 0.42;
+    const lineScale = Math.max(W / 700, 0.7 * Math.min(window.devicePixelRatio || 1, 2));
     context.clearRect(0, 0, W, H);
-    context.fillStyle = color;
+    context.strokeStyle = color;
+    context.lineCap = 'round';
     const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tiltNow), st = Math.sin(tiltNow);
     const wave = time / 900;
-    for (const [x, y0, z] of current) {
-      const y = y0 + ripple * 0.06 * Math.sin(wave + x * 3.2 + z * 1.4);
+    current.forEach(([x, y0, z], g) => {
+      const y = y0 + ripple * 0.05 * Math.sin(wave + x * 3.2 + z * 1.4);
       const x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
-      const y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
-      context.globalAlpha = 0.16 + 0.7 * (z2 + 1) / 2;
-      context.beginPath();
-      context.arc(W / 2 + x1 * R, H / 2 + y2 * R, (2 + (z2 + 1) * 1.1) * dotScale, 0, Math.PI * 2);
-      context.fill();
+      projected[g * 3] = W / 2 + x1 * R;
+      projected[g * 3 + 1] = H / 2 + (y * ct - z1 * st) * R;
+      projected[g * 3 + 2] = y * st + z1 * ct;
+    });
+    const visibleLength = Math.max(1, Math.floor((L - 1) * drawn));
+    for (let s = 0; s < S; s++) {
+      for (let i = 0; i < visibleLength; i++) {
+        const a = (s * L + i) * 3, b = a + 3;
+        const depth = (projected[a + 2] + projected[b + 2]) / 2;
+        context.globalAlpha = 0.14 + 0.72 * (depth + 1) / 2;
+        context.lineWidth = (0.9 + (depth + 1) * 0.55) * lineScale;
+        context.beginPath();
+        context.moveTo(projected[a], projected[a + 1]);
+        context.lineTo(projected[b], projected[b + 1]);
+        context.stroke();
+      }
     }
     context.globalAlpha = 1;
   };
   const step = (now: number) => {
     if (morphStart) {
-      const p = Math.max(0, Math.min(1, (now - morphStart) / 1400)), e = ease(p);
-      for (let i = 0; i < N; i++) for (let k = 0; k < 3; k++) current[i][k] = from[i][k] + (target[i][k] - from[i][k]) * e;
+      const p = Math.max(0, Math.min(1, (now - morphStart) / 1500)), e = ease(p);
+      for (let i = 0; i < current.length; i++) for (let k = 0; k < 3; k++) current[i][k] = from[i][k] + (target[i][k] - from[i][k]) * e;
       tiltNow = tiltFrom + (tilt[shape] - tiltFrom) * e;
       ripple = rippleFrom + ((shape === 'drape' ? 1 : 0) - rippleFrom) * e;
       if (p >= 1) morphStart = 0;
     }
-    if (!reduceMotion) angle += 0.0022;
+    if (drawn < 1) drawn = Math.min(1, drawn + 0.012);
+    if (!reduceMotion) angle += 0.0025;
     if (visible) draw(reduceMotion ? 0 : now);
     if (!reduceMotion || morphStart) requestAnimationFrame(step);
   };
