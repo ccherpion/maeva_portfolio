@@ -239,7 +239,8 @@ if (canvas && slot && context) {
     const lineScale = Math.max(W / 700, 0.7 * Math.min(window.devicePixelRatio || 1, 2));
     context.clearRect(0, 0, W, H);
     context.strokeStyle = color;
-    context.lineCap = 'round';
+    context.lineCap = 'butt';
+    context.lineJoin = 'round';
     const ca = Math.cos(angle), sa = Math.sin(angle), ct = Math.cos(tiltNow), st = Math.sin(tiltNow);
     const wave = time / 900;
     current.forEach(([x, y0, z], g) => {
@@ -249,18 +250,31 @@ if (canvas && slot && context) {
       projected[g * 3 + 1] = H / 2 + (y * ct - z1 * st) * R;
       projected[g * 3 + 2] = y * st + z1 * ct;
     });
-    const visibleLength = Math.max(1, Math.floor((L - 1) * drawn));
-    for (let s = 0; s < S; s++) {
-      for (let i = 0; i < visibleLength; i++) {
-        const a = (s * L + i) * 3, b = a + 3;
+    // La bobine est un seul fil continu : ses brins sont reliés bout à bout. Les autres formes ont S brins séparés.
+    const joined = shape === 'ring' && !morphStart;
+    const runs = joined ? [[0, S * L]] : Array.from({ length: S }, (_, k) => [k * L, L]);
+    // Chaque brin est tracé d'un seul trait, découpé seulement quand la profondeur change de palier :
+    // pas de raccords segment par segment, donc ni trous ni pointillés le long du fil.
+    const LEVELS = 10;
+    for (const [start, length] of runs) {
+      const count = Math.max(1, Math.floor((length - 1) * drawn));
+      let level = -1;
+      for (let i = 0; i < count; i++) {
+        const a = (start + i) * 3, b = a + 3;
         const depth = (projected[a + 2] + projected[b + 2]) / 2;
-        context.globalAlpha = 0.14 + 0.72 * (depth + 1) / 2;
-        context.lineWidth = (0.9 + (depth + 1) * 0.55) * lineScale;
-        context.beginPath();
-        context.moveTo(projected[a], projected[a + 1]);
+        const next = Math.max(0, Math.min(LEVELS - 1, Math.floor((depth + 1) / 2 * LEVELS)));
+        if (next !== level) {
+          if (level >= 0) context.stroke();
+          level = next;
+          const d = (level + 0.5) / LEVELS * 2 - 1;
+          context.globalAlpha = 0.14 + 0.72 * (d + 1) / 2;
+          context.lineWidth = (0.9 + (d + 1) * 0.55) * lineScale;
+          context.beginPath();
+          context.moveTo(projected[a], projected[a + 1]);
+        }
         context.lineTo(projected[b], projected[b + 1]);
-        context.stroke();
       }
+      context.stroke();
     }
     context.globalAlpha = 1;
   };
