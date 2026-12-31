@@ -68,8 +68,10 @@ img { max-width: 100%; }
   border: 1px solid transparent; border-radius: var(--radius-s); background: transparent; color: inherit; cursor: pointer;
 }
 .icon-button:hover { background: var(--accent-soft); }
-.sun-icon, html[data-theme="dark"] .moon-icon { display: none; }
-html[data-theme="dark"] .sun-icon { display: block; }
+/* Le bouton de thème montre le mode choisi : automatique (demi-cercle), clair (soleil), sombre (lune) */
+.theme-button svg { display: none; }
+.theme-button:not([data-mode]) .auto-icon, .theme-button[data-mode="auto"] .auto-icon,
+.theme-button[data-mode="light"] .sun-icon, .theme-button[data-mode="dark"] .moon-icon { display: block; }
 
 /* Bandeau */
 .top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }

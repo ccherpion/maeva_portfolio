@@ -3,22 +3,7 @@
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ——— Thème clair / sombre ———
-const themeButtons = document.querySelectorAll<HTMLButtonElement>('.theme-button');
-function applyTheme(theme: string) {
-  root.dataset.theme = theme;
-  themeButtons.forEach(b => b.setAttribute('aria-pressed', String(theme === 'dark')));
-}
-applyTheme(root.dataset.theme ?? 'light');
-themeButtons.forEach(b => b.addEventListener('click', () => {
-  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  applyTheme(theme);
-  try { localStorage.setItem('maeva-theme', theme); } catch {}
-}));
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-  try { if (localStorage.getItem('maeva-theme')) return; } catch {}
-  applyTheme(event.matches ? 'dark' : 'light');
-});
+// Thème clair / sombre / automatique : géré dans le <head> de Portfolio.astro, avant l'affichage.
 
 // ——— Année du copyright, toujours à jour ———
 const copyright = document.getElementById('copyright');

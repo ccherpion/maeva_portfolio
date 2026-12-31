@@ -100,15 +100,39 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
   <meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
   <link rel="alternate" hreflang="fr" href={path(page, 'fr')} />
   <link rel="alternate" hreflang="en" href={path(page, 'en')} />
+  <meta name="theme-color" content="#f6f3ec" />
   <script is:inline>
+    // Thème : choix manuel mémorisé (clair / sombre), sinon automatique = réglage clair / sombre de l'appareil, suivi en direct.
+    // L'heure locale ne sert que si l'appareil n'exprime aucune préférence. Le bouton fait Auto → inverse → autre → Auto.
     (() => {
-      let preference;
-      try { preference = localStorage.getItem('maeva-theme'); } catch {}
       const root = document.documentElement;
-      root.dataset.theme = preference === 'dark' || preference === 'light'
-        ? preference
-        : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      const dark = matchMedia('(prefers-color-scheme: dark)'), light = matchMedia('(prefers-color-scheme: light)');
+      const pref = () => { try { const t = localStorage.getItem('maeva-theme'); return t === 'light' || t === 'dark' ? t : 'auto'; } catch { return 'auto'; } };
+      const sys = () => dark.matches ? 'dark' : light.matches ? 'light' : (h => h >= 19 || h < 7 ? 'dark' : 'light')(new Date().getHours());
+      const labels = () => root.lang === 'en'
+        ? { auto: 'Theme: automatic (device)', light: 'Theme: light', dark: 'Theme: dark', next: 'click to change' }
+        : { auto: 'Thème : automatique (appareil)', light: 'Thème : clair', dark: 'Thème : sombre', next: 'cliquer pour changer' };
+      const apply = () => {
+        const p = pref(), theme = p === 'auto' ? sys() : p, L = labels();
+        root.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b1612' : '#f6f3ec');
+        document.querySelectorAll('.theme-button').forEach(b => {
+          b.dataset.mode = p; b.title = L[p]; b.setAttribute('aria-label', `${L[p]} · ${L.next}`);
+        });
+      };
+      const cycle = () => {
+        const p = pref(), current = root.dataset.theme === 'dark' ? 'dark' : 'light', other = sys() === 'dark' ? 'light' : 'dark';
+        const next = p === 'auto' ? (current === 'dark' ? 'light' : 'dark') : p === other ? sys() : 'auto';
+        try { next === 'auto' ? localStorage.removeItem('maeva-theme') : localStorage.setItem('maeva-theme', next); } catch {}
+        apply();
+      };
+      apply();
       root.classList.add('js');
+      dark.addEventListener('change', apply);
+      addEventListener('storage', e => { if (e.key === 'maeva-theme') apply(); });
+      document.addEventListener('DOMContentLoaded', apply);
+      document.addEventListener('click', e => { if (e.target instanceof Element && e.target.closest('.theme-button')) cycle(); });
     })();
   </script>
 </head>
@@ -125,7 +149,8 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
         <button type="button" class="icon-button" data-drawer="drawer-profile" aria-expanded="false" aria-controls="drawer-profile" aria-label={t.openProfile} title={t.openProfile}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
         </button>
-        <button type="button" class="icon-button theme-button" aria-label={nav.theme} title={nav.theme} aria-pressed="false">
+        <button type="button" class="icon-button theme-button" aria-label={nav.theme} title={nav.theme}>
+          <svg class="auto-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" /></svg>
           <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" /></svg>
           <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
         </button>
@@ -144,7 +169,8 @@ const shapes = { accueil: 'pearl', parcours: 'ring', 'savoir-faire': 'drape' } a
         {navigation.map(({ id, n, label }) => <a href={path(id)} aria-current={id === page ? 'page' : undefined}><i aria-hidden="true">{n}</i>{label}</a>)}
       </nav>
       <div class="mobile-tools">
-        <button type="button" class="icon-button theme-button" aria-label={nav.theme} aria-pressed="false">
+        <button type="button" class="icon-button theme-button" aria-label={nav.theme}>
+          <svg class="auto-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" /></svg>
           <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z" /></svg>
           <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42M6.35 17.65l-1.42 1.42" /></svg>
         </button>
